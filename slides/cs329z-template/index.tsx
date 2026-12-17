@@ -973,16 +973,17 @@ const HIST: Agenda = {
 // 歷史的下半段：從「會想」到「會做」
 const HIST2: Agenda = {
   part: '1 · 從會想到會做',
-  items: ['Agent 是什麼', '讓 LLM 動手', 'ReAct 的問題', 'ReAct 做法', 'ReAct 結果', 'Agent 前身', '產品三代'],
+  items: ['讓 LLM 動手', 'ReAct 的問題', 'ReAct 做法', 'ReAct 結果', 'Agent 是什麼', 'Agent 50 年', 'Agent 前身', '產品三代'],
   story: [
-    'Agent 是「會感知環境、自己行動」的東西，這個詞比 LLM 早了 50 年',
     '另一條路線讓 LLM 動手做事，但它動手前不會先想',
     'ReAct 問：想和做一直分開研究，合起來會不會更好？',
     'ReAct 把「想、做、看」接成迴圈，一直做到任務完成',
     'ReAct 比只想、只做都準；問答題跟 CoT 搭配最好',
+    'Agent 是「會感知環境、自己行動」的東西：恆溫器、人、機器人都算',
+    'Agent 研究已有 50 年：派工、模組化、迴圈，當年都出現過',
     'ReAct 是今天 agent 的前身：半年後 AutoGPT 這類 agent 出現',
     '產品照同一條路走：只會回答 → 幫你寫 → 自己跑完想、做、看',
-  ],
+],
 };
 
 const Part0: Page = () => <OutlineDivider idx={0} steps={HIST.story} />;
@@ -1258,74 +1259,112 @@ const HistTurn: Page = () => (
 );
 HistTurn.transition = rise;
 
-// Agent 名詞定義：課程 p19–22
+// Agent 名詞定義：課程 p19、p21、p22；白話說明參考 bohr wiki〈History of agents〉
 const AgentDef: Page = () => {
-  const timeline: [string, string, string][] = [
-    ['1973', '第一次用在 AI', 'Hewitt 等人 ACTOR'],
-    ['1980', '多個 agent 協商分工', 'Contract Net'],
-    ['1986', '心智由許多 agent 組成', 'Minsky'],
-    ['1994', '設計自主 agent', 'Maes'],
-    ['1995', '四個特性、教科書定義', 'Wooldridge & Jennings、Russell & Norvig'],
-    ['1998', 'agent–環境迴圈', 'Sutton & Barto'],
-    ['2015', '強化學習玩 Atari', 'DQN'],
-  ];
   const props: [string, string, string][] = [
-    ['Autonomy', '自主', '不用人一步步下指令'],
-    ['Social ability', '社交', '能跟人或其他 agent 互動'],
-    ['Reactivity', '反應', '環境變了會跟著回應'],
-    ['Proactivity', '主動', '會為了目標主動做事'],
+    ['Autonomy', '自主', '不用人在旁邊一步步下指令，自己運作'],
+    ['Social ability', '社交', '能跟人或其他 agent 溝通、協商'],
+    ['Reactivity', '反應', '感知到環境變了，會及時回應'],
+    ['Proactivity', '主動', '會為了目標主動做事，不只是被動反應'],
   ];
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST2} step={0}>
+      <Pad nav="正文" agenda={HIST2} step={4}>
         <div className="cz-fadeUp">
-          <Heading size={52}>Agent＝會感知環境、自己採取行動的東西；這個詞比 LLM 早了 50 年</Heading>
+          <Heading size={52}>Agent＝會感知環境、自己採取行動的東西：恆溫器、人、機器人都算</Heading>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '0.8fr 1.2fr', gap: 24, marginTop: 18 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '0.75fr 1.25fr', gap: 24, marginTop: 20 }}>
           <Quote en={<><b>agens</b>: one who acts</>} zh="字源是拉丁文，意思是「行動的人」（15 世紀末）" />
           <Quote en="anything that perceives through sensors and acts through actuators" zh="透過感測器感知、透過執行器行動的任何東西（Russell & Norvig 教科書，1995）" />
         </div>
-        {/* 時間軸 */}
-        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: `repeat(${timeline.length}, 1fr)`, marginTop: 22, animationDelay: '0.08s' }}>
-          {timeline.map(([y, d, who], i) => (
-            <div key={y} style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingRight: 12 }}>
-              <div style={{ display: 'flex', alignItems: 'center' }}>
-                <span style={{ width: 16, height: 16, borderRadius: '50%', background: i === timeline.length - 2 ? c.cardinal : c.faint, flexShrink: 0 }} />
-                <span style={{ flex: 1, height: 3, background: c.line }} />
-              </div>
-              <div style={{ fontSize: 26, fontWeight: 700, color: i === timeline.length - 2 ? c.cardinal : c.text }}>{y}</div>
-              <div style={{ fontSize: 21, lineHeight: 1.35 }}>{d}</div>
-              <div style={{ fontSize: 18, color: c.muted, lineHeight: 1.3 }}>{who}</div>
-            </div>
-          ))}
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 640px', gap: 28, marginTop: 20, flex: 1, minHeight: 0 }}>
+        <StoneCard style={{ marginTop: 14, padding: '12px 24px', fontSize: 24, lineHeight: 1.5 }}>
+          <b style={{ color: c.cardinal }}>白話：</b>這個定義刻意放得很寬。恆溫器「感知」室溫、「行動」開關暖氣，就算一個 agent；人、機器人、軟體也都算。
+          重點不在聰不聰明，而在<b>「看到什麼 → 做什麼」</b>這個對應關係。
+        </StoneCard>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 640px', gap: 28, marginTop: 18, flex: 1, minHeight: 0 }}>
           <Card style={{ padding: '14px 24px', display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ fontSize: 25, fontWeight: 700 }}>Wooldridge & Jennings（1995）：agent 的四個特性</div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div style={{ fontSize: 25, fontWeight: 700 }}>
+              Wooldridge & Jennings（1995）：夠格叫 agent 的四個特性
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, flex: 1 }}>
               {props.map(([en, zh, d]) => (
-                <div key={en} style={{ background: c.stone, padding: '8px 14px', borderLeft: `5px solid ${c.cardinal}` }}>
-                  <div style={{ fontSize: 23, fontWeight: 700 }}>{zh} <span style={{ fontSize: 19, color: c.muted, fontWeight: 600 }}>{en}</span></div>
-                  <div style={{ fontSize: 20, color: c.soft }}>{d}</div>
+                <div key={en} style={{ background: c.stone, padding: '10px 16px', borderLeft: `5px solid ${c.cardinal}`, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                  <div style={{ fontSize: 26, fontWeight: 700 }}>{zh} <span style={{ fontSize: 20, color: c.muted, fontWeight: 600 }}>{en}</span></div>
+                  <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.4 }}>{d}</div>
                 </div>
               ))}
             </div>
           </Card>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <img src={l01Loop} alt="原投影片 p22：Sutton 與 Barto 的 agent–environment 迴圈" style={{ display: 'block', width: '100%', maxHeight: 230, objectFit: 'contain', border: `1.5px solid ${c.line}` }} />
-            <div style={{ fontSize: 19, color: c.muted }}>原投影片 p22：agent 做動作 → 環境回傳新狀態和獎勵 → 再決定下一步</div>
+            <img src={l01Loop} alt="原投影片 p22：Sutton 與 Barto 的 agent–environment 迴圈" style={{ display: 'block', width: '100%', maxHeight: 250, objectFit: 'contain', border: `1.5px solid ${c.line}` }} />
+            <div style={{ fontSize: 20, color: c.muted, lineHeight: 1.4 }}>原投影片 p22：agent 做動作（action）→ 環境回傳新狀態（state）和獎勵（reward）→ 再決定下一步</div>
           </div>
         </div>
         <BlackCard style={{ marginTop: 14 }}>
           LLM 時代沿用同一個迴圈，<span style={{ color: c.pink }}>把做決定的大腦換成 LLM</span>
         </BlackCard>
       </Pad>
-      <Footer source={<Src p={19} extra="p20–22" />} />
+      <Footer source={<Src p={21} extra="p19、p22 · 白話說明參考 bohr wiki〈History of agents〉" />} />
     </div>
   );
 };
 AgentDef.transition = rise;
+
+// Agent 的 50 年：課程 p19–22 只列名字，說明參考 bohr wiki〈History of agents〉（課外補充）
+const AgentHistory: Page = () => {
+  const rows: { y: string; who: string; what: string; today: string; star?: boolean }[] = [
+    { y: '1973', who: 'Hewitt 等人〈ACTOR〉', what: 'AI 論文第一次用到 agent 這個詞', today: '—' },
+    { y: '1980', who: 'Contract Net Protocol', what: '主管公告任務 → 各 agent 投標 → 得標的去做、做完回報', today: '多 agent 系統「派工給子 agent」', star: true },
+    { y: '1986', who: 'Minsky《心智社會》', what: '心智由很多簡單的小 agent 組成，智慧來自它們的互動', today: '複合式系統：能力來自元件怎麼配合', star: true },
+    { y: '1994', who: 'Maes《設計自主 agent》', what: '向生物學取經，由下往上：簡單模組互動出複雜行為', today: '不靠一個中央大腦規劃一切' },
+    { y: '1995', who: 'Wooldridge & Jennings', what: '用四個特性定義 agent，把 agent 研究整理成一門學問', today: '自主程度是可以調的設計選擇', star: true },
+    { y: '1995', who: 'Russell & Norvig 教科書', what: '把 agent 當成整個 AI 的核心概念', today: '「觀察 → 決定 → 行動」迴圈', star: true },
+    { y: '1998', who: 'Sutton & Barto', what: '強化學習：agent 自己試、看獎勵，慢慢學會', today: 'LLM agent 沿用的迴圈', star: true },
+    { y: '2015', who: 'DQN（Mnih 等人）', what: '用強化學習讓電腦看畫面玩 Atari 遊戲', today: '缺點：一個任務要專門訓練一顆大腦' },
+  ];
+  const cols = '110px 330px 1fr 470px';
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文" agenda={HIST2} step={5}>
+        <div className="cz-fadeUp">
+          <Heading size={52}>Agent 研究已有 50 年：今天的派工、模組化、迴圈設計，當年都出現過</Heading>
+        </div>
+        <div className="cz-fadeUp" style={{ marginTop: 18, border: `1.5px solid ${c.line}`, animationDelay: '0.08s' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: cols, background: c.head, fontWeight: 700, fontSize: 22, color: c.muted, padding: '8px 18px', gap: 16 }}>
+            <span>年份</span>
+            <span>誰</span>
+            <span>做了什麼（白話）</span>
+            <span style={{ color: c.cardinal }}>今天對應到</span>
+          </div>
+          {rows.map((r, i) => (
+            <div key={r.y + r.who} style={{ display: 'grid', gridTemplateColumns: cols, alignItems: 'center', gap: 16, padding: '14px 18px', borderTop: `1px solid ${c.line}`, background: i % 2 ? c.bg : c.stone, fontSize: 23, lineHeight: 1.35 }}>
+              <span style={{ fontSize: 26, fontWeight: 700 }}>{r.y}</span>
+              <span style={{ fontWeight: 700 }}>{r.who}</span>
+              <span>{r.what}</span>
+              <span style={{ color: r.star ? c.cardinal : c.muted, fontWeight: r.star ? 700 : 400 }}>{r.today}</span>
+            </div>
+          ))}
+        </div>
+        <div style={{ fontSize: 19, color: c.muted, marginTop: 8 }}>
+          投影片 p19–22 只列名字；說明是 bohr wiki 作者的課外補充。Maes 那本書出版社記為 1991 年，投影片寫 1994。
+        </div>
+        <div style={{ flex: 1 }} />
+        <BlackCard>
+          概念和迴圈早就有了；LLM 補上一顆不用每個任務重新訓練的大腦，<span style={{ color: c.pink }}>ReAct 再把它接進迴圈</span>
+        </BlackCard>
+      </Pad>
+      <Footer source={
+        <span>
+          來源：CS329Z 第 {LECTURE.n} 講投影片 p19–22 ·{' '}
+          <a href="https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/01a-history-of-agents.md" style={{ color: c.cardinal, textDecoration: 'underline' }}>bohr wiki〈History of agents〉</a>
+        </span>
+      } />
+    </div>
+  );
+};
+AgentHistory.transition = rise;
 
 const ActLine: Page = () => {
   const works = [
@@ -1336,7 +1375,7 @@ const ActLine: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST2} step={1}>
+      <Pad nav="正文" agenda={HIST2} step={0}>
         <div className="cz-fadeUp">
           <Heading>另一條路線：讓 LLM 在環境裡動手做事</Heading>
         </div>
@@ -1397,7 +1436,7 @@ const ReActProblem: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST2} step={2}>
+      <Pad nav="正文" agenda={HIST2} step={1}>
         <div className="cz-fadeUp">
           <Heading size={52}>ReAct 的問題意識：「想」和「做」一直分開研究，合起來會更好嗎？</Heading>
         </div>
@@ -1451,7 +1490,7 @@ const ReActLoop: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST2} step={3}>
+      <Pad nav="正文" agenda={HIST2} step={2}>
         <div className="cz-fadeUp">
           <Heading>ReAct：想、做、看，反覆到完成</Heading>
         <div style={{ fontSize: 22, color: c.muted, marginTop: 6 }}>Yao 等人，2022；ICLR 2023</div>
@@ -1511,7 +1550,7 @@ const ReActResult: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST2} step={4}>
+      <Pad nav="正文" agenda={HIST2} step={3}>
         <div className="cz-fadeUp">
           <Heading size={52}>結果：ReAct 比「只想」和「只做」都準，問答題跟 CoT 搭配最好</Heading>
         </div>
@@ -1578,7 +1617,7 @@ const AgentPrecursor: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST2} step={5}>
+      <Pad nav="正文" agenda={HIST2} step={6}>
         <div className="cz-fadeUp">
           <Heading size={52}>ReAct 是今天 agent 的前身：課程直接拿它的紀錄來拆解 agent</Heading>
         </div>
@@ -1639,7 +1678,7 @@ const Products: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST2} step={6}>
+      <Pad nav="正文" agenda={HIST2} step={7}>
         <div className="cz-fadeUp">
           <Heading>ReAct 之後的產品：三代各自做到迴圈的哪一步</Heading>
         </div>
@@ -2126,11 +2165,12 @@ export default [
   CoT,
   CoTWhy,
   HistTurn,
-  AgentDef,
   ActLine,
   ReActProblem,
   ReActLoop,
   ReActResult,
+  AgentDef,
+  AgentHistory,
   AgentPrecursor,
   Products,
   Part1,
