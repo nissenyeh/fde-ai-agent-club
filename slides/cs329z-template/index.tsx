@@ -1516,9 +1516,51 @@ const ReActLoop: Page = () => {
             </div>
             <Quote style={{ marginTop: 'auto' }} en="ReAct: Synergizing Reasoning and Acting in Language Models" zh="ReAct：讓語言模型的推理和行動互相加強" />
           </div>
-          <div className="cz-fadeUp" style={{ display: 'flex', flexDirection: 'column', gap: 8, animationDelay: '0.14s' }}>
-            <img src={l01ReactTrace} alt="原投影片 p36：ReAct 的 Thought、Act、Obs 執行紀錄" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}` }} />
-            <div style={{ fontSize: 20, color: c.muted }}>原投影片 p36：論文裡的真實例子，查了三次才找到 Front Row（software）</div>
+          <div className="cz-fadeUp" style={{ display: 'flex', flexDirection: 'column', gap: 9, animationDelay: '0.14s' }}>
+            <div style={{ fontSize: 24, fontWeight: 700 }}>
+              論文 Figure 1：同一題，三種做法 <span style={{ fontSize: 19, color: c.muted, fontWeight: 600 }}>（原投影片 p35–36 的 Apple Remote 題）</span>
+            </div>
+            {([
+              ['只想', 'CoT', '以為是搭配 Apple TV，第一步就記錯，也沒辦法查證', 'iPhone、iPad、iPod Touch', false],
+              ['只做', 'Act', '搜了 3 次、查到 Front Row，卻不會把結果整理成答案', 'yes（答非所問）', false],
+              ['想＋做', 'ReAct', '查 → 查不到 → 想到換關鍵字 → 查到', 'keyboard function keys', true],
+            ] as [string, string, string, string, boolean][]).map(([k, en, how, ans, ok]) => (
+              <div key={en} style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: 14, alignItems: 'center', padding: '4px 14px', background: ok ? c.stone : c.bg, border: `1.5px solid ${ok ? c.cardinal : c.line}` }}>
+                <div>
+                  <div style={{ fontSize: 25, fontWeight: 700, color: ok ? c.cardinal : c.text }}>{k}</div>
+                  <div style={{ fontSize: 18, color: c.muted, fontWeight: 600 }}>{en}</div>
+                </div>
+                <div style={{ fontSize: 20, lineHeight: 1.35 }}>
+                  {how}
+                  <div style={{ fontWeight: 700, color: ok ? c.cardinal : c.muted }}>
+                    答：{ans} {ok ? '✓' : '✗'}
+                  </div>
+                </div>
+              </div>
+            ))}
+            <div style={{ fontSize: 24, fontWeight: 700, marginTop: 0 }}>
+              ReAct 好多少 <span style={{ fontSize: 19, color: c.muted, fontWeight: 600 }}>差幾個百分點（論文 Table 1、3、4）</span>
+            </div>
+            <div style={{ border: `1.5px solid ${c.line}`, fontSize: 22 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr 1fr', background: c.head, fontWeight: 700, color: c.muted, padding: '6px 14px' }}>
+                <span>任務</span>
+                <span>比只想（CoT）</span>
+                <span>比只做（Act）</span>
+              </div>
+              {([
+                ['FEVER 事實查核', '+4.6', '+2.0'],
+                ['HotpotQA 多步問答', '−2.0', '+1.7'],
+                ['ALFWorld 家務遊戲', '不適用', '+26'],
+                ['WebShop 網購', '不適用', '+9.9'],
+              ] as [string, string, string][]).map(([k, a, b]) => (
+                <div key={k} style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr 1fr', padding: '3px 14px', borderTop: `1px solid ${c.line}` }}>
+                  <span>{k}</span>
+                  <b style={{ color: a.startsWith('+') ? c.cardinal : c.muted }}>{a}</b>
+                  <b style={{ color: c.cardinal }}>{b}</b>
+                </div>
+              ))}
+            </div>
+            <div style={{ fontSize: 18, color: c.muted, lineHeight: 1.4 }}>互動任務一定要動手，論文沒有「只想」的版本；ALFWorld、WebShop 用最佳一次的成功率</div>
           </div>
         </div>
       </Pad>
