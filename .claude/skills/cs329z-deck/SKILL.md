@@ -25,6 +25,7 @@ description: |
   cd dist && echo '{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}' > vercel.json \
     && rm -rf .vercel && vercel link --yes --project cs329z-club-slides >/dev/null && vercel deploy --yes
   ```
+  正式網址 `https://cs329z-club-slides-nissenyehs-projects.vercel.app`（要登入）；`vercel deploy --prod --yes` 後若又冒出公開的 `cs329z-club-slides.vercel.app`，用 `vercel alias rm` 拿掉。
   給網址一律帶頁碼：`…/s/<slide-id>?p=N`。
 
 ## 1. 每場架構
