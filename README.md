@@ -19,7 +19,7 @@ https://cs329z-club-slides.vercel.app （Vercel，公開）
 | 路徑 | 內容 |
 |---|---|
 | `slides/<YYYY-MM-DD>-l<NN>-<slug>/index.tsx` | 一場一份簡報，圖放同層 `assets/` |
-| `slides/cs329z-template/` | **範本**：13 頁，用第 1 講當示範內容。新場次從這裡複製 |
+| `slides/cs329z-template/` | **範本**：14 頁，用第 1 講當示範內容。新場次從這裡複製 |
 | `themes/cs329z.md` | 主題：色票、字型、元件，全部取自課程網站的 CSS |
 | `.claude/skills/cs329z-deck/` | 給 Claude Code 的做簡報流程（架構、內容偏好、截圖腳本） |
 
@@ -28,18 +28,19 @@ https://cs329z-club-slides.vercel.app （Vercel，公開）
 | # | 頁型 | 元件／寫法 |
 |---|---|---|
 | 1 | 封面（紅底反轉） | `Cover` |
-| 2 | 今天讀什麼（照網站 Schedule 表格） | `Schedule` |
-| 3 | 暖身討論 | `WarmUp` |
-| 4 | 講次介紹：原投影片封面＋講者＋這講在講什麼 | `LectureIntro`、`Avatar` |
-| 5 | 章節過渡 | `SectionDivider` |
-| 6 | 架構圖：重畫成大字版＋原投影片縮圖＋原文 | `Components`、`Quote`、`Term` |
-| 7 | 流程：步驟卡＋例子 | `ToolCall` |
-| 8 | 對照：A vs B | `WorkflowVsAgent` |
-| 9 | 數據：關鍵數字＋原始圖表 | `SkillsErode` |
-| 10 | 實務案例：社群 field note | `FieldNote`、`Flow` |
-| 11 | 格子：N 個並列概念 | `Challenges` |
-| 12 | 討論 | `Discuss` |
-| 13 | 收尾：下次讀什麼 | `Close` |
+| 2 | 課程地圖：整學期 19 講＋期末，按網站主題分組，今天那講標紅 | `CourseMap`（資料在 `TERM`） |
+| 3 | 今天讀什麼（照網站 Schedule 表格） | `Schedule` |
+| 4 | 暖身討論 | `WarmUp` |
+| 5 | 講次介紹：原投影片封面＋講者＋這講在講什麼 | `LectureIntro`、`Avatar` |
+| 6 | 章節過渡 | `SectionDivider` |
+| 7 | 架構圖：重畫成大字版＋原投影片縮圖＋原文 | `Components`、`Quote`、`Term` |
+| 8 | 流程：步驟卡＋例子 | `ToolCall` |
+| 9 | 對照：A vs B | `WorkflowVsAgent` |
+| 10 | 數據：關鍵數字＋原始圖表 | `SkillsErode` |
+| 11 | 實務案例：社群 field note | `FieldNote`、`Flow` |
+| 12 | 格子：N 個並列概念 | `Challenges` |
+| 13 | 討論 | `Discuss` |
+| 14 | 收尾：下次讀什麼 | `Close` |
 
 ## 教材
 

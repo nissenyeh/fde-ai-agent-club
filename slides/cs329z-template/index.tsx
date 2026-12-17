@@ -110,7 +110,7 @@ const rise: SlideTransition = {
 // ── 共用元件 ───────────────────────────────────────────────
 
 // 頂端紅條，對應課程網站的 navbar；active 是這頁所在的段落
-const NAV = ['今天讀什麼', '暖身', '正文', '實務', '討論'] as const;
+const NAV = ['課程地圖', '今天讀什麼', '暖身', '正文', '實務', '討論'] as const;
 type Nav = (typeof NAV)[number];
 
 const NavBar = ({ active }: { active?: Nav }) => (
@@ -416,7 +416,139 @@ const Cover: Page = () => (
 );
 Cover.transition = { ...rise, enter: { ...rise.enter, duration: 280, delay: 80 } };
 
-// ── 2. 今天讀什麼：照課程網站的 Schedule 表格 ─────────────────
+// ── 2. 課程地圖：整學期的課表（照課程網站 Schedule，按網站的主題分組）──────
+
+type Lec = { n: string; date: string; zh: string; en: string; guest?: boolean };
+type Grp = { theme: string; zh: string; lecs: Lec[] };
+
+// 主題、日期、英文標題照 cs329z.stanford.edu Schedule（2026-12-17 取）；L14、L16 沒有投影片，講次號照順序補
+const TERM: { title: string; groups: Grp[] }[] = [
+  {
+    title: 'Week 1–5 · Agent 的零件與設計',
+    groups: [
+      { theme: 'Foundations & Landscape', zh: '基礎與全貌', lecs: [
+        { n: 'L01', date: '9/23', zh: 'Agent 是什麼', en: 'Introduction — What Are Agentic Systems?' },
+        { n: 'L02', date: '9/28', zh: '給建造者的 LLM', en: 'LLMs for Builders' },
+      ] },
+      { theme: 'Building Blocks', zh: '基本零件', lecs: [
+        { n: 'L03', date: '9/30', zh: 'RAG：先查資料再回答', en: 'Retrieval-Augmented Generation' },
+        { n: 'L04', date: '10/5', zh: '工具呼叫', en: 'Tool Use & Function Calling' },
+      ] },
+      { theme: 'Frameworks & Agent Design', zh: '框架與設計', lecs: [
+        { n: 'L05', date: '10/7', zh: '框架與編排', en: 'Frameworks & Orchestration' },
+        { n: 'L06', date: '10/12', zh: '設計模式與骨架', en: 'Agent Design Patterns & Scaffolds' },
+      ] },
+      { theme: 'Memory & Multi-Agent Systems', zh: '記憶與多代理人', lecs: [
+        { n: 'L07', date: '10/14', zh: '記憶架構', en: 'Agent Memory Architectures' },
+        { n: 'L08', date: '10/19', zh: '多代理人系統', en: 'Multi-Agent Systems' },
+      ] },
+    ],
+  },
+  {
+    title: 'Week 5–11 · 調校、資料、評估、安全、應用',
+    groups: [
+      { theme: 'Optimization', zh: '調校', lecs: [
+        { n: 'L09', date: '10/21', zh: '調提示、微調、強化學習', en: 'Optimization' },
+        { n: 'L10', date: '10/26', zh: 'Terminal-Bench 評測', en: 'Guest Lecture: Terminal-Bench', guest: true },
+      ] },
+      { theme: 'Data for Agentic Systems', zh: '資料', lecs: [
+        { n: 'L11', date: '10/28', zh: 'Agent 需要什麼資料', en: 'What Data Do Agents Need?' },
+        { n: 'L12', date: '11/2', zh: '資料挑選與品質', en: 'Data Selection & Quality' },
+      ] },
+      { theme: 'Evaluation for Agentic Systems', zh: '評估', lecs: [
+        { n: 'L13', date: '11/4', zh: '評估基礎與基準設計', en: 'Evaluation Fundamentals & Benchmark Design' },
+        { n: 'L14', date: '11/9', zh: '對談 Andrew Ng', en: 'Fireside Chat with Andrew Ng', guest: true },
+        { n: 'L15', date: '11/11', zh: '用 LLM 當評審', en: 'LLM-as-Judge & Evaluation Infrastructure' },
+        { n: 'L16', date: '11/16', zh: 'SWE-bench', en: 'Guest Lecture: SWE-bench', guest: true },
+      ] },
+      { theme: 'Safety', zh: '安全', lecs: [
+        { n: 'L17', date: '11/18', zh: '安全與護欄', en: 'Agent Safety & Guardrails' },
+      ] },
+      { theme: 'Coding & Proactive Agents', zh: '應用', lecs: [
+        { n: 'L18', date: '11/30', zh: '寫程式的 Agent', en: 'Coding & Software Agents' },
+        { n: 'L19', date: '12/2', zh: '主動幫忙的 Agent', en: 'Proactive Agents' },
+      ] },
+      { theme: 'Open Problems & Final Demos', zh: '期末', lecs: [
+        { n: 'Demo', date: '12/9', zh: '期末專題發表', en: 'Final Project Demo Day' },
+      ] },
+    ],
+  },
+];
+
+const MapRow = ({ l, first }: { l: Lec; first: boolean }) => {
+  const today = l.n === `L${String(LECTURE.n).padStart(2, '0')}`;
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: '64px 1fr 66px',
+        alignItems: 'center',
+        gap: 10,
+        padding: '3px 12px 3px 14px',
+        borderTop: first ? 'none' : `1px solid ${c.line}`,
+        background: today ? c.stone : 'transparent',
+        boxShadow: today ? `inset 6px 0 0 ${c.cardinal}` : 'none',
+      }}
+    >
+      <div style={{ fontWeight: 700, fontSize: 21, color: today ? c.cardinal : c.text }}>{l.n}</div>
+      <div style={{ minWidth: 0 }}>
+        <div style={{ fontSize: 22, fontWeight: 600, lineHeight: 1.25, display: 'flex', alignItems: 'center', gap: 8 }}>
+          {l.zh}
+          {l.guest && <span style={{ fontSize: 16, fontWeight: 700, color: c.cardinal, border: `1px solid ${c.cardinal}`, borderRadius: 3, padding: '0 6px' }}>客座</span>}
+          {today && <span style={{ fontSize: 16, fontWeight: 700, color: '#fff', background: c.cardinal, borderRadius: 3, padding: '0 6px' }}>今天</span>}
+        </div>
+        <div style={{ fontSize: 16, color: c.muted, lineHeight: 1.25, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{l.en}</div>
+      </div>
+      <div style={{ fontSize: 19, color: c.muted, textAlign: 'right' }}>{l.date}</div>
+    </div>
+  );
+};
+
+const CourseMap: Page = () => (
+  <div style={pageFill}>
+    <Styles />
+    <Pad nav="課程地圖">
+      <div className="cz-fadeUp">
+        <ThemeTag>Course Map · 這門課在幹嘛</ThemeTag>
+        <Heading size={54}>前半學 Agent 由哪些零件組成，後半學怎麼調、怎麼評、怎麼守住安全</Heading>
+      </div>
+      <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 36, marginTop: 16, flex: 1, minHeight: 0, animationDelay: '0.08s' }}>
+        {TERM.map((col, ci) => (
+          <div key={col.title} style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+            <div style={{ background: c.head, borderBottom: `2px solid ${c.line}`, padding: '7px 14px', fontSize: 23, fontWeight: 700 }}>{col.title}</div>
+            {col.groups.map((g) => (
+              <div key={g.theme} style={{ display: 'grid', gridTemplateColumns: '200px 1fr', borderTop: `1px solid ${c.line}` }}>
+                <div style={{ padding: '5px 10px 5px 14px', borderRight: `1px solid ${c.line}` }}>
+                  <div style={{ fontSize: 22, fontWeight: 700, color: c.cardinal, lineHeight: 1.25 }}>{g.zh}</div>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, color: c.cardinal, opacity: 0.75, textTransform: 'uppercase', letterSpacing: '0.03em', lineHeight: 1.25, marginTop: 1 }}>{g.theme}</div>
+                </div>
+                <div>
+                  {g.lecs.map((l, i) => (
+                    <MapRow key={l.n} l={l} first={i === 0} />
+                  ))}
+                </div>
+              </div>
+            ))}
+            <div style={{ borderTop: `1px solid ${c.line}` }} />
+            {ci === 0 && (
+              <StoneCard style={{ marginTop: 'auto', padding: '16px 22px', fontSize: 22, lineHeight: 1.6 }}>
+                <b style={{ color: c.cardinal }}>課程：</b>Stanford CS 329Z · Fall 2026 · 每週一、三上課
+                <br />
+                <b style={{ color: c.cardinal }}>講師：</b>Diyi Yang、Michael Ryan、John Yang
+                <br />
+                <b style={{ color: c.cardinal }}>修課的人要做：</b>期末專題（佔 40%），自己做一個 Agent 系統上台 demo
+              </StoneCard>
+            )}
+          </div>
+        ))}
+      </div>
+    </Pad>
+    <Footer source={<span>課表：cs329z.stanford.edu · Schedule（Fall 2026）· 前後半分法照第 1 講投影片 p6</span>} />
+  </div>
+);
+CourseMap.transition = rise;
+
+// ── 3. 今天讀什麼：照課程網站的 Schedule 表格 ─────────────────
 
 const Schedule: Page = () => {
   const rows = [
@@ -988,6 +1120,7 @@ export const meta: SlideMeta = {
 
 export default [
   Cover,
+  CourseMap,
   Schedule,
   WarmUp,
   LectureIntro,
