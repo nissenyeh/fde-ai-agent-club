@@ -786,13 +786,80 @@ WarmUp.transition = rise;
 
 // ── 4. 講次介紹頁：原始封面＋講者＋這講在講什麼 ─────────────────
 
+// 這講的大綱：講次介紹頁列出來，每段的章節頁也從這裡取標題，左邊顯示走到哪
+const OUTLINE: [string, string, string][] = [
+  ['Agent 的歷史', 'CoT 讓模型先想再答，ReAct 讓模型邊想邊做', '細讀'],
+  ['Agent 的組成', 'LLM 核心、規劃推理、記憶、工具、外部環境', '細讀'],
+  ['複合式 AI 系統', 'RAG、工具呼叫、MCP；Workflow 和 Agent 差在誰決定步驟', '細讀'],
+  ['五個難題', '可靠度、訓練、長流程、安全、評估', '只讀結論'],
+];
+
+// 章節頁：左邊是這講大綱（目前這段標亮），右邊是這段的標題
+const OutlineDivider = ({ idx, steps }: { idx: number; steps?: string[] }) => (
+  <div style={cardinalFill}>
+    <Styles />
+    <BigWordmark />
+    <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 640, background: 'rgba(0,0,0,.18)', padding: '120px 56px 0 108px', display: 'flex', flexDirection: 'column', gap: 30 }}>
+      <div style={{ fontSize: 24, fontWeight: 700, color: c.pink, letterSpacing: '0.08em' }}>第 {LECTURE.n} 講在講什麼</div>
+      {OUTLINE.map(([t], i) => {
+        const now = i === idx;
+        const done = i < idx;
+        return (
+          <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 18, opacity: now ? 1 : 0.5 }}>
+            <span
+              style={{
+                width: 48,
+                height: 48,
+                flexShrink: 0,
+                borderRadius: '50%',
+                border: `2px solid ${now ? c.pink : c.navText}`,
+                background: now ? c.pink : 'transparent',
+                color: now ? c.cardinal : c.navText,
+                fontSize: 24,
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              {done ? '✓' : i + 1}
+            </span>
+            <span style={{ fontSize: now ? 36 : 30, fontWeight: now ? 700 : 600, lineHeight: 1.3 }}>{t}</span>
+          </div>
+        );
+      })}
+    </div>
+    <div style={{ position: 'absolute', left: 740, right: 120, top: 0, bottom: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <div className="cz-fadeUp" style={{ fontSize: 28, fontWeight: 700, color: c.pink, letterSpacing: '0.1em' }}>
+        第 {idx + 1} 段 / 共 {OUTLINE.length} 段
+      </div>
+      <h1 className="cz-fadeUp" style={{ fontSize: 104, fontWeight: 700, lineHeight: 1.15, margin: '18px 0 0', animationDelay: '0.1s' }}>
+        {OUTLINE[idx][0]}
+      </h1>
+      <div className="cz-fadeUp" style={{ width: 120, height: 6, background: c.cardinalHi, margin: '34px 0 26px', animationDelay: '0.18s' }} />
+      <div className="cz-fadeUp" style={{ fontSize: 34, lineHeight: 1.5, opacity: 0.9, animationDelay: '0.24s' }}>
+        {OUTLINE[idx][1]}
+      </div>
+      {steps && (
+        <div className="cz-fadeUp" style={{ marginTop: 36, animationDelay: '0.3s' }}>
+          <div style={{ fontSize: 22, fontWeight: 700, color: c.pink, letterSpacing: '0.08em', marginBottom: 12 }}>這段的順序</div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 10px', alignItems: 'center', fontSize: 26 }}>
+            {steps.map((t, i) => (
+              <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                {i > 0 && <span style={{ opacity: 0.6 }}>→</span>}
+                <span style={{ border: '1.5px solid rgba(236,240,241,.5)', borderRadius: 999, padding: '4px 16px' }}>{t}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+    <Footer light />
+  </div>
+);
+
 const LectureIntro: Page = () => {
-  const topics: [string, string, string][] = [
-    ['Agent 的歷史', 'CoT 讓模型先想再答，ReAct 讓模型邊想邊做', '細讀'],
-    ['Agent 的組成', 'LLM 核心、規劃推理、記憶、工具、外部環境', '細讀'],
-    ['複合式 AI 系統', 'RAG、工具呼叫、MCP；Workflow 和 Agent 差在誰決定步驟', '細讀'],
-    ['五個難題', '可靠度、訓練、長流程、安全、評估', '只讀結論'],
-  ];
+  const topics = OUTLINE;
   return (
     <div style={pageFill}>
       <Styles />
@@ -884,26 +951,11 @@ const PromptBox = ({ title, lines, verdict, ok }: { title: string; lines: [strin
 );
 
 const HIST: Agenda = {
-  part: 'PART 0 · Agent 的歷史',
+  part: '1 · Agent 的歷史',
   items: ['先發現、再解釋', 'Chain-of-Thought', 'CoT 為什麼有效', '讓 LLM 動手', 'ReAct 做法', 'ReAct 結果'],
 };
 
-const Part0: Page = () => (
-  <SectionDivider
-    part="PART 0 · HISTORY OF AGENTS"
-    title="Agent 怎麼來的：先學會想，再學會邊想邊做"
-    sub={
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 30 }}>
-        {HIST.items.map((t, i) => (
-          <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <span style={{ width: 40, height: 40, borderRadius: '50%', border: `2px solid ${c.pink}`, color: c.pink, fontSize: 22, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
-            {t}
-          </div>
-        ))}
-      </div>
-    }
-  />
-);
+const Part0: Page = () => <OutlineDivider idx={0} steps={HIST.items} />;
 Part0.transition = rise;
 
 const HistBackground: Page = () => (
@@ -1249,8 +1301,14 @@ ReActResult.transition = rise;
 
 // ── 5. 章節過渡 ────────────────────────────────────────────
 
-const Part1: Page = () => <SectionDivider part="PART 1 · AGENT ARCHITECTURES" title="Agent 由哪些零件組成" sub="一顆 LLM，加上規劃、記憶、工具，再接到外面的世界" />;
+const Part1: Page = () => <OutlineDivider idx={1} />;
 Part1.transition = rise;
+
+const Part3: Page = () => <OutlineDivider idx={2} />;
+Part3.transition = rise;
+
+const Part4: Page = () => <OutlineDivider idx={3} />;
+Part4.transition = rise;
 
 // ── 6. 架構圖頁：重畫成大字版＋原投影片縮圖 ──────────────────
 
@@ -1272,7 +1330,7 @@ const Components: Page = () => {
       <Styles />
       <Pad nav="正文">
         <div className="cz-fadeUp">
-          <ThemeTag>Part 1 · Agent 的組成</ThemeTag>
+          <ThemeTag>2 · Agent 的組成</ThemeTag>
           <Heading>Agent ＝ LLM 核心＋規劃、記憶、工具，再接上外部環境</Heading>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 520px', gap: 48, marginTop: 30, flex: 1, minHeight: 0 }}>
@@ -1354,7 +1412,7 @@ const ToolCall: Page = () => {
       <Styles />
       <Pad nav="正文">
         <div className="cz-fadeUp">
-          <ThemeTag>Part 1 · 工具呼叫</ThemeTag>
+          <ThemeTag>3 · 複合式 AI 系統 · 工具呼叫</ThemeTag>
           <Heading>工具呼叫分四步：選工具 → 填參數 → 檢查 → 執行</Heading>
         </div>
         <StoneCard style={{ marginTop: 26, padding: '16px 28px', fontSize: 28 }}>
@@ -1413,7 +1471,7 @@ const WorkflowVsAgent: Page = () => {
       <Styles />
       <Pad nav="正文">
         <div className="cz-fadeUp">
-          <ThemeTag>Part 1 · 複合式 AI 系統</ThemeTag>
+          <ThemeTag>3 · 複合式 AI 系統 · Workflow vs Agent</ThemeTag>
           <Heading>Workflow 和 Agent 差在：步驟由誰決定</Heading>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32, marginTop: 28 }}>
@@ -1593,7 +1651,7 @@ const Challenges: Page = () => {
       <Styles />
       <Pad nav="正文">
         <div className="cz-fadeUp">
-          <ThemeTag>Part 2 · Key Challenges</ThemeTag>
+          <ThemeTag>4 · 五個難題 · Key Challenges</ThemeTag>
           <Heading>做 Agent 的五個難題，也是這門課後半段的課表</Heading>
         </div>
         <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 22, marginTop: 34, animationDelay: '0.08s' }}>
@@ -1677,10 +1735,12 @@ export default [
   ReActResult,
   Part1,
   Components,
+  Part3,
   ToolCall,
   WorkflowVsAgent,
   SkillsErode,
   FieldNote,
+  Part4,
   Challenges,
   Q1,
   Close,

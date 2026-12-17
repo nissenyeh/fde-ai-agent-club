@@ -19,7 +19,7 @@ https://cs329z-club-slides.vercel.app （Vercel，公開）
 | 路徑 | 內容 |
 |---|---|
 | `slides/<YYYY-MM-DD>-l<NN>-<slug>/index.tsx` | 一場一份簡報，圖放同層 `assets/` |
-| `slides/cs329z-template/` | **範本**：22 頁，用第 1 講當示範內容。新場次從這裡複製 |
+| `slides/cs329z-template/` | **範本**：24 頁，用第 1 講當示範內容。新場次從這裡複製 |
 | `themes/cs329z.md` | 主題：色票、字型、元件，全部取自課程網站的 CSS |
 | `.claude/skills/cs329z-deck/` | 給 Claude Code 的做簡報流程（架構、內容偏好、截圖腳本） |
 
@@ -33,22 +33,24 @@ https://cs329z-club-slides.vercel.app （Vercel，公開）
 | 4 | 今天讀什麼（照網站 Schedule 表格） | `Schedule` |
 | 5 | 暖身討論 | `WarmUp` |
 | 6 | 講次介紹：原投影片封面＋講者＋這講在講什麼 | `LectureIntro`、`Avatar` |
-| 7 | Part 0 章節頁：Agent 的歷史 | `Part0` |
-| 8 | 背景：先發現、再解釋（兩條流程對照） | `HistBackground` |
+| 7 | 章節頁：左邊這講大綱（目前這段標亮），右邊標題取自講次介紹頁的大綱＋這段的順序 | `OutlineDivider`（大綱在 `OUTLINE`） |
+| 8 | 背景：先發現、再解釋（兩條流程對照）；第 8–13 頁上方有議程列 | `HistBackground`、`AgendaBar` |
 | 9 | CoT：一般 prompt vs CoT prompt 對照（示意例子） | `CoT`、`PromptBox` |
 | 10 | CoT 為什麼有效：產線比喻圖 | `CoTWhy` |
 | 11 | 另一條路線：三篇研究＋「會想 × 會做」2×2 | `ActLine` |
 | 12 | ReAct 做法：想／做／看執行紀錄＋原投影片 | `ReActLoop` |
 | 13 | ReAct 結果與影響：三個數字＋原投影片時間軸 | `ReActResult` |
-| 14 | 章節過渡 | `SectionDivider` |
+| 14 | 章節頁（第 2 段） | `OutlineDivider` |
 | 15 | 架構圖：重畫成大字版＋原投影片縮圖＋原文 | `Components`、`Quote`、`Term` |
-| 16 | 流程：步驟卡＋例子 | `ToolCall` |
-| 17 | 對照：A vs B | `WorkflowVsAgent` |
-| 18 | 數據：關鍵數字＋原始圖表 | `SkillsErode` |
-| 19 | 實務案例：社群 field note | `FieldNote`、`Flow` |
-| 20 | 格子：N 個並列概念 | `Challenges` |
-| 21 | 討論 | `Discuss` |
-| 22 | 收尾：下次讀什麼 | `Close` |
+| 16 | 章節頁（第 3 段） | `OutlineDivider` |
+| 17 | 流程：步驟卡＋例子 | `ToolCall` |
+| 18 | 對照：A vs B | `WorkflowVsAgent` |
+| 19 | 數據：關鍵數字＋原始圖表 | `SkillsErode` |
+| 20 | 實務案例：社群 field note | `FieldNote`、`Flow` |
+| 21 | 章節頁（第 4 段） | `OutlineDivider` |
+| 22 | 格子：N 個並列概念 | `Challenges` |
+| 23 | 討論 | `Discuss` |
+| 24 | 收尾：下次讀什麼 | `Close` |
 
 ## 教材
 
