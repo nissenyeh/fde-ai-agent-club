@@ -16,6 +16,7 @@ import l01Timeline from './assets/l01-p25-timeline.jpg';
 import kaplanFig1 from './assets/kaplan-2020-fig1.png';
 import weiEmergentFig2 from './assets/wei-2022-emergent-fig2.png';
 import weiCotFig3a from './assets/wei-2022-emergent-fig3a-cot.png';
+import l01Loop from './assets/l01-p22-loop.jpg';
 
 // ── 這份是範本：第 1 講的內容只是示範。新場次複製整個資料夾，改 LECTURE、頁面內容與 export 清單 ──
 
@@ -799,7 +800,7 @@ const OUTLINE: [string, string, string][] = [
 ];
 
 // 章節頁：左邊是這講大綱（目前這段標亮），右邊是這段的標題
-const OutlineDivider = ({ idx, steps }: { idx: number; steps?: string[] }) => (
+const OutlineDivider = ({ idx, steps, kicker, title, sub }: { idx: number; steps?: string[]; kicker?: string; title?: string; sub?: string }) => (
   <div style={cardinalFill}>
     <Styles />
     <BigWordmark />
@@ -835,14 +836,14 @@ const OutlineDivider = ({ idx, steps }: { idx: number; steps?: string[] }) => (
     </div>
     <div style={{ position: 'absolute', left: 740, right: 120, top: 0, bottom: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
       <div className="cz-fadeUp" style={{ fontSize: 28, fontWeight: 700, color: c.pink, letterSpacing: '0.1em' }}>
-        第 {idx + 1} 段 / 共 {OUTLINE.length} 段
+        {kicker ?? `第 ${idx + 1} 段 / 共 ${OUTLINE.length} 段`}
       </div>
       <h1 className="cz-fadeUp" style={{ fontSize: steps ? 88 : 104, fontWeight: 700, lineHeight: 1.15, margin: '18px 0 0', animationDelay: '0.1s' }}>
-        {OUTLINE[idx][0]}
+        {title ?? OUTLINE[idx][0]}
       </h1>
       <div className="cz-fadeUp" style={{ width: 120, height: 6, background: c.cardinalHi, margin: steps ? '26px 0 20px' : '34px 0 26px', animationDelay: '0.18s' }} />
       <div className="cz-fadeUp" style={{ fontSize: 34, lineHeight: 1.5, opacity: 0.9, animationDelay: '0.24s' }}>
-        {OUTLINE[idx][1]}
+        {sub ?? OUTLINE[idx][1]}
       </div>
       {steps && (
         <div className="cz-fadeUp" style={{ marginTop: 30, animationDelay: '0.3s' }}>
@@ -960,15 +961,26 @@ const PromptBox = ({ title, lines, verdict, ok }: { title: string; lines: [strin
 
 const HIST: Agenda = {
   part: '1 · Agent 的歷史',
-  items: ['先發現再解釋', 'GPT-3', 'Chain-of-Thought', 'CoT 為何有效', '讓 LLM 動手', 'ReAct 做法', 'ReAct 結果', '產品三代'],
+  items: ['先發現再解釋', 'GPT-3', 'Chain-of-Thought', 'CoT 為何有效'],
   story: [
     '放大規模能預測整體變強，但新能力要放大後才發現、再回頭解釋',
     'GPT-3 讓學新任務從「改模型」變成「改 prompt」：給幾個範例就會',
-    '在 prompt 裡示範推理過程（CoT），模型的答案就變準',
+    '模型大到一定規模，在 prompt 裡示範推理過程（CoT），答案就變準',
     'CoT 有效，是因為多寫幾個字，模型就多想幾趟',
+  ],
+};
+
+// 歷史的下半段：從「會想」到「會做」
+const HIST2: Agenda = {
+  part: '1 · 從會想到會做',
+  items: ['Agent 是什麼', '讓 LLM 動手', 'ReAct 的問題', 'ReAct 做法', 'ReAct 結果', 'Agent 前身', '產品三代'],
+  story: [
+    'Agent 是「會感知環境、自己行動」的東西，這個詞比 LLM 早了 50 年',
     '另一條路線讓 LLM 動手做事，但它動手前不會先想',
+    'ReAct 問：想和做一直分開研究，合起來會不會更好？',
     'ReAct 把「想、做、看」接成迴圈，一直做到任務完成',
-    '想和做互相幫忙：幻覺變少、成功率變高，但不是每題都贏 CoT',
+    'ReAct 比只想、只做都準；問答題跟 CoT 搭配最好',
+    'ReAct 是今天 agent 的前身：半年後 AutoGPT 這類 agent 出現',
     '產品照同一條路走：只會回答 → 幫你寫 → 自己跑完想、做、看',
   ],
 };
@@ -1122,7 +1134,7 @@ const CoT: Page = () => (
     <Styles />
     <Pad nav="正文" agenda={HIST} step={2}>
       <div className="cz-fadeUp">
-        <Heading>Chain-of-Thought（CoT）：示範推理過程，答案就變準</Heading>
+        <Heading size={52}>研究發現：模型大到一定規模，示範思維鏈（CoT）就能提高準確率</Heading>
       </div>
       <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 1.35fr', gap: 28, marginTop: 14, animationDelay: '0.08s' }}>
         <PromptBox title="一般 prompt" ok={false} lines={[['問', '達文西出生的國家，現在的首都是哪裡？'], ['答', '']]} verdict="佛羅倫斯（被最明顯的聯想帶走）" />
@@ -1240,6 +1252,81 @@ const CoTWhy: Page = () => {
 };
 CoTWhy.transition = rise;
 
+// 過渡頁：歷史的下半段
+const HistTurn: Page = () => (
+  <OutlineDivider idx={0} kicker="第 1 段 · 下半" title="從會想，到會做" sub="模型會推理之後，下一步是讓它在環境裡行動：這就是 agent" steps={HIST2.story} />
+);
+HistTurn.transition = rise;
+
+// Agent 名詞定義：課程 p19–22
+const AgentDef: Page = () => {
+  const timeline: [string, string, string][] = [
+    ['1973', '第一次用在 AI', 'Hewitt 等人 ACTOR'],
+    ['1980', '多個 agent 協商分工', 'Contract Net'],
+    ['1986', '心智由許多 agent 組成', 'Minsky'],
+    ['1994', '設計自主 agent', 'Maes'],
+    ['1995', '四個特性、教科書定義', 'Wooldridge & Jennings、Russell & Norvig'],
+    ['1998', 'agent–環境迴圈', 'Sutton & Barto'],
+    ['2015', '強化學習玩 Atari', 'DQN'],
+  ];
+  const props: [string, string, string][] = [
+    ['Autonomy', '自主', '不用人一步步下指令'],
+    ['Social ability', '社交', '能跟人或其他 agent 互動'],
+    ['Reactivity', '反應', '環境變了會跟著回應'],
+    ['Proactivity', '主動', '會為了目標主動做事'],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文" agenda={HIST2} step={0}>
+        <div className="cz-fadeUp">
+          <Heading size={52}>Agent＝會感知環境、自己採取行動的東西；這個詞比 LLM 早了 50 年</Heading>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '0.8fr 1.2fr', gap: 24, marginTop: 18 }}>
+          <Quote en={<><b>agens</b>: one who acts</>} zh="字源是拉丁文，意思是「行動的人」（15 世紀末）" />
+          <Quote en="anything that perceives through sensors and acts through actuators" zh="透過感測器感知、透過執行器行動的任何東西（Russell & Norvig 教科書，1995）" />
+        </div>
+        {/* 時間軸 */}
+        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: `repeat(${timeline.length}, 1fr)`, marginTop: 22, animationDelay: '0.08s' }}>
+          {timeline.map(([y, d, who], i) => (
+            <div key={y} style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingRight: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'center' }}>
+                <span style={{ width: 16, height: 16, borderRadius: '50%', background: i === timeline.length - 2 ? c.cardinal : c.faint, flexShrink: 0 }} />
+                <span style={{ flex: 1, height: 3, background: c.line }} />
+              </div>
+              <div style={{ fontSize: 26, fontWeight: 700, color: i === timeline.length - 2 ? c.cardinal : c.text }}>{y}</div>
+              <div style={{ fontSize: 21, lineHeight: 1.35 }}>{d}</div>
+              <div style={{ fontSize: 18, color: c.muted, lineHeight: 1.3 }}>{who}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 640px', gap: 28, marginTop: 20, flex: 1, minHeight: 0 }}>
+          <Card style={{ padding: '14px 24px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ fontSize: 25, fontWeight: 700 }}>Wooldridge & Jennings（1995）：agent 的四個特性</div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+              {props.map(([en, zh, d]) => (
+                <div key={en} style={{ background: c.stone, padding: '8px 14px', borderLeft: `5px solid ${c.cardinal}` }}>
+                  <div style={{ fontSize: 23, fontWeight: 700 }}>{zh} <span style={{ fontSize: 19, color: c.muted, fontWeight: 600 }}>{en}</span></div>
+                  <div style={{ fontSize: 20, color: c.soft }}>{d}</div>
+                </div>
+              ))}
+            </div>
+          </Card>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <img src={l01Loop} alt="原投影片 p22：Sutton 與 Barto 的 agent–environment 迴圈" style={{ display: 'block', width: '100%', maxHeight: 230, objectFit: 'contain', border: `1.5px solid ${c.line}` }} />
+            <div style={{ fontSize: 19, color: c.muted }}>原投影片 p22：agent 做動作 → 環境回傳新狀態和獎勵 → 再決定下一步</div>
+          </div>
+        </div>
+        <BlackCard style={{ marginTop: 14 }}>
+          LLM 時代沿用同一個迴圈，<span style={{ color: c.pink }}>把做決定的大腦換成 LLM</span>
+        </BlackCard>
+      </Pad>
+      <Footer source={<Src p={19} extra="p20–22" />} />
+    </div>
+  );
+};
+AgentDef.transition = rise;
+
 const ActLine: Page = () => {
   const works = [
     { k: 'SayCan', who: 'Google · 2022', d: '把「我打翻飲料了」拆成機器人做得到的動作', eg: '找海綿 → 拿起來 → 拿過去' },
@@ -1249,7 +1336,7 @@ const ActLine: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST} step={4}>
+      <Pad nav="正文" agenda={HIST2} step={1}>
         <div className="cz-fadeUp">
           <Heading>另一條路線：讓 LLM 在環境裡動手做事</Heading>
         </div>
@@ -1295,6 +1382,64 @@ const ActLine: Page = () => {
 };
 ActLine.transition = rise;
 
+// ReAct 的問題意識：論文 p1–2、p5
+const ReActProblem: Page = () => {
+  const lanes = [
+    { k: '只想', eg: '推理路線，例：CoT', d: '只用模型腦中的知識推理，不接觸外界', bad: '論文稱它是 "static black box"：會編造事實，錯誤一路傳下去' },
+    { k: '只做', eg: '行動路線，例：WebGPT、SayCan', d: '看到狀況就直接輸出動作', bad: '不會針對目標先想，也不記得做到哪；任務一長就迷路' },
+  ];
+  const arms: [string, string, boolean][] = [
+    ['Standard', '只給答案', false],
+    ['CoT', '只留「想」', false],
+    ['Act', '只留「做、看」', false],
+    ['ReAct', '想＋做＋看', true],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文" agenda={HIST2} step={2}>
+        <div className="cz-fadeUp">
+          <Heading size={52}>ReAct 的問題意識：「想」和「做」一直分開研究，合起來會更好嗎？</Heading>
+        </div>
+        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginTop: 20, animationDelay: '0.08s' }}>
+          {lanes.map((l) => (
+            <Card key={l.k} style={{ padding: '22px 28px', display: 'flex', flexDirection: 'column', gap: 12, borderTop: `8px solid ${c.faint}` }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
+                <span style={{ fontSize: 34, fontWeight: 700 }}>{l.k}</span>
+                <span style={{ fontSize: 21, color: c.muted, fontWeight: 600 }}>{l.eg}</span>
+              </div>
+              <div style={{ fontSize: 27, lineHeight: 1.45 }}>{l.d}</div>
+              <div style={{ fontSize: 24, lineHeight: 1.45, color: c.cardinal, background: c.stone, padding: '10px 16px' }}>缺點：{l.bad}</div>
+            </Card>
+          ))}
+        </div>
+        <Quote
+          style={{ marginTop: 24 }}
+          en="… if such a combination can bring systematic benefits compared to reasoning or acting alone."
+          zh="論文要回答的問題：把兩者結合起來，能不能比只推理或只行動，帶來系統性的好處？"
+        />
+        <div style={{ fontSize: 28, fontWeight: 700, marginTop: 28 }}>
+          實驗怎麼比：同一個模型、同一組人寫的示範，刪掉不同部分當對照組
+        </div>
+        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginTop: 10, animationDelay: '0.14s' }}>
+          {arms.map(([k, d, star]) => (
+            <div key={k} style={{ padding: '20px 24px', background: star ? c.cardinal : c.stone, color: star ? '#fff' : c.text, border: `1px solid ${star ? c.cardinal : c.line}`, borderRadius: 4 }}>
+              <div style={{ fontSize: 34, fontWeight: 700 }}>{k}</div>
+              <div style={{ fontSize: 25, opacity: 0.9 }}>{d}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ flex: 1 }} />
+        <BlackCard>
+          比的是同一個模型（凍結的 PaLM-540B）的四種 prompt 寫法，<span style={{ color: c.pink }}>模型本身完全沒改</span>
+        </BlackCard>
+      </Pad>
+      <Footer source={<PaperSrc items={[['Yao et al., 2022（ReAct）', '2210.03629']]} />} />
+    </div>
+  );
+};
+ReActProblem.transition = rise;
+
 const ReActLoop: Page = () => {
   const trace: [string, string][] = [
     ['想', '我需要先查達文西的出生地'],
@@ -1306,7 +1451,7 @@ const ReActLoop: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST} step={5}>
+      <Pad nav="正文" agenda={HIST2} step={3}>
         <div className="cz-fadeUp">
           <Heading>ReAct：想、做、看，反覆到完成</Heading>
         <div style={{ fontSize: 22, color: c.muted, marginTop: 6 }}>Yao 等人，2022；ICLR 2023</div>
@@ -1344,66 +1489,136 @@ const ReActLoop: Page = () => {
 };
 ReActLoop.transition = rise;
 
-const ReActResult: Page = () => (
-  <div style={pageFill}>
-    <Styles />
-    <Pad nav="正文" agenda={HIST} step={6}>
-      <div className="cz-fadeUp">
-        <Heading>ReAct 的結果：想和做互相幫忙，但不是每題都贏</Heading>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 22, marginTop: 24 }}>
-        <Card style={{ padding: '20px 24px', borderTop: `8px solid ${c.cardinal}` }}>
-          <div style={{ fontSize: 26, fontWeight: 700, color: c.cardinal }}>做 → 幫想</div>
-          <div style={{ fontSize: 23, lineHeight: 1.5, marginTop: 6 }}>查真實資料，幻覺變少</div>
-          <div style={{ display: 'flex', gap: 18, alignItems: 'baseline', marginTop: 10 }}>
-            <span style={{ fontSize: 50, fontWeight: 700, color: c.cardinal }}>0%</span>
-            <span style={{ fontSize: 22, color: c.soft }}>vs CoT 56%</span>
-          </div>
-          <div style={{ fontSize: 20, color: c.muted, lineHeight: 1.4 }}>答錯的題目裡，原因是幻覺的比例（HotpotQA）</div>
-        </Card>
-        <Card style={{ padding: '20px 24px', borderTop: `8px solid ${c.cardinal}` }}>
-          <div style={{ fontSize: 26, fontWeight: 700, color: c.cardinal }}>想 → 幫做</div>
-          <div style={{ fontSize: 23, lineHeight: 1.5, marginTop: 6 }}>先想再做，互動任務成功率比模仿學習、強化學習高</div>
-          <div style={{ display: 'flex', gap: 22, alignItems: 'baseline', marginTop: 10 }}>
-            <span style={{ fontSize: 44, fontWeight: 700, color: c.cardinal }}>+34</span>
-            <span style={{ fontSize: 44, fontWeight: 700, color: c.cardinal }}>+10</span>
-          </div>
-          <div style={{ fontSize: 20, color: c.muted, lineHeight: 1.4 }}>百分點：ALFWorld（家務）、WebShop（網購）</div>
-        </Card>
-        <Card style={{ padding: '20px 24px', borderTop: `8px solid ${c.faint}` }}>
-          <div style={{ fontSize: 26, fontWeight: 700, color: c.muted }}>誠實說明</div>
-          <div style={{ fontSize: 23, lineHeight: 1.5, marginTop: 6 }}>部分問答題略輸 CoT，兩者搭配最好</div>
-          <div style={{ display: 'flex', gap: 16, alignItems: 'baseline', marginTop: 10, fontSize: 22, flexWrap: 'wrap' }}>
-            <span>ReAct <b style={{ fontSize: 34 }}>27.4</b></span>
-            <span>CoT <b style={{ fontSize: 34 }}>29.4</b></span>
-            <span style={{ color: c.cardinal }}>搭配 <b style={{ fontSize: 34 }}>35.1</b></span>
-          </div>
-          <div style={{ fontSize: 20, color: c.muted, lineHeight: 1.4 }}>HotpotQA 完全答對率（EM）</div>
-        </Card>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 760px', gap: 32, marginTop: 22, flex: 1, minHeight: 0 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ fontSize: 26, lineHeight: 1.55 }}>
-            ReAct 不是第一個結合「想」和「做」的研究。它的貢獻是提出<b style={{ color: c.cardinal }}>通用框架</b>，並系統性證明兩邊互相加強。
-          </div>
-          <div style={{ fontSize: 26, lineHeight: 1.55 }}>
-            <b>影響：</b>LangChain 等框架拿它當 Agent 的預設寫法；今天模型內建的 tool use，底層邏輯仍是這個循環。
-          </div>
-          <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <Term size={22} en="模仿學習" plain="照人類的示範動作學" />
-            <Term size={22} en="強化學習" plain="自己試錯，做對給獎勵" />
+const ReActResult: Page = () => {
+  type Bar = [string, number, boolean];
+  const groups: { k: string; sub: string; max: number; bars: Bar[]; note?: string }[] = [
+    { k: 'FEVER', sub: '事實查核（準確率 %）', max: 70, bars: [['Standard', 57.1, false], ['CoT（只想）', 56.3, false], ['Act（只做）', 58.9, false], ['ReAct', 60.9, true]] },
+    { k: 'HotpotQA', sub: '多步問答（完全答對 %）', max: 70, bars: [['Standard', 28.7, false], ['CoT（只想）', 29.4, false], ['Act（只做）', 25.7, false], ['ReAct', 27.4, true]], note: 'ReAct 略輸 CoT；兩者搭配 35.1 最高' },
+  ];
+  const inter: [string, string, number, number][] = [
+    ['ALFWorld', '文字版家務遊戲', 45, 71],
+    ['WebShop', '模擬網購', 30.1, 40.0],
+  ];
+  const BarRow = ([k, v, star]: Bar, max: number) => (
+    <div key={k} style={{ display: 'grid', gridTemplateColumns: '190px 1fr 80px', alignItems: 'center', gap: 12, fontSize: 24 }}>
+      <span style={{ fontWeight: star ? 700 : 600, color: star ? c.cardinal : c.soft }}>{k}</span>
+      <span style={{ height: 30, background: c.head }}>
+        <span style={{ display: 'block', height: '100%', width: `${(v / max) * 100}%`, background: star ? c.cardinal : c.faint }} />
+      </span>
+      <b style={{ color: star ? c.cardinal : c.text }}>{v}</b>
+    </div>
+  );
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文" agenda={HIST2} step={4}>
+        <div className="cz-fadeUp">
+          <Heading size={52}>結果：ReAct 比「只想」和「只做」都準，問答題跟 CoT 搭配最好</Heading>
+        </div>
+        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr', gap: 26, marginTop: 20, animationDelay: '0.08s' }}>
+          <Card style={{ padding: '18px 26px', display: 'flex', flexDirection: 'column', gap: 22 }}>
+            {groups.map((g) => (
+              <div key={g.k} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div style={{ fontSize: 27, fontWeight: 700 }}>
+                  {g.k} <span style={{ fontSize: 20, color: c.muted, fontWeight: 600 }}>{g.sub}</span>
+                </div>
+                {g.bars.map((b) => BarRow(b, g.max))}
+                {g.note && <div style={{ fontSize: 23, color: c.cardinal, fontWeight: 600 }}>{g.note}</div>}
+              </div>
+            ))}
+          </Card>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <Card style={{ padding: '18px 26px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+              <div style={{ fontSize: 27, fontWeight: 700 }}>互動任務 <span style={{ fontSize: 20, color: c.muted, fontWeight: 600 }}>成功率 %，最佳一次</span></div>
+              {inter.map(([k, d, a, r]) => (
+                <div key={k} style={{ display: 'grid', gridTemplateColumns: '190px 1fr', alignItems: 'center', gap: 10 }}>
+                  <div>
+                    <div style={{ fontSize: 23, fontWeight: 700 }}>{k}</div>
+                    <div style={{ fontSize: 18, color: c.muted }}>{d}</div>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, fontSize: 22 }}>
+                    <span style={{ color: c.muted }}>Act <b style={{ fontSize: 30 }}>{a}</b></span>
+                    <span style={{ color: c.muted }}>→</span>
+                    <span style={{ color: c.cardinal }}>ReAct <b style={{ fontSize: 40 }}>{r}</b></span>
+                  </div>
+                </div>
+              ))}
+              <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.45 }}>也比用大量資料訓練的模仿學習、強化學習方法高 34、10 個百分點</div>
+            </Card>
+            <StoneCard style={{ padding: '18px 26px', borderLeft: `8px solid ${c.cardinal}`, flex: 1 }}>
+              <div style={{ fontSize: 27, fontWeight: 700, color: c.cardinal }}>為什麼更準</div>
+              <div style={{ fontSize: 24, lineHeight: 1.6, marginTop: 6 }}>
+                <b>做 → 幫想：</b>查真實資料，答錯的題目裡幻覺佔 0%（CoT 是 56%）
+                <br />
+                <b>想 → 幫做：</b>先想再做，長任務不容易迷路
+              </div>
+            </StoneCard>
           </div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <img src={l01Timeline} alt="原投影片 p25：ReAct、ChatGPT、GPT-4、BabyAGI、AutoGPT 時間軸" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}` }} />
-          <div style={{ fontSize: 20, color: c.muted }}>原投影片 p25：ReAct（2022/10）之後半年，AutoGPT 這類 Agent 出現</div>
-        </div>
-      </div>
-    </Pad>
-    <Footer source={<PaperSrc items={[['Yao et al., 2022（ReAct）', '2210.03629']]} p={37} />} />
-  </div>
-);
+        <div style={{ flex: 1 }} />
+        <BlackCard style={{ fontSize: 26 }}>
+          想和做互相幫忙；但 ReAct 很依賴搜尋品質，搜不到有用資料就容易卡住，<span style={{ color: c.pink }}>所以問答題跟 CoT 搭配最好</span>
+        </BlackCard>
+      </Pad>
+      <Footer source={<PaperSrc items={[['Yao et al., 2022（ReAct）Table 1–4', '2210.03629']]} p={37} />} />
+    </div>
+  );
+};
 ReActResult.transition = rise;
+
+// ReAct 是 agent 的前身：課程 p25、p29
+const AgentPrecursor: Page = () => {
+  const map: [string, string, string][] = [
+    ['模型本身', 'LLM Core', 'LLM 核心'],
+    ['Think[…]', 'Planning & Reasoning', '規劃與推理'],
+    ['到目前為止的紀錄', 'Memory', '記憶'],
+    ['Act:', 'Tools', '工具'],
+    ['Obs:', 'Environment', '外部環境'],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文" agenda={HIST2} step={5}>
+        <div className="cz-fadeUp">
+          <Heading size={52}>ReAct 是今天 agent 的前身：課程直接拿它的紀錄來拆解 agent</Heading>
+        </div>
+        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 30, marginTop: 22, animationDelay: '0.08s' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ fontSize: 26, fontWeight: 700 }}>時間上：ReAct 之後半年，agent 接連出現</div>
+            <img src={l01Timeline} alt="原投影片 p25：ReAct、ChatGPT、GPT-4、BabyAGI、AutoGPT 時間軸" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}` }} />
+            <div style={{ fontSize: 20, color: c.muted }}>原投影片 p25：ReAct（2022/10）→ ChatGPT → GPT-4 → BabyAGI、AutoGPT（2023/3）</div>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ fontSize: 26, fontWeight: 700 }}>結構上：ReAct 紀錄的每一塊，都是 agent 的一個元件</div>
+            <div style={{ border: `1.5px solid ${c.line}`, fontSize: 26 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 40px 1.3fr', background: c.head, fontWeight: 700, padding: '8px 16px', color: c.muted }}>
+                <span>ReAct 紀錄裡的</span>
+                <span />
+                <span>Agent 的元件</span>
+              </div>
+              {map.map(([a, en, zh], i) => (
+                <div key={en} style={{ display: 'grid', gridTemplateColumns: '1fr 40px 1.3fr', alignItems: 'center', padding: '18px 18px', borderTop: `1px solid ${c.line}`, background: i % 2 ? c.bg : c.stone }}>
+                  <span style={{ fontFamily: a.includes(':') || a.includes('[') ? 'ui-monospace, Menlo, monospace' : FONT }}>{a}</span>
+                  <span style={{ color: c.muted }}>→</span>
+                  <span>
+                    <b style={{ color: c.cardinal }}>{en}</b> <span style={{ color: c.soft }}>{zh}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div style={{ fontSize: 20, color: c.muted }}>原投影片 p29「Anatomy of an Agent」，標註 ReAct: Yao et al., 2022</div>
+          </div>
+        </div>
+        <div style={{ flex: 1 }} />
+        <BlackCard>
+          ReAct 的「想、做、看」，<span style={{ color: c.pink }}>就是今天 agent 迴圈的骨架</span>
+        </BlackCard>
+      </Pad>
+      <Footer source={<Src p={25} extra="p29" />} />
+    </div>
+  );
+};
+AgentPrecursor.transition = rise;
 
 // 產品三代：用 ReAct 的「想、做、看」看每一代做到哪一步（課程沒談產品，分期是讀書會整理）
 const Products: Page = () => {
@@ -1424,7 +1639,7 @@ const Products: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST} step={7}>
+      <Pad nav="正文" agenda={HIST2} step={6}>
         <div className="cz-fadeUp">
           <Heading>ReAct 之後的產品：三代各自做到迴圈的哪一步</Heading>
         </div>
@@ -1910,9 +2125,13 @@ export default [
   GPT3,
   CoT,
   CoTWhy,
+  HistTurn,
+  AgentDef,
   ActLine,
+  ReActProblem,
   ReActLoop,
   ReActResult,
+  AgentPrecursor,
   Products,
   Part1,
   Components,
