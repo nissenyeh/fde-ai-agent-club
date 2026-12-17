@@ -58,6 +58,6 @@ description: |
 ## 3. 視覺規格
 
 見 `themes/cs329z.md`。元件都在範本 `index.tsx` 裡：
-`NavBar`（頂端紅條，`nav` 指定這頁屬於哪一段）、`ThemeTag`、`Heading`、`Card`、`StoneCard`、`BlackCard`、`Num`、`MatLinks`、`Avatar`、
+`NavBar`（頂端紅條，`nav` 指定這頁屬於哪一段）、`AgendaBar`（章節議程列：一個 Part 超過三頁就加，`<Pad agenda={HIST} step={N}>`，章節頁也列出同一份清單，讓大家不迷失故事線）、`ThemeTag`、`Heading`、`Card`、`StoneCard`、`BlackCard`、`Num`、`MatLinks`、`Avatar`、
 `Quote`、`Term`、`Tag`、`DqTag`、`Hint`、`Src`、`Footer`、`SectionDivider`、`Discuss`、`Chip`、`Flow`。
 新頁照範本寫法：`const X: Page = () => …; X.transition = rise;`，再加進檔尾 `export default [...]`。

@@ -159,10 +159,61 @@ const NavBar = ({ active }: { active?: Nav }) => (
   </div>
 );
 
-const Pad = ({ children, nav }: { children: React.ReactNode; nav?: Nav }) => (
+type Agenda = { part: string; items: string[] };
+
+// 章節議程列：放在紅色導覽列下方，標出這段故事線走到哪一步
+const AgendaBar = ({ agenda, current }: { agenda: Agenda; current: number }) => (
+  <div
+    style={{
+      position: 'absolute',
+      top: 66,
+      left: 0,
+      right: 0,
+      height: 54,
+      background: c.stone,
+      borderBottom: `1px solid ${c.line}`,
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10,
+      padding: '0 108px',
+      zIndex: 3,
+    }}
+  >
+    <span style={{ fontSize: 21, fontWeight: 700, color: c.cardinal, letterSpacing: '0.06em', marginRight: 14, whiteSpace: 'nowrap' }}>{agenda.part}</span>
+    {agenda.items.map((t, i) => {
+      const done = i < current;
+      const now = i === current;
+      return (
+        <span key={t} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          {i > 0 && <span style={{ width: 22, height: 2, background: done || now ? c.cardinal : c.line }} />}
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              fontSize: 21,
+              fontWeight: now ? 700 : 600,
+              whiteSpace: 'nowrap',
+              padding: '5px 14px',
+              borderRadius: 999,
+              background: now ? c.cardinal : 'transparent',
+              color: now ? '#fff' : done ? c.text : c.faint,
+            }}
+          >
+            <span style={{ fontSize: 18, opacity: 0.85 }}>{done ? '✓' : i + 1}</span>
+            {t}
+          </span>
+        </span>
+      );
+    })}
+  </div>
+);
+
+const Pad = ({ children, nav, agenda, step = 0 }: { children: React.ReactNode; nav?: Nav; agenda?: Agenda; step?: number }) => (
   <>
     <NavBar active={nav} />
-    <div className="cz" style={{ position: 'absolute', inset: 0, padding: '112px 108px 96px', display: 'flex', flexDirection: 'column' }}>
+    {agenda && <AgendaBar agenda={agenda} current={step} />}
+    <div className="cz" style={{ position: 'absolute', inset: 0, padding: `${agenda ? 146 : 112}px 108px 96px`, display: 'flex', flexDirection: 'column' }}>
       {children}
     </div>
   </>
@@ -832,17 +883,34 @@ const PromptBox = ({ title, lines, verdict, ok }: { title: string; lines: [strin
   </Card>
 );
 
+const HIST: Agenda = {
+  part: 'PART 0 · Agent 的歷史',
+  items: ['先發現、再解釋', 'Chain-of-Thought', 'CoT 為什麼有效', '讓 LLM 動手', 'ReAct 做法', 'ReAct 結果'],
+};
+
 const Part0: Page = () => (
-  <SectionDivider part="PART 0 · HISTORY OF AGENTS" title="Agent 怎麼來的：先學會想，再學會邊想邊做" sub="2022 年的兩個發現：CoT 讓模型先推理再回答，ReAct 讓模型邊推理邊動手" />
+  <SectionDivider
+    part="PART 0 · HISTORY OF AGENTS"
+    title="Agent 怎麼來的：先學會想，再學會邊想邊做"
+    sub={
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 30 }}>
+        {HIST.items.map((t, i) => (
+          <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <span style={{ width: 40, height: 40, borderRadius: '50%', border: `2px solid ${c.pink}`, color: c.pink, fontSize: 22, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
+            {t}
+          </div>
+        ))}
+      </div>
+    }
+  />
 );
 Part0.transition = rise;
 
 const HistBackground: Page = () => (
   <div style={pageFill}>
     <Styles />
-    <Pad nav="正文">
+    <Pad nav="正文" agenda={HIST} step={0}>
       <div className="cz-fadeUp">
-        <ThemeTag>Part 0 · Agent 的歷史</ThemeTag>
         <Heading>LLM 的很多能力，是先發現、再解釋</Heading>
       </div>
       <div style={{ fontSize: 30, lineHeight: 1.5, marginTop: 20 }}>
@@ -850,28 +918,37 @@ const HistBackground: Page = () => (
       </div>
       <div className="cz-fadeUp" style={{ display: 'flex', flexDirection: 'column', gap: 22, marginTop: 30, animationDelay: '0.08s' }}>
         {[
-          { k: '傳統軟體工程', steps: ['先寫規格', '照規格實作', '測試符合預期'], strong: false },
-          { k: 'LLM 研究', steps: ['把規模放大', '做實驗、觀察', '回頭解釋為什麼'], strong: true },
+          { k: '傳統軟體工程', steps: ['先寫規格', '照規格實作', '測試符合預期'], strong: false, scaling: false },
+          { k: 'LLM 研究', steps: ['把規模放大', '做實驗、觀察', '回頭解釋為什麼'], strong: true, scaling: true },
         ].map((r) => (
-          <Card key={r.k} style={{ padding: '32px 34px', display: 'grid', gridTemplateColumns: '280px 1fr', alignItems: 'center', borderLeft: `10px solid ${r.strong ? c.cardinal : c.line}` }}>
+          <Card key={r.k} style={{ padding: '24px 34px', display: 'grid', gridTemplateColumns: '280px 1fr', alignItems: 'center', borderLeft: `10px solid ${r.strong ? c.cardinal : c.line}` }}>
             <div style={{ fontSize: 36, fontWeight: 700, color: r.strong ? c.cardinal : c.muted }}>{r.k}</div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               {r.steps.map((t, i) => (
                 <span key={t} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                  <span style={{ fontSize: 34, fontWeight: 600, padding: '14px 30px', background: r.strong ? c.cardinal : c.stone, color: r.strong ? '#fff' : c.text, border: `1px solid ${r.strong ? c.cardinal : c.line}`, borderRadius: 4 }}>{t}</span>
+                  <span style={{ fontSize: 34, fontWeight: 600, padding: '14px 30px', background: r.strong ? c.cardinal : c.stone, color: r.strong ? '#fff' : c.text, border: `1px solid ${r.strong ? c.cardinal : c.line}`, borderRadius: 4, display: 'inline-flex', flexDirection: 'column', alignItems: 'center', lineHeight: 1.2 }}>
+                    {t}
+                    {r.scaling && i === 0 && <span style={{ fontSize: 20, fontWeight: 600, color: c.pink, marginTop: 4 }}>Scaling Laws</span>}
+                  </span>
                   {i < r.steps.length - 1 && <span style={{ fontSize: 34, color: c.muted }}>→</span>}
                 </span>
               ))}
             </div>
+            {r.scaling && (
+              <div style={{ gridColumn: '2', marginTop: 18, fontSize: 24, lineHeight: 1.5 }}>
+                <b style={{ color: c.cardinal }}>Scaling Laws（規模定律）</b>
+                <span style={{ color: c.soft }}>：模型、資料、算力一起放大，錯誤率照可預測的曲線往下降（Kaplan 等人，OpenAI，2020）。但會多出哪些能力，要放大後做實驗才知道。</span>
+              </div>
+            )}
           </Card>
         ))}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 34 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 24 }}>
         {[
           ['CoT', 'Chain-of-Thought，2022', '讓模型先想，再回答'],
           ['ReAct', 'Reason + Act，2022', '讓模型邊想邊做'],
         ].map(([k, en, d]) => (
-          <StoneCard key={k} style={{ padding: '30px 34px', display: 'flex', alignItems: 'baseline', gap: 20 }}>
+          <StoneCard key={k} style={{ padding: '20px 34px', display: 'flex', alignItems: 'baseline', gap: 20 }}>
             <span style={{ fontSize: 44, fontWeight: 700, color: c.cardinal }}>{k}</span>
             <span>
               <span style={{ fontSize: 30, fontWeight: 700 }}>{d}</span>
@@ -885,7 +962,7 @@ const HistBackground: Page = () => (
         今天的兩個發現都是這樣來的，而且兩個都<span style={{ color: c.pink }}>只改 prompt，沒有改模型</span>
       </BlackCard>
     </Pad>
-    <Footer source={<PaperSrc items={[['Wei et al., 2022（CoT）', '2201.11903'], ['Yao et al., 2022（ReAct）', '2210.03629']]} />} />
+    <Footer source={<PaperSrc items={[['Kaplan et al., 2020（Scaling Laws）', '2001.08361'], ['Wei et al., 2022（湧現能力）', '2206.07682'], ['Wei et al., 2022（CoT）', '2201.11903'], ['Yao et al., 2022（ReAct）', '2210.03629']]} />} />
   </div>
 );
 HistBackground.transition = rise;
@@ -893,10 +970,9 @@ HistBackground.transition = rise;
 const CoT: Page = () => (
   <div style={pageFill}>
     <Styles />
-    <Pad nav="正文">
+    <Pad nav="正文" agenda={HIST} step={1}>
       <div className="cz-fadeUp">
-        <ThemeTag>Part 0 · Chain-of-Thought（2022）</ThemeTag>
-        <Heading>CoT：在 prompt 裡示範推理，答案就變準</Heading>
+        <Heading>Chain-of-Thought（CoT）：示範推理過程，答案就變準</Heading>
       </div>
       <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 1.35fr', gap: 28, marginTop: 24, animationDelay: '0.08s' }}>
         <PromptBox title="一般 prompt" ok={false} lines={[['問', '達文西出生的國家，現在的首都是哪裡？'], ['答', '']]} verdict="佛羅倫斯（被最明顯的聯想帶走）" />
@@ -952,10 +1028,9 @@ const CoTWhy: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文">
+      <Pad nav="正文" agenda={HIST} step={2}>
         <div className="cz-fadeUp">
-          <ThemeTag>Part 0 · CoT 為什麼有效</ThemeTag>
-          <Heading>CoT 為什麼有效：多寫幾個字，就多想幾趟</Heading>
+          <Heading>Chain-of-Thought 為什麼有效：多寫幾個字，就多想幾趟</Heading>
         </div>
         <Card style={{ marginTop: 26, padding: '22px 30px' }}>
           <div style={{ fontSize: 25, color: c.soft, marginBottom: 16 }}>
@@ -1016,9 +1091,8 @@ const ActLine: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文">
+      <Pad nav="正文" agenda={HIST} step={3}>
         <div className="cz-fadeUp">
-          <ThemeTag>Part 0 · 另一條路線</ThemeTag>
           <Heading>另一條路線：讓 LLM 在環境裡動手做事</Heading>
         </div>
         <div style={{ fontSize: 28, lineHeight: 1.5, marginTop: 16 }}>
@@ -1074,10 +1148,10 @@ const ReActLoop: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文">
+      <Pad nav="正文" agenda={HIST} step={4}>
         <div className="cz-fadeUp">
-          <ThemeTag>Part 0 · ReAct（Yao 等人，2022；ICLR 2023）</ThemeTag>
           <Heading>ReAct：想、做、看，反覆到完成</Heading>
+        <div style={{ fontSize: 22, color: c.muted, marginTop: 6 }}>Yao 等人，2022；ICLR 2023</div>
         </div>
         <div style={{ fontSize: 26, lineHeight: 1.5, marginTop: 14, color: c.soft }}>
           普林斯頓＋Google Brain。人做事是<b style={{ color: c.text }}>邊想邊做</b>的：做菜缺食材就改計畫、不確定就去查。ReAct 一樣只靠 prompt 示範，讓模型交錯寫出「思考 → 行動 → 觀察」。
@@ -1115,9 +1189,8 @@ ReActLoop.transition = rise;
 const ReActResult: Page = () => (
   <div style={pageFill}>
     <Styles />
-    <Pad nav="正文">
+    <Pad nav="正文" agenda={HIST} step={5}>
       <div className="cz-fadeUp">
-        <ThemeTag>Part 0 · ReAct 的結果與影響</ThemeTag>
         <Heading>ReAct 的結果：想和做互相幫忙，但不是每題都贏</Heading>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 22, marginTop: 24 }}>
