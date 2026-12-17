@@ -15,6 +15,7 @@ import l01ReactTrace from './assets/l01-p36-trace.jpg';
 import l01Timeline from './assets/l01-p25-timeline.jpg';
 import kaplanFig1 from './assets/kaplan-2020-fig1.png';
 import weiEmergentFig2 from './assets/wei-2022-emergent-fig2.png';
+import weiCotFig3a from './assets/wei-2022-emergent-fig3a-cot.png';
 
 // ── 這份是範本：第 1 講的內容只是示範。新場次複製整個資料夾，改 LECTURE、頁面內容與 export 清單 ──
 
@@ -1123,7 +1124,7 @@ const CoT: Page = () => (
       <div className="cz-fadeUp">
         <Heading>Chain-of-Thought（CoT）：示範推理過程，答案就變準</Heading>
       </div>
-      <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 1.35fr', gap: 28, marginTop: 24, animationDelay: '0.08s' }}>
+      <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 1.35fr', gap: 28, marginTop: 14, animationDelay: '0.08s' }}>
         <PromptBox title="一般 prompt" ok={false} lines={[['問', '達文西出生的國家，現在的首都是哪裡？'], ['答', '']]} verdict="佛羅倫斯（被最明顯的聯想帶走）" />
         <PromptBox
           title="CoT prompt：先給一個「寫出推理」的範例"
@@ -1137,25 +1138,33 @@ const CoT: Page = () => (
           verdict="達文西出生在文西鎮，現在屬於義大利。義大利的首都是羅馬。所以答案是羅馬。"
         />
       </div>
-      <div style={{ fontSize: 20, color: c.muted, marginTop: 8 }}>示意例子，不是論文原題</div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 18 }}>
+      <div style={{ fontSize: 20, color: c.muted, marginTop: 4 }}>示意例子，不是論文原題</div>
+      <div style={{ display: 'grid', gridTemplateColumns: '0.8fr 1.2fr', gap: 28, marginTop: 10 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ fontSize: 27, fontWeight: 700 }}>不給範例也行：Zero-shot CoT</div>
           <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5 }}>只在問題後面加一句話（Kojima 等人，2022）</div>
           <Quote en="Let's think step by step." zh="讓我們一步一步思考。" />
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ fontSize: 27, fontWeight: 700 }}>模型要夠大才有效</div>
-          <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5 }}>Google 的 Wei 等人（2022）發現：小模型用 CoT 幾乎沒幫助，大到一定規模才明顯變好</div>
-          <Term size={23} en="湧現能力" zh="emergent ability" plain="模型小的時候沒有、大到某個規模才突然出現的能力" />
-        </div>
+        <StoneCard style={{ padding: '8px 20px', display: 'grid', gridTemplateColumns: '176px 1fr', gap: 20, alignItems: 'center', borderLeft: `8px solid ${c.cardinal}` }}>
+          <img src={weiCotFig3a} alt="Wei 2022 圖 3A：LaMDA 做數學應用題，CoT 在約 10^23 FLOPs 以上才贏過不用 CoT" style={{ display: 'block', width: '100%', background: '#fff' }} />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ fontSize: 27, fontWeight: 700, color: c.cardinal }}>CoT 有效，是湧現的結果</div>
+            <div style={{ fontSize: 22, lineHeight: 1.45 }}>
+              數學應用題：模型不到約 <b>1,000 億參數</b>，CoT（藍線）跟直接回答差不多；過了這個規模才拉開
+            </div>
+            <div style={{ fontSize: 19, color: c.muted, fontStyle: 'italic', lineHeight: 1.35 }}>
+              “chain of thought prompting only surpasses standard prompting … when scaled to 10²³ training FLOPs (∼100B parameters)”
+            </div>
+            <div style={{ fontSize: 18, color: c.muted }}>Wei 等人（Google，2022）《Emergent Abilities of Large Language Models》圖 3A，p.5</div>
+          </div>
+        </StoneCard>
       </div>
       <div style={{ flex: 1 }} />
       <BlackCard>
         模型完全沒變，參數一個都沒動，<span style={{ color: c.pink }}>只是 prompt 多了推理示範</span>
       </BlackCard>
     </Pad>
-    <Footer source={<PaperSrc items={[['Wei et al., 2022', '2201.11903'], ['Kojima et al., 2022', '2205.11916']]} p={24} />} />
+    <Footer source={<PaperSrc items={[['Wei et al., 2022（CoT）', '2201.11903'], ['Kojima et al., 2022', '2205.11916'], ['Wei et al., 2022（湧現能力）', '2206.07682']]} p={24} />} />
   </div>
 );
 CoT.transition = rise;
