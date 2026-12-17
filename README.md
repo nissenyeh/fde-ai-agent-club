@@ -1,0 +1,43 @@
+# CS329Z 讀書會簡報
+
+讀 Stanford **CS 329Z: Engineering AI Agents**（Fall 2026，https://cs329z.stanford.edu/）的讀書會，每場一份 open-slide 網頁簡報。
+做法照 Biz Sense 讀書會的簡報 repo（`edwithproduct/biz-sense`），視覺照課程網站：Cardinal 紅導覽列、白底、石色區塊、Source Sans Pro。
+
+```bash
+npm install
+npm run dev            # 本機預覽
+npx open-slide build   # 輸出到 dist/
+```
+
+## 結構
+
+| 路徑 | 內容 |
+|---|---|
+| `slides/<YYYY-MM-DD>-l<NN>-<slug>/index.tsx` | 一場一份簡報，圖放同層 `assets/` |
+| `slides/cs329z-template/` | **範本**：13 頁，用第 1 講當示範內容。新場次從這裡複製 |
+| `themes/cs329z.md` | 主題：色票、字型、元件，全部取自課程網站的 CSS |
+| `.claude/skills/cs329z-deck/` | 給 Claude Code 的做簡報流程（架構、內容偏好、截圖腳本） |
+
+## 範本有哪幾種頁
+
+| # | 頁型 | 元件／寫法 |
+|---|---|---|
+| 1 | 封面（紅底反轉） | `Cover` |
+| 2 | 今天讀什麼（照網站 Schedule 表格） | `Schedule` |
+| 3 | 暖身討論 | `WarmUp` |
+| 4 | 講次介紹：原投影片封面＋講者＋這講在講什麼 | `LectureIntro`、`Avatar` |
+| 5 | 章節過渡 | `SectionDivider` |
+| 6 | 架構圖：重畫成大字版＋原投影片縮圖＋原文 | `Components`、`Quote`、`Term` |
+| 7 | 流程：步驟卡＋例子 | `ToolCall` |
+| 8 | 對照：A vs B | `WorkflowVsAgent` |
+| 9 | 數據：關鍵數字＋原始圖表 | `SkillsErode` |
+| 10 | 實務案例：社群 field note | `FieldNote`、`Flow` |
+| 11 | 格子：N 個並列概念 | `Challenges` |
+| 12 | 討論 | `Discuss` |
+| 13 | 收尾：下次讀什麼 | `Close` |
+
+## 教材
+
+- 課程投影片：`https://web.stanford.edu/class/cs329z/slides/lectureNN.pdf`
+- 社群筆記（導讀＋實務 field notes）：https://github.com/bohr109/cs329z-learning-notes
+- 課綱地圖站（每講的讀書 prompt）：https://cs329z-syllabus-nissenyehs-projects.vercel.app

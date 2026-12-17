@@ -1,0 +1,1003 @@
+import type { DesignSystem, Page, SlideMeta, SlideTransition } from '@open-slide/core';
+import { useSlidePageNumber } from '@open-slide/core';
+import ssp300 from './assets/source-sans-pro-300.woff2';
+import ssp400 from './assets/source-sans-pro-400.woff2';
+import ssp600 from './assets/source-sans-pro-600.woff2';
+import ssp700 from './assets/source-sans-pro-700.woff2';
+import l01Cover from './assets/l01-p1.jpg';
+import l01Components from './assets/l01-p30.jpg';
+import l01SkillChart from './assets/l01-p15-chart.jpg';
+import photoDiyi from './assets/diyiy.jpg';
+import photoMichael from './assets/mryan.jpg';
+import photoJohn from './assets/jyang.jpg';
+
+// ── 這份是範本：第 1 講的內容只是示範。新場次複製整個資料夾，改 LECTURE、頁面內容與 export 清單 ──
+
+const LECTURE = {
+  n: 1,
+  en: 'Introduction — What Are Agentic Systems?',
+  zh: 'Agent 是什麼',
+  theme: 'FOUNDATIONS & LANDSCAPE',
+  date: '2026/9/23',
+  slides: 'https://web.stanford.edu/class/cs329z/slides/lecture01.pdf',
+  notes: 'https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/01-introduction-to-agentic-systems.md',
+};
+const slideUrl = (p: number) => `${LECTURE.slides}#page=${p}`;
+
+export const design: DesignSystem = {
+  palette: {
+    bg: '#FFFFFF',
+    text: '#333333',
+    accent: '#8C1515',
+  },
+  fonts: {
+    display: '"Source Sans Pro", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif',
+    body: '"Source Sans Pro", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif',
+  },
+  typeScale: {
+    hero: 104,
+    body: 32,
+  },
+  radius: 6,
+};
+
+// 色票照課程網站 main.css（見 themes/cs329z.md）
+const c = {
+  bg: '#FFFFFF',
+  stone: '#F7F6F1',
+  head: '#F5F5F5',
+  text: '#333333',
+  soft: '#555555',
+  muted: '#777777',
+  faint: '#999999',
+  line: '#DDDDDD',
+  cardinal: '#8C1515',
+  cardinalHi: '#C0392B',
+  cardinalDeep: '#6E1010',
+  pink: '#FBCBCC',
+  navText: '#ECF0F1',
+  black: '#2E2D29',
+  lagunita: '#007C92',
+  poppy: '#E98300',
+};
+
+const FONT = design.fonts.body;
+
+const pageFill: React.CSSProperties = {
+  width: '100%',
+  height: '100%',
+  background: c.bg,
+  color: c.text,
+  fontFamily: FONT,
+  fontWeight: 400,
+  position: 'relative',
+  overflow: 'hidden',
+};
+
+const styles = `
+  @font-face { font-family: 'Source Sans Pro'; font-weight: 300; font-display: block; src: url(${ssp300}) format('woff2'); }
+  @font-face { font-family: 'Source Sans Pro'; font-weight: 400; font-display: block; src: url(${ssp400}) format('woff2'); }
+  @font-face { font-family: 'Source Sans Pro'; font-weight: 600; font-display: block; src: url(${ssp600}) format('woff2'); }
+  @font-face { font-family: 'Source Sans Pro'; font-weight: 700; font-display: block; src: url(${ssp700}) format('woff2'); }
+  @keyframes cz-fadeUp { from { opacity:0; transform:translateY(16px);} to { opacity:1; transform:translateY(0);} }
+  .cz-fadeUp { opacity: 0; animation: cz-fadeUp 0.6s cubic-bezier(.2,.7,.2,1) forwards; }
+  .cz b, .cz strong { font-weight: 600; }
+  .cz a { color: ${c.cardinal}; text-decoration: none; }
+`;
+
+const Styles = () => <style>{styles}</style>;
+
+const rise: SlideTransition = {
+  duration: 200,
+  exit: {
+    duration: 140,
+    easing: 'cubic-bezier(0.4,0,1,1)',
+    keyframes: [
+      { opacity: 1, transform: 'translateY(0)' },
+      { opacity: 0, transform: 'translateY(-6px)' },
+    ],
+  },
+  enter: {
+    duration: 200,
+    easing: 'cubic-bezier(0,0,0.2,1)',
+    keyframes: [
+      { opacity: 0, transform: 'translateY(6px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ],
+  },
+};
+
+// ── 共用元件 ───────────────────────────────────────────────
+
+// 頂端紅條，對應課程網站的 navbar；active 是這頁所在的段落
+const NAV = ['今天讀什麼', '暖身', '正文', '實務', '討論'] as const;
+type Nav = (typeof NAV)[number];
+
+const NavBar = ({ active }: { active?: Nav }) => (
+  <div
+    style={{
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      height: 64,
+      background: c.cardinal,
+      borderBottom: `2px solid ${c.cardinalHi}`,
+      display: 'flex',
+      alignItems: 'center',
+      padding: '0 108px',
+      color: c.navText,
+      zIndex: 3,
+    }}
+  >
+    <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: '0.02em' }}>CS329Z 讀書會</span>
+    <span style={{ fontSize: 22, marginLeft: 22, opacity: 0.8 }}>
+      第 {LECTURE.n} 講 · {LECTURE.zh}
+    </span>
+    <div style={{ marginLeft: 'auto', display: 'flex', gap: 40, height: '100%' }}>
+      {NAV.map((n) => (
+        <span
+          key={n}
+          style={{
+            fontSize: 22,
+            display: 'flex',
+            alignItems: 'center',
+            color: n === active ? c.pink : c.navText,
+            fontWeight: n === active ? 600 : 400,
+            borderBottom: n === active ? `4px solid ${c.pink}` : '4px solid transparent',
+            boxSizing: 'border-box',
+            paddingTop: 4,
+          }}
+        >
+          {n}
+        </span>
+      ))}
+    </div>
+  </div>
+);
+
+const Pad = ({ children, nav }: { children: React.ReactNode; nav?: Nav }) => (
+  <>
+    <NavBar active={nav} />
+    <div className="cz" style={{ position: 'absolute', inset: 0, padding: '112px 108px 96px', display: 'flex', flexDirection: 'column' }}>
+      {children}
+    </div>
+  </>
+);
+
+// 網站 .theme-tag：全大寫、Cardinal、粗體
+const ThemeTag = ({ children }: { children: React.ReactNode }) => (
+  <div style={{ fontSize: 22, fontWeight: 700, letterSpacing: '0.08em', color: c.cardinal, textTransform: 'uppercase' }}>{children}</div>
+);
+
+const Heading = ({ children, size = 60 }: { children: React.ReactNode; size?: number }) => (
+  <h1 style={{ fontSize: size, fontWeight: 700, lineHeight: 1.2, margin: '10px 0 0', color: c.cardinal }}>{children}</h1>
+);
+
+const Card = ({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) => (
+  <div style={{ background: c.bg, border: `1.5px solid ${c.line}`, borderRadius: 6, ...style }}>{children}</div>
+);
+
+// 網站 .sechighlight
+const StoneCard = ({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) => (
+  <div style={{ background: c.stone, borderRadius: 6, ...style }}>{children}</div>
+);
+
+// 深色結論卡（Stanford Black）
+const BlackCard = ({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) => (
+  <div style={{ background: c.black, color: '#fff', borderRadius: 6, padding: '18px 28px', fontSize: 28, fontWeight: 600, lineHeight: 1.45, ...style }}>
+    {children}
+  </div>
+);
+
+const Num = ({ n, size = 44, color = c.cardinal }: { n: React.ReactNode; size?: number; color?: string }) => (
+  <div
+    style={{
+      width: size,
+      height: size,
+      borderRadius: '50%',
+      background: color,
+      color: '#fff',
+      fontWeight: 700,
+      fontSize: size * 0.48,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      flexShrink: 0,
+    }}
+  >
+    {n}
+  </div>
+);
+
+// 網站 .slides-link：↓ Slides  ▶ Video  ‹/› Code
+const MatLinks = ({ items, size = 22 }: { items: [string, string][]; size?: number }) => (
+  <div style={{ display: 'flex', gap: 22, fontSize: size, fontWeight: 600, color: c.cardinal, flexWrap: 'wrap' }}>
+    {items.map(([icon, label]) => (
+      <span key={label} style={{ whiteSpace: 'nowrap' }}>
+        {icon} {label}
+      </span>
+    ))}
+  </div>
+);
+
+// 網站 .instructorphoto：圓形大頭照＋「名字, 角色」
+const Avatar = ({ src, name, role, size = 110 }: { src: string; name: string; role: string; size?: number }) => (
+  <div style={{ width: size + 40, textAlign: 'center' }}>
+    <img src={src} alt={name} style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', display: 'block', margin: '0 auto 10px' }} />
+    <div style={{ fontSize: 21, fontWeight: 600, color: c.cardinal, lineHeight: 1.3 }}>{name}</div>
+    <div style={{ fontSize: 20, color: c.muted }}>{role}</div>
+  </div>
+);
+
+// 原文：英文原句＋中譯
+const Quote = ({ en, zh, style }: { en: React.ReactNode; zh: React.ReactNode; style?: React.CSSProperties }) => (
+  <div style={{ borderLeft: `6px solid ${c.cardinal}`, background: c.stone, padding: '12px 22px', lineHeight: 1.5, ...style }}>
+    <div style={{ fontSize: 23, color: c.text, fontStyle: 'italic' }}>“{en}”</div>
+    <div style={{ fontSize: 22, color: c.soft, marginTop: 4 }}>{zh}</div>
+  </div>
+);
+
+// 專有名詞第一次出現：英文名＋一句白話
+const Term = ({ en, zh, plain, size = 26 }: { en: string; zh?: string; plain: React.ReactNode; size?: number }) => (
+  <div style={{ display: 'flex', gap: 16, alignItems: 'baseline', fontSize: size, lineHeight: 1.45 }}>
+    <span style={{ fontWeight: 700, color: c.cardinal, whiteSpace: 'nowrap' }}>
+      {en}
+      {zh ? `（${zh}）` : ''}
+    </span>
+    <span style={{ color: c.soft }}>{plain}</span>
+  </div>
+);
+
+const Tag = ({ children, solid = false }: { children: React.ReactNode; solid?: boolean }) => (
+  <span
+    style={{
+      display: 'inline-block',
+      fontSize: 20,
+      fontWeight: 600,
+      padding: '3px 14px',
+      borderRadius: 999,
+      background: solid ? c.cardinal : c.head,
+      border: `1px solid ${solid ? c.cardinal : c.line}`,
+      color: solid ? '#fff' : c.cardinal,
+      whiteSpace: 'nowrap',
+    }}
+  >
+    {children}
+  </span>
+);
+
+const DqTag = ({ children }: { children: React.ReactNode }) => (
+  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12, fontSize: 24, fontWeight: 700, color: c.cardinal, letterSpacing: '0.08em' }}>
+    <span style={{ width: 30, height: 30, borderRadius: '50%', background: c.cardinal, color: '#fff', fontSize: 20, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>?</span>
+    {children}
+  </span>
+);
+
+const Hint = ({ children }: { children: React.ReactNode }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: '36px 1fr', gap: 14, fontSize: 30, lineHeight: 1.5, alignItems: 'start' }}>
+    <span style={{ color: c.cardinal, fontWeight: 700 }}>→</span>
+    <span>{children}</span>
+  </div>
+);
+
+const Src = ({ p, extra }: { p?: number; extra?: string }) => (
+  <span>
+    來源：CS329Z 第 {LECTURE.n} 講投影片{p ? ` p${p}` : ''}
+    {extra ? ` · ${extra}` : ''} ·{' '}
+    <a href={p ? slideUrl(p) : LECTURE.slides} style={{ color: c.cardinal, textDecoration: 'underline' }}>
+      原始投影片
+    </a>
+  </span>
+);
+
+const Footer = ({ source, light = false }: { source?: React.ReactNode; light?: boolean }) => {
+  const { current, total } = useSlidePageNumber();
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 108,
+        right: 84,
+        bottom: 34,
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        gap: 24,
+        fontSize: 21,
+        color: light ? 'rgba(236,240,241,.75)' : c.muted,
+        fontFamily: FONT,
+        fontWeight: 400,
+        zIndex: 2,
+      }}
+    >
+      <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        {source ?? `CS329Z 讀書會 · Engineering AI Agents · Stanford Fall 2026`}
+      </span>
+      <span style={{ fontWeight: 600, letterSpacing: '0.08em', fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}>
+        {String(current).padStart(2, '0')} / {String(total).padStart(2, '0')}
+      </span>
+    </div>
+  );
+};
+
+// 紅底反轉頁（封面、章節過渡）共用的背景
+const cardinalFill: React.CSSProperties = {
+  ...pageFill,
+  background: `linear-gradient(150deg, ${c.cardinalDeep}, ${c.cardinal})`,
+  color: c.navText,
+};
+
+const BigWordmark = () => (
+  <div
+    style={{
+      position: 'absolute',
+      right: -30,
+      bottom: -90,
+      fontSize: 420,
+      fontWeight: 700,
+      lineHeight: 1,
+      color: 'rgba(255,255,255,.07)',
+      letterSpacing: '-0.02em',
+      pointerEvents: 'none',
+    }}
+  >
+    329Z
+  </div>
+);
+
+const SectionDivider = ({ part, title, sub }: { part: string; title: React.ReactNode; sub?: React.ReactNode }) => (
+  <div style={cardinalFill}>
+    <Styles />
+    <BigWordmark />
+    <div style={{ position: 'absolute', left: 140, top: 0, bottom: 0, width: 1300, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <div className="cz-fadeUp" style={{ fontSize: 28, fontWeight: 700, color: c.pink, letterSpacing: '0.1em' }}>
+        {part}
+      </div>
+      <h1 className="cz-fadeUp" style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.18, margin: '20px 0 0', animationDelay: '0.1s' }}>
+        {title}
+      </h1>
+      <div className="cz-fadeUp" style={{ width: 120, height: 6, background: c.cardinalHi, margin: '36px 0 28px', animationDelay: '0.18s' }} />
+      {sub && (
+        <div className="cz-fadeUp" style={{ fontSize: 32, lineHeight: 1.6, opacity: 0.88, animationDelay: '0.26s' }}>
+          {sub}
+        </div>
+      )}
+    </div>
+    <Footer light />
+  </div>
+);
+
+// 討論頁：標籤＋大問句＋2–3 個提示
+const Discuss = ({ tag, q, hints, source }: { tag: string; q: React.ReactNode; hints: React.ReactNode[]; source?: React.ReactNode }) => (
+  <div style={pageFill}>
+    <Styles />
+    <Pad nav="討論">
+      <div className="cz-fadeUp">
+        <DqTag>{tag}</DqTag>
+      </div>
+      <StoneCard style={{ marginTop: 36, padding: '56px 60px', borderLeft: `14px solid ${c.cardinal}` }}>
+        <p style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.3, margin: 0, color: c.text }}>{q}</p>
+      </StoneCard>
+      <div className="cz-fadeUp" style={{ marginTop: 48, display: 'flex', flexDirection: 'column', gap: 26, animationDelay: '0.12s' }}>
+        {hints.map((h, i) => (
+          <Hint key={i}>{h}</Hint>
+        ))}
+      </div>
+    </Pad>
+    <Footer source={source} />
+  </div>
+);
+
+// ── 1. 封面 ───────────────────────────────────────────────
+
+const Cover: Page = () => (
+  <div style={cardinalFill}>
+    <Styles />
+    <BigWordmark />
+    <div style={{ position: 'absolute', left: 140, top: 0, bottom: 0, width: 1400, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <div className="cz-fadeUp" style={{ fontSize: 30, fontWeight: 600, color: c.pink, letterSpacing: '0.04em' }}>
+        CS329Z 讀書會 · Engineering AI Agents · 第 {LECTURE.n} 講
+      </div>
+      <h1 className="cz-fadeUp" style={{ fontSize: 104, fontWeight: 700, lineHeight: 1.15, margin: '24px 0 0', animationDelay: '0.12s' }}>
+        Agent 是什麼？
+        <br />
+        讓 LLM 自己決定下一步
+      </h1>
+      <div className="cz-fadeUp" style={{ width: 120, height: 6, background: c.cardinalHi, margin: '40px 0 30px', animationDelay: '0.22s' }} />
+      <div className="cz-fadeUp" style={{ fontSize: 30, lineHeight: 1.7, opacity: 0.9, animationDelay: '0.3s' }}>
+        讀 Stanford CS 329Z（Fall 2026）Lecture 1：{LECTURE.en}
+        <br />
+        主持 Nissen
+      </div>
+    </div>
+    <Footer light />
+  </div>
+);
+Cover.transition = { ...rise, enter: { ...rise.enter, duration: 280, delay: 80 } };
+
+// ── 2. 今天讀什麼：照課程網站的 Schedule 表格 ─────────────────
+
+const Schedule: Page = () => {
+  const rows = [
+    { n: 'L01', date: '9/23', theme: 'Foundations & Landscape', t: 'Introduction — What Are Agentic Systems?', zh: 'Agent 是什麼：從 LLM 到會自己動手的系統', today: true },
+    { n: 'L02', date: '9/28', theme: '', t: 'LLMs for Builders', zh: '給建造者的 LLM：成本、延遲、提示', today: false },
+    { n: 'L03', date: '9/30', theme: 'Building Blocks', t: 'Retrieval-Augmented Generation (RAG)', zh: '先查資料再回答', today: false },
+  ];
+  const cols = '140px 130px 1fr 420px';
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="今天讀什麼">
+        <div className="cz-fadeUp">
+          <ThemeTag>Class Schedule · 今天讀什麼</ThemeTag>
+          <Heading>今天讀第 1 講：Agent 是什麼、由哪些零件組成</Heading>
+        </div>
+        <div className="cz-fadeUp" style={{ marginTop: 34, fontSize: 26, animationDelay: '0.08s' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: cols, background: c.head, borderBottom: `2px solid ${c.line}`, fontWeight: 600, padding: '14px 0' }}>
+            {['講次', '日期', '主題', '教材'].map((h) => (
+              <div key={h} style={{ padding: '0 20px' }}>
+                {h}
+              </div>
+            ))}
+          </div>
+          {rows.map((r) => (
+            <div
+              key={r.n}
+              style={{
+                display: 'grid',
+                gridTemplateColumns: cols,
+                padding: '22px 0',
+                borderTop: `1px solid ${c.line}`,
+                background: r.today ? c.stone : c.bg,
+                boxShadow: r.today ? `inset 8px 0 0 ${c.cardinal}` : 'none',
+                color: r.today ? c.text : c.faint,
+              }}
+            >
+              <div style={{ padding: '0 20px 0 28px', fontWeight: 700, fontSize: 30 }}>{r.n}</div>
+              <div style={{ padding: '0 20px' }}>{r.date}</div>
+              <div style={{ padding: '0 20px' }}>
+                {r.theme && <div style={{ fontSize: 20, fontWeight: 700, color: r.today ? c.cardinal : c.faint, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{r.theme}</div>}
+                <div style={{ fontWeight: 700, fontSize: 30, marginTop: 2 }}>{r.t}</div>
+                <div style={{ marginTop: 4, fontSize: 24 }}>{r.zh}</div>
+              </div>
+              <div style={{ padding: '0 20px' }}>
+                {r.today ? (
+                  <>
+                    <MatLinks items={[['↓', '投影片'], ['▶', '影片'], ['‹/›', '社群筆記']]} />
+                    <div style={{ marginTop: 12 }}>
+                      <Tag solid>今天</Tag>
+                    </div>
+                  </>
+                ) : (
+                  <span style={{ fontSize: 22 }}>之後幾場</span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{ flex: 1 }} />
+        <BlackCard style={{ fontSize: 30 }}>
+          這講在問：<span style={{ color: c.pink }}>LLM 只會回答問題，要加上哪些零件，才能自己動手把事做完？</span>
+        </BlackCard>
+      </Pad>
+      <Footer source={<span>課表：cs329z.stanford.edu · Schedule（Fall 2026）</span>} />
+    </div>
+  );
+};
+Schedule.transition = rise;
+
+// ── 3. 暖身 ───────────────────────────────────────────────
+
+const WarmUp: Page = () => (
+  <div style={pageFill}>
+    <Styles />
+    <Pad nav="暖身">
+      <div className="cz-fadeUp">
+        <DqTag>討論 · 暖身</DqTag>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 44, marginTop: 60 }}>
+        {['你最近一次叫 AI 幫你「做一件事」而不只是「回答問題」，是什麼事？', '那次它卡在哪一步？'].map((q, i) => (
+          <StoneCard key={q} style={{ padding: '56px 60px', borderLeft: `14px solid ${c.cardinal}`, display: 'flex', gap: 28, alignItems: 'center' }}>
+            <Num n={i + 1} size={64} />
+            <p style={{ fontSize: 56, fontWeight: 700, lineHeight: 1.3, margin: 0 }}>{q}</p>
+          </StoneCard>
+        ))}
+      </div>
+    </Pad>
+    <Footer />
+  </div>
+);
+WarmUp.transition = rise;
+
+// ── 4. 講次介紹頁：原始封面＋講者＋這講在講什麼 ─────────────────
+
+const LectureIntro: Page = () => {
+  const topics: [string, string, string][] = [
+    ['Agent 的歷史', '從 1973 年的 Actor、強化學習，到 ReAct 和 AutoGPT', '只看時間軸'],
+    ['Agent 的組成', 'LLM 核心、規劃推理、記憶、工具、外部環境', '細讀'],
+    ['複合式 AI 系統', 'RAG、工具呼叫、MCP；Workflow 和 Agent 差在誰決定步驟', '細讀'],
+    ['五個難題', '可靠度、訓練、長流程、安全、評估', '只讀結論'],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文">
+        <div className="cz-fadeUp">
+          <ThemeTag>{LECTURE.theme} · 第 {LECTURE.n} 講</ThemeTag>
+          <Heading>第 1 講：Intro to Agentic Systems</Heading>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '680px 1fr', gap: 44, marginTop: 28, flex: 1, minHeight: 0 }}>
+          <div className="cz-fadeUp" style={{ display: 'flex', flexDirection: 'column', gap: 22, animationDelay: '0.08s' }}>
+            <img src={l01Cover} alt="第 1 講投影片封面" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}` }} />
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <Avatar src={photoDiyi} name="Diyi Yang" role="Instructor" size={104} />
+              <Avatar src={photoMichael} name="Michael Ryan" role="Instructor" size={104} />
+              <Avatar src={photoJohn} name="John Yang" role="Instructor" size={104} />
+            </div>
+          </div>
+          <Card style={{ padding: '22px 32px' }}>
+            <div style={{ fontSize: 26, fontWeight: 700, color: c.cardinal }}>這講在講什麼</div>
+            <ol style={{ listStyle: 'none', margin: '6px 0 0', padding: 0 }}>
+              {topics.map(([t, d, today], i) => (
+                <li
+                  key={t}
+                  className="cz-fadeUp"
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '48px 1fr auto',
+                    gap: 16,
+                    padding: '20px 0',
+                    borderTop: i ? `1px solid ${c.line}` : 'none',
+                    animationDelay: `${0.12 + i * 0.04}s`,
+                  }}
+                >
+                  <Num n={i + 1} size={42} />
+                  <div>
+                    <div style={{ fontSize: 30, fontWeight: 700, lineHeight: 1.3 }}>{t}</div>
+                    <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.45, marginTop: 4 }}>{d}</div>
+                  </div>
+                  <div>
+                    <Tag solid={today === '細讀'}>{today}</Tag>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Card>
+        </div>
+      </Pad>
+      <Footer source={<Src p={4} extra="Lecture Overview" />} />
+    </div>
+  );
+};
+LectureIntro.transition = rise;
+
+// ── 5. 章節過渡 ────────────────────────────────────────────
+
+const Part1: Page = () => <SectionDivider part="PART 1 · AGENT ARCHITECTURES" title="Agent 由哪些零件組成" sub="一顆 LLM，加上規劃、記憶、工具，再接到外面的世界" />;
+Part1.transition = rise;
+
+// ── 6. 架構圖頁：重畫成大字版＋原投影片縮圖 ──────────────────
+
+const Components: Page = () => {
+  const box = (bg: string, border: string): React.CSSProperties => ({
+    background: bg,
+    border: `2px solid ${border}`,
+    borderRadius: 6,
+    padding: '16px 22px',
+    textAlign: 'center',
+  });
+  const arrow = (label?: string) => (
+    <div style={{ textAlign: 'center', fontSize: 30, color: c.muted, lineHeight: 1, margin: '6px 0' }}>
+      ↓{label ? <span style={{ fontSize: 20, marginLeft: 8 }}>{label}</span> : null}
+    </div>
+  );
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文">
+        <div className="cz-fadeUp">
+          <ThemeTag>Part 1 · Agent 的組成</ThemeTag>
+          <Heading>Agent ＝ LLM 核心＋規劃、記憶、工具，再接上外部環境</Heading>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 520px', gap: 48, marginTop: 30, flex: 1, minHeight: 0 }}>
+          {/* 重畫的大字版 */}
+          <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 150px 260px', gap: 0, alignItems: 'stretch', animationDelay: '0.08s' }}>
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                <div style={box(c.stone, c.line)}>
+                  <div style={{ fontSize: 26, fontWeight: 700 }}>規劃與推理</div>
+                  <div style={{ fontSize: 20, color: c.muted }}>Planning & Reasoning</div>
+                </div>
+                <div style={box(c.stone, c.line)}>
+                  <div style={{ fontSize: 26, fontWeight: 700 }}>記憶</div>
+                  <div style={{ fontSize: 20, color: c.muted }}>Memory</div>
+                </div>
+              </div>
+              {arrow()}
+              <div style={{ ...box(c.cardinal, c.cardinal), color: '#fff' }}>
+                <div style={{ fontSize: 30, fontWeight: 700 }}>LLM 核心</div>
+                <div style={{ fontSize: 20, opacity: 0.85 }}>LLM Core</div>
+              </div>
+              {arrow()}
+              <div style={box(c.stone, c.line)}>
+                <div style={{ fontSize: 26, fontWeight: 700 }}>工具 Tools</div>
+                <div style={{ fontSize: 21, color: c.soft }}>檢索、計算機、寫程式、搜尋、讀寫檔案…</div>
+              </div>
+              {arrow()}
+              <div style={box(c.bg, c.cardinal)}>
+                <div style={{ fontSize: 26, fontWeight: 700, color: c.cardinal }}>Agent 的動作</div>
+                <div style={{ fontSize: 21, color: c.soft }}>呼叫工具、跟人互動、回覆使用者</div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'center', fontSize: 22, color: c.cardinal, fontWeight: 600 }}>
+              <div>← 看 observe</div>
+              <div>做 act →</div>
+            </div>
+            <div style={{ ...box(c.head, c.line), display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <div style={{ fontSize: 26, fontWeight: 700 }}>外部環境</div>
+              <div style={{ fontSize: 20, color: c.muted }}>Environment</div>
+              <div style={{ fontSize: 21, color: c.soft, marginTop: 12, lineHeight: 1.6 }}>
+                電腦桌面
+                <br />
+                瀏覽器
+                <br />
+                手機 App
+                <br />
+                遊戲
+                <br />
+                資料庫
+              </div>
+            </div>
+          </div>
+          {/* 原投影片＋原文 */}
+          <div className="cz-fadeUp" style={{ display: 'flex', flexDirection: 'column', gap: 16, animationDelay: '0.16s' }}>
+            <img src={l01Components} alt="原投影片 p30：Agents: Key Components" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}` }} />
+            <div style={{ fontSize: 20, color: c.muted }}>原投影片 p30</div>
+            <Quote en="Agent actions: tool call, interaction, response to users" zh="Agent 的動作：呼叫工具、互動、回覆使用者" />
+            <Term en="ReAct" plain="先寫一段想法（Think），再做動作（Act），看結果（Obs）再想下一步" />
+          </div>
+        </div>
+      </Pad>
+      <Footer source={<Src p={30} extra="ReAct: Yao et al., 2022" />} />
+    </div>
+  );
+};
+Components.transition = rise;
+
+// ── 7. 流程頁：工具呼叫四步驟 ──────────────────────────────
+
+const ToolCall: Page = () => {
+  const steps = [
+    { en: 'Select', zh: '選工具', d: '從放在 context 裡的工具清單挑一個', ex: 'read_file' },
+    { en: 'Arguments', zh: '填參數', d: '照任務把欄位填好', ex: '{"path": "test.py"}' },
+    { en: 'Validate', zh: '檢查格式', d: '呼叫前先比對 schema', ex: 'path: string ✓' },
+    { en: 'Execute', zh: '執行', d: '在沙盒裡跑，結果放回 context', ex: 'def add(a, b): …' },
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文">
+        <div className="cz-fadeUp">
+          <ThemeTag>Part 1 · 工具呼叫</ThemeTag>
+          <Heading>工具呼叫分四步：選工具 → 填參數 → 檢查 → 執行</Heading>
+        </div>
+        <StoneCard style={{ marginTop: 26, padding: '16px 28px', fontSize: 28 }}>
+          <b style={{ color: c.cardinal }}>例子：</b>使用者問「test.py 裡面寫了什麼？」
+        </StoneCard>
+        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 56px 1fr 56px 1fr 56px 1fr', alignItems: 'stretch', marginTop: 28, animationDelay: '0.1s' }}>
+          {steps.flatMap((s, i) => {
+            const card = (
+              <Card key={s.en} style={{ padding: '26px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <Num n={i + 1} size={48} />
+                <div style={{ fontSize: 36, fontWeight: 700, color: c.cardinal }}>{s.zh}</div>
+                <div style={{ fontSize: 22, color: c.muted, fontWeight: 600 }}>{s.en}</div>
+                <div style={{ fontSize: 25, lineHeight: 1.45 }}>{s.d}</div>
+                <div style={{ marginTop: 'auto', fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 22, background: c.head, border: `1px solid ${c.line}`, padding: '10px 14px', borderRadius: 4 }}>{s.ex}</div>
+              </Card>
+            );
+            return i < steps.length - 1
+              ? [card, <div key={`a${i}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 40, color: c.cardinal }}>→</div>]
+              : [card];
+          })}
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 'auto' }}>
+          <Term en="Schema" plain="工具的說明書：叫什麼名字、要填哪些欄位、每個欄位是什麼型別" />
+          <Term en="MCP" zh="Model Context Protocol" plain="把工具接到 AI 的共同插座規格，像 USB：工具做一次，每個 AI 都能插" />
+        </div>
+      </Pad>
+      <Footer source={<Src p={58} extra="Tool Use: Anatomy of a Call" />} />
+    </div>
+  );
+};
+ToolCall.transition = rise;
+
+// ── 8. 對照頁：Workflow vs Agent ───────────────────────────
+
+const WorkflowVsAgent: Page = () => {
+  const cols = [
+    {
+      k: 'Workflow',
+      who: '程式碼決定步驟',
+      en: 'Workflow: code fixes the steps',
+      eg: 'Agentless、AlphaCode 2',
+      flow: ['定位檔案', '產生修改', '跑測試', '挑最好的'],
+      fit: '步驟事先就知道的工作',
+    },
+    {
+      k: 'Agent',
+      who: 'LLM 決定步驟',
+      en: 'Agent: the LLM decides the steps',
+      eg: 'SWE-agent',
+      flow: ['想', '做', '看結果', '再想…'],
+      fit: '要邊做邊看才知道下一步的工作',
+    },
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文">
+        <div className="cz-fadeUp">
+          <ThemeTag>Part 1 · 複合式 AI 系統</ThemeTag>
+          <Heading>Workflow 和 Agent 差在：步驟由誰決定</Heading>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32, marginTop: 28 }}>
+          {cols.map((col, i) => (
+            <Card key={col.k} style={{ padding: '26px 32px', borderTop: `8px solid ${i ? c.cardinal : c.lagunita}` }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 18 }}>
+                <span style={{ fontSize: 44, fontWeight: 700, color: i ? c.cardinal : c.lagunita }}>{col.k}</span>
+                <span style={{ fontSize: 32, fontWeight: 700 }}>{col.who}</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 22, flexWrap: 'wrap' }}>
+                {col.flow.map((f, j) => (
+                  <span key={f} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span style={{ fontSize: 25, fontWeight: 600, padding: '8px 16px', background: c.stone, border: `1px solid ${c.line}`, borderRadius: 4 }}>{f}</span>
+                    {j < col.flow.length - 1 && <span style={{ fontSize: 26, color: c.muted }}>{i ? '↻' : '→'}</span>}
+                  </span>
+                ))}
+              </div>
+              <div style={{ fontSize: 25, marginTop: 22, lineHeight: 1.5 }}>
+                <b>課堂例子：</b>
+                {col.eg}
+              </div>
+              <div style={{ fontSize: 25, marginTop: 6, lineHeight: 1.5 }}>
+                <b>適合：</b>
+                {col.fit}
+              </div>
+              <Quote en={col.en} zh={i ? 'Agent：由 LLM 決定步驟' : 'Workflow：步驟由程式碼寫死'} style={{ marginTop: 18 }} />
+            </Card>
+          ))}
+        </div>
+        <div style={{ flex: 1 }} />
+        <BlackCard>
+          兩者都是<span style={{ color: c.pink }}>複合式 AI 系統（Compound AI System）</span>：一顆 LLM，加上檢索、工具、程式碼這些零件
+        </BlackCard>
+      </Pad>
+      <Footer source={<Src p={56} extra="Zaharia et al., BAIR, 2024" />} />
+    </div>
+  );
+};
+WorkflowVsAgent.transition = rise;
+
+// ── 9. 數據頁：關鍵數字＋原始圖表＋原文 ─────────────────────
+
+const SkillsErode: Page = () => (
+  <div style={pageFill}>
+    <Styles />
+    <Pad nav="正文">
+      <div className="cz-fadeUp">
+        <ThemeTag>課程開場 · 怎麼用 AI 學</ThemeTag>
+        <Heading>邊用 AI 邊學新套件：沒有明顯變快，事後測驗低 17%</Heading>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 520px', gap: 48, marginTop: 30, flex: 1, minHeight: 0 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+          <StoneCard style={{ padding: '26px 36px', borderLeft: `14px solid ${c.cardinal}`, display: 'flex', alignItems: 'center', gap: 36 }}>
+            <div style={{ fontSize: 132, fontWeight: 700, color: c.cardinal, lineHeight: 1 }}>−17%</div>
+            <div style={{ fontSize: 30, lineHeight: 1.5 }}>用 AI 輔助的那組，事後測驗分數比較低，約差兩個等第</div>
+          </StoneCard>
+          {[
+            ['怎麼測', '隨機分組實驗：52 位工程師學一個新的 Python 套件，一組用 AI、一組不用'],
+            ['差最多的地方', 'Debug，也就是資深工程師最靠的那項能力'],
+            ['課堂的結論', '要用 AI 學，但用它來「學會怎麼學」，不是讓它替你寫完'],
+          ].map(([k, v], i) => (
+            <div key={k} style={{ display: 'grid', gridTemplateColumns: '52px 1fr', gap: 18, alignItems: 'start' }}>
+              <Num n={i + 1} size={46} />
+              <div>
+                <div style={{ fontSize: 32, fontWeight: 700 }}>{k}</div>
+                <div style={{ fontSize: 28, color: c.soft, lineHeight: 1.5, marginTop: 2 }}>{v}</div>
+              </div>
+            </div>
+          ))}
+          <Quote en="We found that using AI assistance led to a statistically significant decrease in mastery" zh="我們發現，使用 AI 輔助會讓掌握程度出現統計上顯著的下降" />
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <img src={l01SkillChart} alt="原投影片 p15 圖表：完成時間與測驗分數" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}` }} />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, fontSize: 21, lineHeight: 1.45, color: c.soft }}>
+            <div>
+              <b style={{ color: c.text }}>左：完成時間</b>
+              <br />
+              用 AI 稍快，但差異不顯著（p = 0.391）
+            </div>
+            <div>
+              <b style={{ color: c.text }}>右：測驗分數</b>
+              <br />
+              用 AI 明顯較低（p = 0.010）
+            </div>
+          </div>
+        </div>
+      </div>
+    </Pad>
+    <Footer source={<Src p={15} extra="Shen & Tamkin, Anthropic, 2026" />} />
+  </div>
+);
+SkillsErode.transition = rise;
+
+// ── 10. 實務案例頁：社群 field note ─────────────────────────
+
+const Chip = ({ children, strong = false }: { children: React.ReactNode; strong?: boolean }) => (
+  <span
+    style={{
+      fontSize: 26,
+      fontWeight: 600,
+      padding: '8px 14px',
+      borderRadius: 4,
+      whiteSpace: 'nowrap',
+      background: strong ? c.cardinal : c.stone,
+      color: strong ? '#fff' : c.text,
+      border: `1px solid ${strong ? c.cardinal : c.line}`,
+    }}
+  >
+    {children}
+  </span>
+);
+
+const Flow = ({ items, loop }: { items: { t: string; strong?: boolean }[]; loop?: boolean }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+    {items.map((it, i) => (
+      <span key={it.t} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <Chip strong={it.strong}>{it.t}</Chip>
+        {i < items.length - 1 && <span style={{ fontSize: 26, color: c.muted }}>→</span>}
+      </span>
+    ))}
+    {loop && <span style={{ fontSize: 22, color: c.cardinal, fontWeight: 600 }}>↻ 重複到模型說夠了</span>}
+  </div>
+);
+
+const FieldNote: Page = () => (
+  <div style={pageFill}>
+    <Styles />
+    <Pad nav="實務">
+      <div className="cz-fadeUp">
+        <ThemeTag>實務案例 · 社群 field note</ThemeTag>
+        <Heading>旅遊客服從 ReAct agent 改成固定 workflow，延遲約減半</Heading>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 36, marginTop: 28 }}>
+        <Card style={{ padding: '30px 34px', display: 'flex', flexDirection: 'column', gap: 22 }}>
+          <div style={{ fontSize: 28, fontWeight: 700, color: c.muted }}>改之前：ReAct agent</div>
+          <Flow loop items={[{ t: '客人問題' }, { t: '模型挑工具', strong: true }, { t: '看工具結果' }]} />
+          <div style={{ fontSize: 31, lineHeight: 1.5, fontWeight: 600 }}>每看一次工具結果，就由模型決定下一步</div>
+          <ul style={{ fontSize: 28, color: c.soft, lineHeight: 1.75, margin: 0, paddingLeft: 30 }}>
+            <li>context 越來越長，有的測試案例超過上限</li>
+            <li>超過下游服務的時限，前端只能請客人重試</li>
+            <li>早就知道的客服路線，模型每次都重新摸索</li>
+          </ul>
+        </Card>
+        <Card style={{ padding: '30px 34px', borderTop: `8px solid ${c.cardinal}`, display: 'flex', flexDirection: 'column', gap: 22 }}>
+          <div style={{ fontSize: 28, fontWeight: 700, color: c.cardinal }}>改之後：程式碼定流程</div>
+          <Flow items={[{ t: '分類問題', strong: true }, { t: '派給專責 worker' }, { t: '查工具' }, { t: '組回覆', strong: true }]} />
+          <div style={{ fontSize: 31, lineHeight: 1.5, fontWeight: 600 }}>固定路線寫進程式，只在要判斷語意的地方（紅色）交給模型</div>
+          <ul style={{ fontSize: 28, color: c.soft, lineHeight: 1.75, margin: 0, paddingLeft: 30 }}>
+            <li>同一套回歸測試：p50、p95 延遲約減半</li>
+            <li>提示、context、流程是一起改的，分不出誰的功勞</li>
+            <li>考慮過「先規劃再執行」的 Planner，最後沒做</li>
+          </ul>
+        </Card>
+      </div>
+      <div style={{ flex: 1 }} />
+      <BlackCard>
+        帶走的問題：<span style={{ color: c.pink }}>路線事先就知道時，哪些決定該留給模型、哪些該收回程式碼？</span>
+      </BlackCard>
+    </Pad>
+    <Footer source="來源：bohr109/cs329z-learning-notes · field-notes/choosing-fixed-workflow-over-plan-first-agent.md（@kurt28）" />
+  </div>
+);
+FieldNote.transition = rise;
+
+// ── 11. 格子頁：五個難題 ──────────────────────────────────
+
+const Challenges: Page = () => {
+  const items = [
+    ['Reliability', '可靠度', '一步錯，後面每步跟著錯', 'Errors compound in agent setup'],
+    ['Training', '訓練', '做對了很久才知道，試一次又很貴', 'Sparse reward, long horizon, expensive rollouts'],
+    ['Long-horizon', '長流程', 'context 越長越偏離原本的任務', 'Context grows and drifts'],
+    ['Safety', '安全', '任務做完 ≠ 過程安全', 'Task success ≠ safe behavior'],
+    ['Evaluation', '評估', '要評什麼、怎麼評，都還沒定論', 'What and how to evaluate'],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文">
+        <div className="cz-fadeUp">
+          <ThemeTag>Part 2 · Key Challenges</ThemeTag>
+          <Heading>做 Agent 的五個難題，也是這門課後半段的課表</Heading>
+        </div>
+        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 22, marginTop: 34, animationDelay: '0.08s' }}>
+          {items.map(([en, zh, d, q], i) => (
+            <Card key={en} style={{ padding: '28px 24px', display: 'flex', flexDirection: 'column', gap: 12, minHeight: 600 }}>
+              <Num n={i + 1} size={44} />
+              <div style={{ fontSize: 42, fontWeight: 700, color: c.cardinal, marginTop: 4 }}>{zh}</div>
+              <div style={{ fontSize: 21, fontWeight: 600, color: c.muted }}>{en}</div>
+              <div style={{ fontSize: 29, lineHeight: 1.45, marginTop: 6 }}>{d}</div>
+              <div style={{ marginTop: 'auto', fontSize: 22, fontStyle: 'italic', color: c.soft, background: c.stone, padding: '10px 12px', lineHeight: 1.4 }}>“{q}”</div>
+            </Card>
+          ))}
+        </div>
+        <div style={{ flex: 1 }} />
+        <StoneCard style={{ padding: '18px 28px', fontSize: 26, lineHeight: 1.5 }}>
+          <b style={{ color: c.cardinal }}>對到課表：</b>長流程 → 第 7 講記憶；訓練 → 第 9 講最佳化、第 11–12 講資料；評估 → 第 13、15 講；安全 → 第 17 講
+        </StoneCard>
+      </Pad>
+      <Footer source={<Src p={61} />} />
+    </div>
+  );
+};
+Challenges.transition = rise;
+
+// ── 12. 討論 ──────────────────────────────────────────────
+
+const Q1: Page = () => (
+  <Discuss
+    tag="討論 · Q1"
+    q="你工作裡的哪件事適合做成 Workflow？哪件事非得交給 Agent？"
+    hints={['步驟能不能事先寫下來？寫下來之後，例外多不多？', '出錯時，你要能說出「是哪一步錯的」嗎？', '慢一點、貴一點可以接受嗎？']}
+    source={<Src p={56} />}
+  />
+);
+Q1.transition = rise;
+
+// ── 13. 收尾：下次讀什麼 ───────────────────────────────────
+
+const Close: Page = () => (
+  <div style={cardinalFill}>
+    <Styles />
+    <BigWordmark />
+    <div style={{ position: 'absolute', left: 140, top: 0, bottom: 0, width: 1400, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <div className="cz-fadeUp" style={{ fontSize: 28, fontWeight: 700, color: c.pink, letterSpacing: '0.1em' }}>
+        下次讀
+      </div>
+      <h1 className="cz-fadeUp" style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.2, margin: '20px 0 0', animationDelay: '0.1s' }}>
+        第 2 講：LLMs for Builders
+      </h1>
+      <div className="cz-fadeUp" style={{ width: 120, height: 6, background: c.cardinalHi, margin: '36px 0 28px', animationDelay: '0.18s' }} />
+      <div className="cz-fadeUp" style={{ fontSize: 30, lineHeight: 1.8, opacity: 0.92, animationDelay: '0.26s' }}>
+        預習：課綱地圖站的第 2 講讀書 prompt，丟給你的 AI 一起讀
+        <br />
+        cs329z-syllabus-nissenyehs-projects.vercel.app
+      </div>
+    </div>
+    <Footer light />
+  </div>
+);
+Close.transition = rise;
+
+export const meta: SlideMeta = {
+  title: 'CS329Z 讀書會 · 範本（第 1 講示範）',
+  theme: 'cs329z',
+  createdAt: '2026-12-17T00:00:00.000Z',
+};
+
+export default [
+  Cover,
+  Schedule,
+  WarmUp,
+  LectureIntro,
+  Part1,
+  Components,
+  ToolCall,
+  WorkflowVsAgent,
+  SkillsErode,
+  FieldNote,
+  Challenges,
+  Q1,
+  Close,
+] satisfies Page[];
