@@ -10,6 +10,7 @@ import l01SkillChart from './assets/l01-p15-chart.jpg';
 import photoDiyi from './assets/diyiy.jpg';
 import photoMichael from './assets/mryan.jpg';
 import photoJohn from './assets/jyang.jpg';
+import bohrWikiRepo from './assets/bohr-wiki-repo.jpg';
 
 // ── 這份是範本：第 1 講的內容只是示範。新場次複製整個資料夾，改 LECTURE、頁面內容與 export 清單 ──
 
@@ -579,6 +580,62 @@ const CourseMap: Page = () => (
   </div>
 );
 CourseMap.transition = rise;
+
+// ── 2b. 教材：bohr wiki（社群筆記）──────────────────────────
+
+const BohrWiki: Page = () => {
+  const parts: [string, string, string, string][] = [
+    ['課堂導讀', 'lectures/', '17 講＋11 篇延伸', '把每講投影片講清楚，每句都標投影片或原論文的頁碼'],
+    ['概念頁', 'concepts/', '72 頁', '跨講次反覆出現的觀念，例如 Workflow vs Agent、Agent 什麼時候該停'],
+    ['實務筆記', 'field-notes/', '66 篇', '貢獻者在真實專案裡踩過的坑：怎麼發現、怎麼改、證據是什麼'],
+    ['範例程式', 'examples/', '5 個', '自己電腦就能跑的小 Agent 迴圈，附錄好的執行紀錄'],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="課程地圖">
+        <div className="cz-fadeUp">
+          <ThemeTag>教材 · 社群筆記</ThemeTag>
+          <Heading>bohr wiki：CS329Z 社群筆記，有導讀也有實務案例</Heading>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '860px 1fr', gap: 44, marginTop: 24, flex: 1, minHeight: 0 }}>
+          <div className="cz-fadeUp" style={{ display: 'flex', flexDirection: 'column', gap: 12, animationDelay: '0.08s' }}>
+            <img src={bohrWikiRepo} alt="bohr109/cs329z-learning-notes 的 GitHub 頁面" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}`, borderRadius: 6 }} />
+            <div style={{ display: 'flex', gap: 22, fontSize: 21, color: c.muted, flexWrap: 'wrap' }}>
+              <span style={{ fontWeight: 600, color: c.cardinal }}>github.com/bohr109/cs329z-learning-notes</span>
+              <span>★ 687 · 57 位貢獻者 · 公開、免費（2026/12/17）</span>
+            </div>
+          </div>
+          <div className="cz-fadeUp" style={{ display: 'flex', flexDirection: 'column', animationDelay: '0.14s' }}>
+            <div style={{ fontSize: 26, fontWeight: 700, color: c.cardinal }}>裡面有什麼</div>
+            {parts.map(([zh, dir, n, d], i) => (
+              <div key={dir} style={{ display: 'grid', gridTemplateColumns: '48px 1fr', gap: 16, padding: '12px 0', borderTop: i ? `1px solid ${c.line}` : 'none' }}>
+                <Num n={i + 1} size={42} />
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: 30, fontWeight: 700 }}>{zh}</span>
+                    <span style={{ fontSize: 26, fontWeight: 700, color: c.cardinal }}>{n}</span>
+                    <span style={{ fontSize: 19, color: c.muted, fontFamily: 'ui-monospace, Menlo, monospace' }}>{dir}</span>
+                  </div>
+                  <div style={{ fontSize: 23, color: c.soft, lineHeight: 1.45, marginTop: 4 }}>{d}</div>
+                </div>
+              </div>
+            ))}
+            <StoneCard style={{ marginTop: 'auto', padding: '14px 20px' }}>
+              <div style={{ fontSize: 22, fontWeight: 700, color: c.cardinal, marginBottom: 10 }}>建議讀法</div>
+              <Flow items={[{ t: '課堂導讀' }, { t: '概念頁' }, { t: '實務筆記' }, { t: '套到自己的專案', strong: true }]} />
+            </StoneCard>
+          </div>
+        </div>
+        <BlackCard style={{ marginTop: 22 }}>
+          讀書會怎麼用：<span style={{ color: c.pink }}>投影片看不懂就查導讀；每場的「實務」頁從實務筆記挑一篇來讀</span>
+        </BlackCard>
+      </Pad>
+      <Footer source={<span>來源：bohr109/cs329z-learning-notes · README、INDEX（2026/12/17 數）</span>} />
+    </div>
+  );
+};
+BohrWiki.transition = rise;
 
 // ── 3. 今天讀什麼：照課程網站的 Schedule 表格 ─────────────────
 
@@ -1153,6 +1210,7 @@ export const meta: SlideMeta = {
 export default [
   Cover,
   CourseMap,
+  BohrWiki,
   Schedule,
   WarmUp,
   LectureIntro,
