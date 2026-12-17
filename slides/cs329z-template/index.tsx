@@ -13,6 +13,8 @@ import photoJohn from './assets/jyang.jpg';
 import bohrWikiRepo from './assets/bohr-wiki-repo.jpg';
 import l01ReactTrace from './assets/l01-p36-trace.jpg';
 import l01Timeline from './assets/l01-p25-timeline.jpg';
+import kaplanFig1 from './assets/kaplan-2020-fig1.png';
+import weiEmergentFig2 from './assets/wei-2022-emergent-fig2.png';
 
 // ── 這份是範本：第 1 講的內容只是示範。新場次複製整個資料夾，改 LECTURE、頁面內容與 export 清單 ──
 
@@ -159,7 +161,8 @@ const NavBar = ({ active }: { active?: Nav }) => (
   </div>
 );
 
-type Agenda = { part: string; items: string[] };
+// items：議程列用的短標籤；story：章節頁用的完整結論句（顧問式故事線，一頁一句）
+type Agenda = { part: string; items: string[]; story?: string[] };
 
 // 章節議程列：放在紅色導覽列下方，標出這段故事線走到哪一步
 const AgendaBar = ({ agenda, current }: { agenda: Agenda; current: number }) => (
@@ -833,17 +836,17 @@ const OutlineDivider = ({ idx, steps }: { idx: number; steps?: string[] }) => (
       <div className="cz-fadeUp" style={{ fontSize: 28, fontWeight: 700, color: c.pink, letterSpacing: '0.1em' }}>
         第 {idx + 1} 段 / 共 {OUTLINE.length} 段
       </div>
-      <h1 className="cz-fadeUp" style={{ fontSize: 104, fontWeight: 700, lineHeight: 1.15, margin: '18px 0 0', animationDelay: '0.1s' }}>
+      <h1 className="cz-fadeUp" style={{ fontSize: steps ? 88 : 104, fontWeight: 700, lineHeight: 1.15, margin: '18px 0 0', animationDelay: '0.1s' }}>
         {OUTLINE[idx][0]}
       </h1>
-      <div className="cz-fadeUp" style={{ width: 120, height: 6, background: c.cardinalHi, margin: '34px 0 26px', animationDelay: '0.18s' }} />
+      <div className="cz-fadeUp" style={{ width: 120, height: 6, background: c.cardinalHi, margin: steps ? '26px 0 20px' : '34px 0 26px', animationDelay: '0.18s' }} />
       <div className="cz-fadeUp" style={{ fontSize: 34, lineHeight: 1.5, opacity: 0.9, animationDelay: '0.24s' }}>
         {OUTLINE[idx][1]}
       </div>
       {steps && (
         <div className="cz-fadeUp" style={{ marginTop: 30, animationDelay: '0.3s' }}>
-          <div style={{ fontSize: 22, fontWeight: 700, color: c.pink, letterSpacing: '0.08em', marginBottom: 12 }}>這段的順序</div>
-          <div style={{ display: 'flex', flexDirection: 'column', fontSize: 28 }}>
+          <div style={{ fontSize: 22, fontWeight: 700, color: c.pink, letterSpacing: '0.08em', marginBottom: 14 }}>這段的故事線</div>
+          <div style={{ display: 'flex', flexDirection: 'column', fontSize: 29 }}>
             {steps.map((t, i) => (
               <div key={t} style={{ display: 'flex', alignItems: 'stretch', gap: 18 }}>
                 {/* 由上到下的順序：圓點＋直線 */}
@@ -851,7 +854,7 @@ const OutlineDivider = ({ idx, steps }: { idx: number; steps?: string[] }) => (
                   <span style={{ width: 34, height: 34, flexShrink: 0, borderRadius: '50%', border: '2px solid rgba(236,240,241,.7)', fontSize: 18, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
                   {i < steps.length - 1 && <span style={{ flex: 1, width: 2, minHeight: 10, background: 'rgba(236,240,241,.35)' }} />}
                 </div>
-                <span style={{ paddingTop: 1, paddingBottom: 12, lineHeight: 1.2 }}>{t}</span>
+                <span style={{ paddingTop: 1, paddingBottom: 16, lineHeight: 1.25 }}>{t}</span>
               </div>
             ))}
           </div>
@@ -956,10 +959,20 @@ const PromptBox = ({ title, lines, verdict, ok }: { title: string; lines: [strin
 
 const HIST: Agenda = {
   part: '1 · Agent 的歷史',
-  items: ['先發現、再解釋', 'Chain-of-Thought', 'CoT 為什麼有效', '讓 LLM 動手', 'ReAct 做法', 'ReAct 結果'],
+  items: ['先發現再解釋', 'GPT-3', 'Chain-of-Thought', 'CoT 為何有效', '讓 LLM 動手', 'ReAct 做法', 'ReAct 結果', '產品三代'],
+  story: [
+    '放大規模能預測整體變強，但新能力要放大後才發現、再回頭解釋',
+    'GPT-3 讓學新任務從「改模型」變成「改 prompt」：給幾個範例就會',
+    '在 prompt 裡示範推理過程（CoT），模型的答案就變準',
+    'CoT 有效，是因為多寫幾個字，模型就多想幾趟',
+    '另一條路線讓 LLM 動手做事，但它動手前不會先想',
+    'ReAct 把「想、做、看」接成迴圈，一直做到任務完成',
+    '想和做互相幫忙：幻覺變少、成功率變高，但不是每題都贏 CoT',
+    '產品照同一條路走：只會回答 → 幫你寫 → 自己跑完想、做、看',
+  ],
 };
 
-const Part0: Page = () => <OutlineDivider idx={0} steps={HIST.items} />;
+const Part0: Page = () => <OutlineDivider idx={0} steps={HIST.story} />;
 Part0.transition = rise;
 
 const HistBackground: Page = () => (
@@ -967,55 +980,61 @@ const HistBackground: Page = () => (
     <Styles />
     <Pad nav="正文" agenda={HIST} step={0}>
       <div className="cz-fadeUp">
-        <Heading>LLM 的很多能力，是先發現、再解釋</Heading>
+        <Heading>放大規模能預測整體變強，但預測不到會冒出哪些新能力</Heading>
       </div>
-      <div style={{ fontSize: 30, lineHeight: 1.5, marginTop: 20 }}>
-        很多能力不是工程師事先設計的：模型和資料放大之後，大家才<b style={{ color: c.cardinal }}>觀察到</b>它會做這些事。
+      <div style={{ fontSize: 27, lineHeight: 1.5, marginTop: 12 }}>
+        所以 LLM 研究的順序跟傳統軟體相反：先放大、做實驗<b style={{ color: c.cardinal }}>觀察</b>，再回頭解釋。
       </div>
-      <div className="cz-fadeUp" style={{ display: 'flex', flexDirection: 'column', gap: 22, marginTop: 30, animationDelay: '0.08s' }}>
+      <div className="cz-fadeUp" style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12, animationDelay: '0.08s' }}>
         {[
-          { k: '傳統軟體工程', steps: ['先寫規格', '照規格實作', '測試符合預期'], strong: false, scaling: false },
-          { k: 'LLM 研究', steps: ['把規模放大', '做實驗、觀察', '回頭解釋為什麼'], strong: true, scaling: true },
+          { k: '傳統軟體工程', steps: ['先寫規格', '照規格實作', '測試符合預期'], strong: false },
+          { k: 'LLM 研究', steps: ['把規模放大', '做實驗、觀察', '回頭解釋為什麼'], strong: true },
         ].map((r) => (
-          <Card key={r.k} style={{ padding: '24px 34px', display: 'grid', gridTemplateColumns: '280px 1fr', alignItems: 'center', borderLeft: `10px solid ${r.strong ? c.cardinal : c.line}` }}>
-            <div style={{ fontSize: 36, fontWeight: 700, color: r.strong ? c.cardinal : c.muted }}>{r.k}</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <Card key={r.k} style={{ padding: '6px 28px', display: 'grid', gridTemplateColumns: '250px 1fr', alignItems: 'center', borderLeft: `10px solid ${r.strong ? c.cardinal : c.line}` }}>
+            <div style={{ fontSize: 30, fontWeight: 700, color: r.strong ? c.cardinal : c.muted }}>{r.k}</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               {r.steps.map((t, i) => (
-                <span key={t} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                  <span style={{ fontSize: 34, fontWeight: 600, padding: '14px 30px', background: r.strong ? c.cardinal : c.stone, color: r.strong ? '#fff' : c.text, border: `1px solid ${r.strong ? c.cardinal : c.line}`, borderRadius: 4, display: 'inline-flex', flexDirection: 'column', alignItems: 'center', lineHeight: 1.2 }}>
-                    {t}
-                    {r.scaling && i === 0 && <span style={{ fontSize: 20, fontWeight: 600, color: c.pink, marginTop: 4 }}>Scaling Laws</span>}
-                  </span>
-                  {i < r.steps.length - 1 && <span style={{ fontSize: 34, color: c.muted }}>→</span>}
+                <span key={t} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <span style={{ fontSize: 26, fontWeight: 600, padding: '5px 22px', background: r.strong ? c.cardinal : c.stone, color: r.strong ? '#fff' : c.text, border: `1px solid ${r.strong ? c.cardinal : c.line}`, borderRadius: 4 }}>{t}</span>
+                  {i < r.steps.length - 1 && <span style={{ fontSize: 28, color: c.muted }}>→</span>}
                 </span>
               ))}
             </div>
-            {r.scaling && (
-              <div style={{ gridColumn: '2', marginTop: 18, fontSize: 24, lineHeight: 1.5 }}>
-                <b style={{ color: c.cardinal }}>Scaling Laws（規模定律）</b>
-                <span style={{ color: c.soft }}>：模型、資料、算力一起放大，錯誤率照可預測的曲線往下降（Kaplan 等人，OpenAI，2020）。但會多出哪些能力，要放大後做實驗才知道。</span>
-              </div>
-            )}
           </Card>
         ))}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 24 }}>
+      {/* 資料越多，能力越好嗎？兩張原論文圖 */}
+      <div style={{ fontSize: 28, fontWeight: 700, marginTop: 12 }}>
+        把規模放大，能力就會變好嗎？
+        <span style={{ fontSize: 22, fontWeight: 600, color: c.muted, marginLeft: 14 }}>規模＝模型大小、資料量、算力</span>
+      </div>
+      <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 26, marginTop: 10, animationDelay: '0.14s' }}>
         {[
-          ['CoT', 'Chain-of-Thought，2022', '讓模型先想，再回答'],
-          ['ReAct', 'Reason + Act，2022', '讓模型邊想邊做'],
-        ].map(([k, en, d]) => (
-          <StoneCard key={k} style={{ padding: '20px 34px', display: 'flex', alignItems: 'baseline', gap: 20 }}>
-            <span style={{ fontSize: 44, fontWeight: 700, color: c.cardinal }}>{k}</span>
-            <span>
-              <span style={{ fontSize: 30, fontWeight: 700 }}>{d}</span>
-              <span style={{ fontSize: 21, color: c.muted, marginLeft: 12 }}>{en}</span>
-            </span>
-          </StoneCard>
+          {
+            tag: '整體能力', title: '會，而且可以預測', img: kaplanFig1, alt: 'Kaplan 2020 Figure 1：算力、資料量、參數量越大，test loss 照直線下降',
+            body: <>算力、資料、參數每放大 10 倍，<b style={{ color: c.cardinal }}>錯誤程度照一條直線往下掉</b>（兩軸都是對數）。但三個要一起放大，只加資料、模型不夠大，很快就卡住。</>,
+            cap: 'Kaplan 等人（OpenAI，2020）圖 1：縱軸 test loss，越低越好',
+          },
+          {
+            tag: '個別能力', title: '會多出什麼，事先看不出來', img: weiEmergentFig2, alt: 'Wei 2022 Figure 2A–D：小模型表現跟亂猜一樣，過了某個規模突然變好',
+            body: <>小模型一直跟<b>亂猜一樣</b>（紅虛線），過了某個規模<b style={{ color: c.cardinal }}>突然就會了</b>，例如三位數加減法。這叫<b>湧現能力</b>。</>,
+            cap: 'Wei 等人（Google，2022）圖 2A–D：橫軸是訓練算力',
+          },
+        ].map((x) => (
+          <Card key={x.tag} style={{ padding: '10px 22px', display: 'flex', flexDirection: 'column', gap: 6, borderTop: `6px solid ${c.cardinal}` }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
+              <Tag solid>{x.tag}</Tag>
+              <span style={{ fontSize: 28, fontWeight: 700, color: c.cardinal }}>{x.title}</span>
+            </div>
+            <img src={x.img} alt={x.alt} style={{ display: 'block', width: '100%', height: 200, objectFit: 'contain', background: '#fff' }} />
+            <div style={{ fontSize: 22, lineHeight: 1.45 }}>{x.body}</div>
+            <div style={{ fontSize: 19, color: c.muted }}>{x.cap}</div>
+          </Card>
         ))}
       </div>
       <div style={{ flex: 1 }} />
-      <BlackCard style={{ fontSize: 30 }}>
-        今天的兩個發現都是這樣來的，而且兩個都<span style={{ color: c.pink }}>只改 prompt，沒有改模型</span>
+      <BlackCard style={{ fontSize: 28 }}>
+        CoT、ReAct 也是在大模型上先試出來、再回頭解釋的，而且兩個都<span style={{ color: c.pink }}>只改 prompt，沒有改模型</span>
       </BlackCard>
     </Pad>
     <Footer source={<PaperSrc items={[['Kaplan et al., 2020（Scaling Laws）', '2001.08361'], ['Wei et al., 2022（湧現能力）', '2206.07682'], ['Wei et al., 2022（CoT）', '2201.11903'], ['Yao et al., 2022（ReAct）', '2210.03629']]} />} />
@@ -1023,10 +1042,84 @@ const HistBackground: Page = () => (
 );
 HistBackground.transition = rise;
 
+const GPT3: Page = () => {
+  const rows: [string, string, string][] = [
+    ['學新任務的方式', '改模型（調整參數）', '改 prompt（給範例）'],
+    ['需要的資料', '幾千～幾萬筆標註資料', '幾個範例'],
+    ['模型與任務', '一個任務一個模型', '一個模型做很多任務'],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文" agenda={HIST} step={1}>
+        <Heading>GPT-3：學新任務，從「改模型」變成「改 prompt」</Heading>
+        <div style={{ fontSize: 25, lineHeight: 1.5, marginTop: 10, color: c.soft }}>
+          《Language Models are Few-Shot Learners》，OpenAI，2020（1,750 億參數）。模型夠大之後，只要在 prompt 裡給幾個範例，
+          <b style={{ color: c.text }}>不用重新訓練</b>，就能做沒特別教過的新任務。
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32, marginTop: 18 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div style={{ fontSize: 24, border: `1.5px solid ${c.line}` }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '200px 1fr 1fr', background: c.head, fontWeight: 700, borderBottom: `2px solid ${c.line}` }}>
+                <div style={{ padding: '10px 16px' }} />
+                <div style={{ padding: '10px 16px', color: c.muted }}>以前</div>
+                <div style={{ padding: '10px 16px', color: '#fff', background: c.cardinal }}>GPT-3</div>
+              </div>
+              {rows.map(([k, a, b], i) => (
+                <div key={k} style={{ display: 'grid', gridTemplateColumns: '200px 1fr 1fr', borderTop: i ? `1px solid ${c.line}` : 'none' }}>
+                  <div style={{ padding: '14px 16px', fontWeight: 700 }}>{k}</div>
+                  <div style={{ padding: '14px 16px', color: c.muted }}>{a}</div>
+                  <div style={{ padding: '14px 16px', fontWeight: 700, color: c.cardinal, background: c.stone }}>{b}</div>
+                </div>
+              ))}
+            </div>
+            <Term size={24} en="In-context learning" zh="情境內學習" plain="模型參數完全不動，只靠 prompt 裡的範例學會新任務" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', fontSize: 23 }}>
+              <b>範例數量：</b>
+              {[['Zero-shot', '0 個'], ['One-shot', '1 個'], ['Few-shot', '幾個']].map(([k, v]) => (
+                <span key={k} style={{ padding: '4px 14px', background: c.stone, border: `1px solid ${c.line}`, borderRadius: 999 }}>
+                  <b style={{ color: c.cardinal }}>{k}</b> {v}
+                </span>
+              ))}
+            </div>
+            <div style={{ fontSize: 23, color: c.soft, lineHeight: 1.5 }}>
+              <b style={{ color: c.text }}>跟規模有關：</b>模型越大，few-shot 的效果越好，又是一個「先放大、再發現」的例子。
+            </div>
+          </div>
+          <Card style={{ padding: '18px 26px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div style={{ fontSize: 25, fontWeight: 700 }}>例子：判斷顧客評論是好評還是負評</div>
+            <div style={{ display: 'grid', gridTemplateColumns: '96px 1fr', gap: 14, alignItems: 'start' }}>
+              <Tag>以前</Tag>
+              <div style={{ fontSize: 23, lineHeight: 1.5, color: c.soft }}>
+                標註 1 萬則評論 → 訓練一個「評論判斷模型」。換成判斷垃圾信，就要從頭再來一次。
+              </div>
+              <Tag solid>GPT-3</Tag>
+              <div style={{ background: c.stone, padding: '10px 16px', fontSize: 23, lineHeight: 1.7 }}>
+                <div>東西很好用，下次還會買 → 好評</div>
+                <div>等了兩週才到，還壞掉 → 負評</div>
+                <div>
+                  客服很親切，問題馬上解決 → <b style={{ color: c.cardinal }}>（模型答：好評）</b>
+                </div>
+              </div>
+            </div>
+            <div style={{ fontSize: 20, color: c.muted }}>示意例子，不是論文原題</div>
+          </Card>
+        </div>
+        <div style={{ flex: 1 }} />
+        <BlackCard>
+          示範「答案」，模型就學得會。<span style={{ color: c.pink }}>那如果示範的是「推理過程」呢？</span>
+        </BlackCard>
+      </Pad>
+      <Footer source={<PaperSrc items={[['Brown et al., 2020（GPT-3）', '2005.14165']]} p={23} />} />
+    </div>
+  );
+};
+GPT3.transition = rise;
+
 const CoT: Page = () => (
   <div style={pageFill}>
     <Styles />
-    <Pad nav="正文" agenda={HIST} step={1}>
+    <Pad nav="正文" agenda={HIST} step={2}>
       <div className="cz-fadeUp">
         <Heading>Chain-of-Thought（CoT）：示範推理過程，答案就變準</Heading>
       </div>
@@ -1084,7 +1177,7 @@ const CoTWhy: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST} step={2}>
+      <Pad nav="正文" agenda={HIST} step={3}>
         <div className="cz-fadeUp">
           <Heading>Chain-of-Thought 為什麼有效：多寫幾個字，就多想幾趟</Heading>
         </div>
@@ -1147,7 +1240,7 @@ const ActLine: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST} step={3}>
+      <Pad nav="正文" agenda={HIST} step={4}>
         <div className="cz-fadeUp">
           <Heading>另一條路線：讓 LLM 在環境裡動手做事</Heading>
         </div>
@@ -1204,7 +1297,7 @@ const ReActLoop: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST} step={4}>
+      <Pad nav="正文" agenda={HIST} step={5}>
         <div className="cz-fadeUp">
           <Heading>ReAct：想、做、看，反覆到完成</Heading>
         <div style={{ fontSize: 22, color: c.muted, marginTop: 6 }}>Yao 等人，2022；ICLR 2023</div>
@@ -1245,7 +1338,7 @@ ReActLoop.transition = rise;
 const ReActResult: Page = () => (
   <div style={pageFill}>
     <Styles />
-    <Pad nav="正文" agenda={HIST} step={5}>
+    <Pad nav="正文" agenda={HIST} step={6}>
       <div className="cz-fadeUp">
         <Heading>ReAct 的結果：想和做互相幫忙，但不是每題都贏</Heading>
       </div>
@@ -1302,6 +1395,79 @@ const ReActResult: Page = () => (
   </div>
 );
 ReActResult.transition = rise;
+
+// 產品三代：用 ReAct 的「想、做、看」看每一代做到哪一步（課程沒談產品，分期是讀書會整理）
+const Products: Page = () => {
+  type Who = 'ai' | 'me' | 'half';
+  const rows: { gen: string; name: string; who: string; like: string; steps: [Who, string][]; eg: string; star?: boolean }[] = [
+    { gen: 'A', name: '只會回答', who: 'ChatGPT（2022/11）', like: '≈ CoT：只想', steps: [['ai', '模型'], ['me', '你'], ['me', '你']], eg: '你問怎麼修 bug，它給建議；改、跑、看錯誤訊息都是你' },
+    { gen: 'B', name: '幫你寫', who: 'GitHub Copilot（2021）、早期 Cursor（2023）', like: '想＋寫出動作', steps: [['ai', '模型'], ['half', '模型寫\n你按下'], ['me', '你']], eg: '它在編輯器裡補完程式碼；要不要用、跑了有沒有錯，由你判斷' },
+    { gen: 'C', name: '自己跑完迴圈', who: 'Claude Code、OpenAI Codex（2025）', like: '≈ ReAct：想、做、看', steps: [['ai', '模型'], ['ai', '模型'], ['ai', '模型']], eg: '跑 rg 得到 command not found → 自己改用 grep 繼續找', star: true },
+  ];
+  const cols = '440px 170px 190px 170px 1fr';
+  const cell = (w: Who): React.CSSProperties => ({
+    display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', whiteSpace: 'pre-line',
+    fontSize: w === 'half' ? 22 : 26, fontWeight: 700, lineHeight: 1.25,
+    background: w === 'ai' ? c.cardinal : w === 'half' ? c.pink : c.stone,
+    color: w === 'ai' ? '#fff' : w === 'half' ? c.cardinalDeep : c.muted,
+    border: w === 'me' ? `1px solid ${c.line}` : 'none',
+  });
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文" agenda={HIST} step={7}>
+        <div className="cz-fadeUp">
+          <Heading>ReAct 之後的產品：三代各自做到迴圈的哪一步</Heading>
+        </div>
+        <div style={{ fontSize: 26, lineHeight: 1.5, marginTop: 12, color: c.soft }}>
+          拿上一頁的「想 → 做 → 看」對照寫程式的 AI 產品：<b style={{ color: c.cardinal }}>紅格是模型自己做的</b>，灰格還要靠你。
+        </div>
+        <div className="cz-fadeUp" style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 20, animationDelay: '0.08s' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: cols, gap: 12, fontSize: 24, fontWeight: 700, color: c.muted }}>
+            <div />
+            <div style={{ textAlign: 'center' }}>想</div>
+            <div style={{ textAlign: 'center' }}>做</div>
+            <div style={{ textAlign: 'center' }}>看結果</div>
+            <div style={{ paddingLeft: 8 }}>例子</div>
+          </div>
+          {rows.map((r) => (
+            <div key={r.gen} style={{ display: 'grid', gridTemplateColumns: cols, gap: 12, minHeight: 132 }}>
+              <div style={{ padding: '14px 20px', background: r.star ? c.stone : c.bg, border: `1.5px solid ${r.star ? c.cardinal : c.line}`, borderLeft: `10px solid ${r.star ? c.cardinal : c.faint}`, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4 }}>
+                <div style={{ fontSize: 30, fontWeight: 700, color: r.star ? c.cardinal : c.text }}>{r.gen}. {r.name}</div>
+                <div style={{ fontSize: 20, color: r.star ? c.cardinal : c.muted, fontWeight: 600 }}>{r.like}</div>
+                <div style={{ fontSize: 21, color: c.soft, lineHeight: 1.35 }}>{r.who}</div>
+              </div>
+              {r.steps.map(([w, t], i) => (
+                <div key={i} style={cell(w)}>{t}</div>
+              ))}
+              <div style={{ padding: '12px 18px', fontSize: 23, lineHeight: 1.5, display: 'flex', alignItems: 'center', background: c.head, fontFamily: r.star ? 'ui-monospace, Menlo, monospace' : FONT }}>
+                <span style={{ fontFamily: FONT }}>{r.eg}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{ fontSize: 21, color: c.muted, marginTop: 14 }}>
+          分期看的是做法，不是公司：今天 Copilot、Cursor 也都有 agent 模式。C 的例子出自 bohr wiki 導讀的實務補充（作者用 Copilot 遇到的情況）。
+        </div>
+        <div style={{ flex: 1 }} />
+        <BlackCard>
+          三代模型都會想；往後走，「做」和「看」一步步交給模型，<span style={{ color: c.pink }}>交得越多，越接近 agent。</span>
+        </BlackCard>
+      </Pad>
+      <Footer
+        source={
+          <span>
+            來源：產品分期為讀書會整理（課程沒有談產品）· 時間軸 CS329Z 第 {LECTURE.n} 講投影片 p25 ·{' '}
+            <a href="https://github.com/bohr109/cs329z-learning-notes/blob/main/lectures/01-introduction-to-agentic-systems.md#the-agent-loop-and-its-components" style={{ color: c.cardinal, textDecoration: 'underline' }}>
+              bohr wiki 第 1 講導讀
+            </a>
+          </span>
+        }
+      />
+    </div>
+  );
+};
+Products.transition = rise;
 
 // ── 5. 章節過渡 ────────────────────────────────────────────
 
@@ -1732,11 +1898,13 @@ export default [
   LectureIntro,
   Part0,
   HistBackground,
+  GPT3,
   CoT,
   CoTWhy,
   ActLine,
   ReActLoop,
   ReActResult,
+  Products,
   Part1,
   Components,
   Part3,
