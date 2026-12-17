@@ -20,12 +20,12 @@ description: |
 - 截圖：`NODE_PATH=$(npm root -g) node .claude/skills/cs329z-deck/scripts/shot.cjs ./dist /tmp/x <slide-id> 1 2 3`（1920×1080 播放模式）。
   每改一頁就看圖：字有沒有斷得很醜、頁尾上方是不是空一大片（超過約 150px 就放大字或圖）、有沒有超出頁面。
 - 課堂投影片轉圖：`pdftoppm -f N -l N -r 120 -jpeg -singlefile lectureNN.pdf assets/lNN-pN`；只要圖表時用 Pillow 裁切。
-- 預覽部署（Vercel，要登入才看得到）：
+- 部署（Vercel，公開）：
   ```bash
   cd dist && echo '{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}' > vercel.json \
     && rm -rf .vercel && vercel link --yes --project cs329z-club-slides >/dev/null && vercel deploy --yes
   ```
-  正式網址 `https://cs329z-club-slides-nissenyehs-projects.vercel.app`（要登入）；`vercel deploy --prod --yes` 後若又冒出公開的 `cs329z-club-slides.vercel.app`，用 `vercel alias rm` 拿掉。
+  正式網址 `https://cs329z-club-slides.vercel.app`（公開，2026-12-17 主持人同意；專案已關掉 Vercel 登入保護）：`vercel deploy --prod --yes`。
   給網址一律帶頁碼：`…/s/<slide-id>?p=N`。
 
 ## 1. 每場架構

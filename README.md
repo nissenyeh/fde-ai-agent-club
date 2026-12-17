@@ -11,7 +11,7 @@ npx open-slide build   # 輸出到 dist/
 
 ## 預覽
 
-https://cs329z-club-slides-nissenyehs-projects.vercel.app （Vercel，要登入；公開的 `cs329z-club-slides.vercel.app` 已拿掉）
+https://cs329z-club-slides.vercel.app （Vercel，公開）
 範本：`/s/cs329z-template?p=1`
 
 ## 結構
