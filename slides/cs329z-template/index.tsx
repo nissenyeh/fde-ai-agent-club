@@ -841,14 +841,18 @@ const OutlineDivider = ({ idx, steps }: { idx: number; steps?: string[] }) => (
         {OUTLINE[idx][1]}
       </div>
       {steps && (
-        <div className="cz-fadeUp" style={{ marginTop: 36, animationDelay: '0.3s' }}>
+        <div className="cz-fadeUp" style={{ marginTop: 30, animationDelay: '0.3s' }}>
           <div style={{ fontSize: 22, fontWeight: 700, color: c.pink, letterSpacing: '0.08em', marginBottom: 12 }}>這段的順序</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 10px', alignItems: 'center', fontSize: 26 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', fontSize: 28 }}>
             {steps.map((t, i) => (
-              <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                {i > 0 && <span style={{ opacity: 0.6 }}>→</span>}
-                <span style={{ border: '1.5px solid rgba(236,240,241,.5)', borderRadius: 999, padding: '4px 16px' }}>{t}</span>
-              </span>
+              <div key={t} style={{ display: 'flex', alignItems: 'stretch', gap: 18 }}>
+                {/* 由上到下的順序：圓點＋直線 */}
+                <div style={{ width: 34, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                  <span style={{ width: 34, height: 34, flexShrink: 0, borderRadius: '50%', border: '2px solid rgba(236,240,241,.7)', fontSize: 18, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
+                  {i < steps.length - 1 && <span style={{ flex: 1, width: 2, minHeight: 10, background: 'rgba(236,240,241,.35)' }} />}
+                </div>
+                <span style={{ paddingTop: 1, paddingBottom: 12, lineHeight: 1.2 }}>{t}</span>
+              </div>
             ))}
           </div>
         </div>
