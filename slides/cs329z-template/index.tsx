@@ -422,9 +422,10 @@ type Lec = { n: string; date: string; zh: string; en: string; guest?: boolean };
 type Grp = { theme: string; zh: string; lecs: Lec[] };
 
 // 主題、日期、英文標題照 cs329z.stanford.edu Schedule（2026-12-17 取）；L14、L16 沒有投影片，講次號照順序補
-const TERM: { title: string; groups: Grp[] }[] = [
+const TERM: { title: string; note: string; groups: Grp[] }[] = [
   {
     title: 'Week 1–5 · Agent 的零件與設計',
+    note: 'Web 軟工的延伸：把 LLM 當成一個 API call 來用',
     groups: [
       { theme: 'Foundations & Landscape', zh: '基礎與全貌', lecs: [
         { n: 'L01', date: '9/23', zh: 'Agent 是什麼', en: 'Introduction — What Are Agentic Systems?' },
@@ -446,6 +447,7 @@ const TERM: { title: string; groups: Grp[] }[] = [
   },
   {
     title: 'Week 5–11 · 調校、資料、評估、安全、應用',
+    note: '最佳化、資料工程、sandbox：每個人的經驗差很多',
     groups: [
       { theme: 'Optimization', zh: '調校', lecs: [
         { n: 'L09', date: '10/21', zh: '調提示、微調、強化學習', en: 'Optimization' },
@@ -510,12 +512,37 @@ const CourseMap: Page = () => (
     <Pad nav="課程地圖">
       <div className="cz-fadeUp">
         <ThemeTag>Course Map · 這門課在幹嘛</ThemeTag>
-        <Heading size={54}>前半學 Agent 由哪些零件組成，後半學怎麼調、怎麼評、怎麼守住安全</Heading>
+        <Heading size={54}>前 8 講是 Web 軟工的延伸，第 9 講起大家的經驗差距變大</Heading>
       </div>
-      <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 36, marginTop: 16, flex: 1, minHeight: 0, animationDelay: '0.08s' }}>
+      <div className="cz-fadeUp" style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64, marginTop: 16, flex: 1, minHeight: 0, animationDelay: '0.08s' }}>
+        {/* L08 / L09 分界線 */}
+        <div style={{ position: 'absolute', left: 'calc(50% - 2px)', top: -6, bottom: 0, borderLeft: `4px dashed ${c.cardinal}` }} />
+        <div
+          style={{
+            position: 'absolute',
+            left: '50%',
+            top: '50%',
+            transform: 'translate(-50%, -50%)',
+            writingMode: 'vertical-rl',
+            textOrientation: 'upright',
+            background: c.cardinal,
+            color: '#fff',
+            fontSize: 21,
+            fontWeight: 700,
+            letterSpacing: '0.06em',
+            padding: '16px 7px',
+            borderRadius: 999,
+            zIndex: 1,
+          }}
+        >
+          第9講起經驗差距變大
+        </div>
         {TERM.map((col, ci) => (
           <div key={col.title} style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-            <div style={{ background: c.head, borderBottom: `2px solid ${c.line}`, padding: '7px 14px', fontSize: 23, fontWeight: 700 }}>{col.title}</div>
+            <div style={{ background: c.head, borderBottom: `2px solid ${c.line}`, padding: '7px 14px' }}>
+              <div style={{ fontSize: 23, fontWeight: 700 }}>{col.title}</div>
+              <div style={{ fontSize: 21, fontWeight: 600, color: c.cardinal, marginTop: 2 }}>{col.note}</div>
+            </div>
             {col.groups.map((g) => (
               <div key={g.theme} style={{ display: 'grid', gridTemplateColumns: '200px 1fr', borderTop: `1px solid ${c.line}` }}>
                 <div style={{ padding: '5px 10px 5px 14px', borderRight: `1px solid ${c.line}` }}>
@@ -531,7 +558,12 @@ const CourseMap: Page = () => (
             ))}
             <div style={{ borderTop: `1px solid ${c.line}` }} />
             {ci === 0 && (
-              <StoneCard style={{ marginTop: 'auto', padding: '16px 22px', fontSize: 22, lineHeight: 1.6 }}>
+              <BlackCard style={{ marginTop: 'auto', fontSize: 27 }}>
+                讀書會目標：<span style={{ color: c.pink }}>先讀完 L01–L08（09 之前）就很棒了</span>
+              </BlackCard>
+            )}
+            {ci === 0 && (
+              <StoneCard style={{ marginTop: 14, padding: '14px 22px', fontSize: 22, lineHeight: 1.55 }}>
                 <b style={{ color: c.cardinal }}>課程：</b>Stanford CS 329Z · Fall 2026 · 每週一、三上課
                 <br />
                 <b style={{ color: c.cardinal }}>講師：</b>Diyi Yang、Michael Ryan、John Yang
