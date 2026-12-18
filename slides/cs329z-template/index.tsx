@@ -3182,6 +3182,43 @@ const DQ4: Page = () => (
 );
 DQ4.transition = rise;
 
+// 收尾前：讀書會本身的回饋
+const DQClub: Page = () => {
+  const qs: [string, string, string][] = [
+    ['教材', '這份教材符合大家的學習目標嗎？讀起來感覺如何？', '哪裡好、哪裡不好：投影片、bohr wiki 導讀、課綱地圖站'],
+    ['切分', '怎麼切分比較適合？', '整門課 19 講，一次讀一講會不會太多或太少？'],
+    ['必讀範圍', '必讀範圍要怎麼定？', '除了投影片、導讀，要不要加一些回家的實作練習？'],
+    ['進行方式', '對讀書會的進行方式有什麼回饋？', '時間長度、討論方式、簡報內容，哪裡想調整？'],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="討論">
+        <div className="cz-fadeUp">
+          <DqTag>討論 · 讀書會怎麼進行</DqTag>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 26, marginTop: 30, flex: 1, alignContent: 'center', paddingBottom: 30 }}>
+          {qs.map(([tag, q, hint], i) => (
+            <StoneCard key={tag} style={{ padding: '28px 32px', borderLeft: `14px solid ${c.cardinal}`, display: 'flex', gap: 20, alignItems: 'flex-start' }}>
+              <Num n={i + 1} size={54} />
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: 22, fontWeight: 700, color: c.cardinal, letterSpacing: '0.06em' }}>{tag}</div>
+                <p style={{ fontSize: 36, fontWeight: 700, lineHeight: 1.35, margin: '6px 0 0' }}>{q}</p>
+                <div style={{ display: 'grid', gridTemplateColumns: '32px 1fr', fontSize: 24, lineHeight: 1.45, color: c.soft, marginTop: 12 }}>
+                  <span style={{ color: c.cardinal, fontWeight: 700 }}>→</span>
+                  <span>{hint}</span>
+                </div>
+              </div>
+            </StoneCard>
+          ))}
+        </div>
+      </Pad>
+      <Footer />
+    </div>
+  );
+};
+DQClub.transition = rise;
+
 // ── 13. 收尾：下次讀什麼 ───────────────────────────────────
 
 const Close: Page = () => (
@@ -3254,5 +3291,6 @@ export default [
   Reliability,
   Safety,
   DQ4,
+  DQClub,
   Close,
 ] satisfies Page[];
