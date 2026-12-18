@@ -2210,13 +2210,24 @@ const CHAL: Agenda = {
 
 // ── 第 2 段：每個零件的工程決定 ─────────────────────────
 const EngDecisions: Page = () => {
-  const rows: [string, string, string, string][] = [
-    ['LLM 核心', '選哪個模型：能力、價格、速度怎麼取捨', '太慢、太貴，或能力不夠', '第 2 講'],
-    ['規劃推理', '每一步讓模型決定，還是程式碼先排好；要不要讓它多想幾次', '繞圈、做不完；多想＝多呼叫幾次模型，成本翻倍', '第 6 講'],
-    ['記憶', '存什麼、存在哪裡、什麼時候放回 prompt', '忘了使用者交代的規則、重複做同一件事', '第 7 講'],
-    ['工具', '給哪些工具、說明怎麼寫、權限給多大', '叫錯工具、參數填錯、結果看錯', '第 4 講'],
-    ['外部環境', '在哪裡跑、能碰到哪些系統和資料', '動到不該動的東西', '第 17 講'],
+  const rows: [string, string[], string[], string][] = [
+    ['LLM 核心', ['能力夠不夠做這件事', '價格、速度怎麼取捨', '換新模型時要重測'], ['回應太慢、帳單太貴', '能力不夠，怎麼改 prompt 都做不好'], '第 2 講'],
+    ['規劃推理', ['每一步交給模型，還是程式碼先排好', '要不要讓它多想幾次（同一題想好幾次、失敗後反省再試）', '什麼時候該停'], ['繞圈、一直重試同一招', '做到一半就說完成', '多想＝多叫幾次模型，成本翻倍'], '第 6 講'],
+    ['記憶', ['存什麼、存在哪', '什麼時候放回 prompt', '太長時怎麼壓縮'], ['忘了使用者交代的規則（OpenClaw 刪信）', '重複做同一件事'], '第 7 講'],
+    ['工具', ['給哪些工具', '說明和參數怎麼寫', '結果怎麼回傳'], ['叫錯工具、參數填錯', '看錯回傳結果（0.29 寫成 0.29%）'], '第 4 講'],
+    ['外部環境', ['在哪裡跑：沙盒還是正式機', '能碰到哪些系統和資料', '哪些動作要人先同意'], ['動到不該動的東西：刪錯檔、寄錯信', '被網頁裡藏的指令帶走'], '第 17 講'],
   ];
+  const Bullets = ({ items, color }: { items: string[]; color: string }) => (
+    <div style={{ padding: '8px 14px', lineHeight: 1.38, color, display: 'flex', flexDirection: 'column', gap: 2 }}>
+      {items.map((x) => (
+        <div key={x} style={{ display: 'grid', gridTemplateColumns: '18px 1fr' }}>
+          <span style={{ color: c.cardinal, fontWeight: 700 }}>•</span>
+          <span>{x}</span>
+        </div>
+      ))}
+    </div>
+  );
+  const cols = '150px 1.15fr 1fr 110px';
   return (
     <div style={pageFill}>
       <Styles />
@@ -2225,30 +2236,30 @@ const EngDecisions: Page = () => {
         <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5, marginTop: 8 }}>
           檢驗自己懂沒懂：agent 壞了，你說得出<b style={{ color: c.text }}>是哪個零件壞的、要改哪裡</b>嗎？
         </div>
-        <div style={{ marginTop: 16, fontSize: 23, border: `1.5px solid ${c.line}` }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '170px 1fr 1fr 130px', background: c.head, fontWeight: 700, borderBottom: `2px solid ${c.line}` }}>
-            {['零件', '你要決定什麼', '壞掉時長什麼樣', '哪一講深入'].map((h) => (
-              <div key={h} style={{ padding: '10px 16px' }}>{h}</div>
-            ))}
+        <div style={{ marginTop: 12, fontSize: 21, border: `1.5px solid ${c.line}` }}>
+          <div style={{ display: 'grid', gridTemplateColumns: cols, background: c.head, fontWeight: 700, borderBottom: `2px solid ${c.line}`, fontSize: 22 }}>
+            <div style={{ padding: '8px 14px' }}>零件</div>
+            <div style={{ padding: '8px 14px' }}>你要決定什麼</div>
+            <div style={{ padding: '8px 14px', color: c.cardinal }}>壞掉時長什麼樣</div>
+            <div style={{ padding: '8px 14px' }}>深入</div>
           </div>
-          {rows.map(([k, d, b, l], i) => (
-            <div key={k} style={{ display: 'grid', gridTemplateColumns: '170px 1fr 1fr 130px', borderTop: i ? `1px solid ${c.line}` : 'none', alignItems: 'center' }}>
-              <div style={{ padding: '13px 16px', fontWeight: 700, color: c.cardinal, fontSize: 26 }}>{k}</div>
-              <div style={{ padding: '13px 16px', lineHeight: 1.45 }}>{d}</div>
-              <div style={{ padding: '13px 16px', lineHeight: 1.45, color: c.soft, background: '#FFF6F1' }}>{b}</div>
-              <div style={{ padding: '13px 16px', color: c.muted }}>{l}</div>
+          {rows.map(([k, decide, broke, l], i) => (
+            <div key={k} style={{ display: 'grid', gridTemplateColumns: cols, borderTop: i ? `1px solid ${c.line}` : 'none', alignItems: 'center' }}>
+              <div style={{ padding: '8px 14px', fontWeight: 700, fontSize: 24, color: c.cardinal }}>{k}</div>
+              <Bullets items={decide} color={c.text} />
+              <div style={{ background: '#FFF6F1', alignSelf: 'stretch', display: 'flex', alignItems: 'center' }}>
+                <Bullets items={broke} color={c.soft} />
+              </div>
+              <div style={{ padding: '8px 14px', color: c.muted }}>{l}</div>
             </div>
           ))}
-        </div>
-        <div style={{ fontSize: 21, color: c.muted, marginTop: 10 }}>
-          「讓它多想」的招：同一題想好幾次取多數（Self-Consistency）、失敗後寫下教訓再試（Reflexion）、幾個模型互相挑錯（辯論）、一個總指揮派工（Orchestrator）。效果更好，代價都是多叫幾次模型。
         </div>
         <div style={{ flex: 1 }} />
         <BlackCard>
           這張表就是 agent 的除錯地圖：<span style={{ color: c.pink }}>先找出是哪一列壞了，再決定改模型、改流程、改記憶還是改工具</span>
         </BlackCard>
       </Pad>
-      <Footer source={<Src p={30} extra="p38–43 · 課號對照 cs329z.stanford.edu 課表" />} />
+      <Footer source={<Src p={30} extra="p38–43、p51、p61–67 · 課號對照 cs329z.stanford.edu 課表" />} />
     </div>
   );
 };
