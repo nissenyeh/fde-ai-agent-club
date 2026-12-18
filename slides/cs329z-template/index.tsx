@@ -1078,6 +1078,14 @@ const HIST2: Agenda = {
 const Part0: Page = () => <OutlineDivider idx={0} steps={HIST.story} />;
 Part0.transition = rise;
 
+// 「這是什麼技術」說明框
+const TechBox = ({ name, what }: { name: string; what: string }) => (
+  <div style={{ background: c.stone, borderLeft: `6px solid ${c.cardinal}`, padding: '10px 16px' }}>
+    <div style={{ fontSize: 22, fontWeight: 700, color: c.cardinal }}>技術：{name}</div>
+    <div style={{ fontSize: 21, color: c.soft, lineHeight: 1.5, marginTop: 2 }}>{what}</div>
+  </div>
+);
+
 // 以前的 agent：一個任務一個模型
 const OldAgents: Page = () => {
   const games = ['Breakout', 'Pong', 'Space Invaders'];
@@ -1094,6 +1102,10 @@ const OldAgents: Page = () => {
             <div style={{ fontSize: 26, fontWeight: 700 }}>
               例子一：DQN 玩 Atari（DeepMind，2015）
             </div>
+            <TechBox
+              name="強化學習（Reinforcement Learning）"
+              what="讓 agent 自己一直玩，把遊戲分數當獎勵，慢慢學會哪個動作之後分數最高。DQN 用神經網路估計「每個動作之後能拿幾分」。"
+            />
             <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.5 }}>同一套方法玩 49 款遊戲，但每款遊戲各自從頭訓練一個網路</div>
             {games.map((g) => (
               <div key={g} style={{ display: 'grid', gridTemplateColumns: '200px auto 1fr', alignItems: 'center', gap: 16 }}>
@@ -1105,6 +1117,10 @@ const OldAgents: Page = () => {
           </Card>
           <Card style={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ fontSize: 26, fontWeight: 700 }}>例子二：語言任務的微調（fine-tuning）</div>
+            <TechBox
+              name="監督式學習＋微調（Fine-tuning）"
+              what="先有一個讀過大量文字的模型（例如 Google 2018 年的 BERT），再拿某個任務的標註資料，照標準答案調整它的參數。"
+            />
             <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.5 }}>每個任務都要先收一大份標註資料，再訓練一個專用模型</div>
             {[
               { k: '判斷評論', pile: ['#9FD3DC', '#E8A9A9'] as [string, string], cap: '收 1 萬則評論，人工標好評／負評', m: '評論模型' },
@@ -1131,64 +1147,76 @@ const OldAgents: Page = () => {
 };
 OldAgents.transition = rise;
 
-// Transformer：以前一個字一個字傳，Transformer 每個字直接看全部
+// Transformer：RNN 靠一張便條紙往後傳；Transformer 每個字直接看全部
 const Transformer: Page = () => {
-  const words = ['達文西', '出生', '在', '哪', '個', '國家', '？'];
+  const rnnWords = ['小狗', '沒有', '過', '馬路', '因為', '牠', '太累了'];
+  const words = ['小狗', '沒有', '過', '馬路', '，因為', '牠', '太累了'];
+  const focus = 5; // 「牠」
+  const weight = [0.9, 0.1, 0.1, 0.3, 0.15]; // 「牠」對前面每個字的注意力（示意）
   const W = 760, step = W / words.length;
   return (
     <div style={pageFill}>
       <Styles />
       <Pad nav="正文" agenda={HIST} step={2}>
         <Heading size={50}>轉機是 Transformer：一次看完整段文字、能平行訓練，模型才做得大</Heading>
-        <div style={{ fontSize: 25, lineHeight: 1.5, marginTop: 10, color: c.soft }}>
+        <div style={{ fontSize: 24, lineHeight: 1.5, marginTop: 8, color: c.soft }}>
           《Attention Is All You Need》，Google，2017。今天的 GPT、Claude、Gemini 都是 Transformer。
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 22 }}>
-          <Card style={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 16, flex: 1, minHeight: 0 }}>
+          <Card style={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={{ fontSize: 27, fontWeight: 700, color: c.muted }}>以前：RNN（循環神經網路）</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              {words.map((w, i) => (
-                <span key={w + i} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span style={{ fontSize: 23, fontWeight: 600, padding: '8px 10px', borderRadius: 4, background: c.stone, border: `1px solid ${c.line}`, opacity: 0.35 + (i / words.length) * 0.65 }}>{w}</span>
-                  {i < words.length - 1 && <span style={{ fontSize: 22, color: c.muted }}>→</span>}
-                </span>
+            <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5 }}>
+              一次讀一個字。每讀一個字，就把「到目前為止的理解」改寫進一張<b style={{ color: c.text }}>固定大小的便條紙</b>，再交給下一個字。
+            </div>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 4 }}>
+              {rnnWords.map((w, i) => (
+                <div key={w} style={{ display: 'flex', alignItems: 'flex-start', gap: 4 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+                    <span style={{ fontSize: 21, fontWeight: 600, padding: '6px 8px', borderRadius: 4, background: c.stone, border: `1px solid ${c.line}`, whiteSpace: 'nowrap' }}>{w}</span>
+                    <span style={{ fontSize: 18, color: c.muted }}>↓</span>
+                    <span style={{ width: 52, height: 40, background: '#FFF4C2', border: '1px solid #E5C75A', borderRadius: 3, fontSize: 15, lineHeight: 1.2, color: '#7A5B00', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', opacity: 0.55 + i * 0.07 }}>
+                      便條
+                      <br />v{i + 1}
+                    </span>
+                  </div>
+                  {i < rnnWords.length - 1 && <span style={{ fontSize: 20, color: c.muted, marginTop: 64 }}>→</span>}
+                </div>
               ))}
             </div>
-            <ul style={{ fontSize: 24, lineHeight: 1.6, margin: 0, paddingLeft: 28, color: c.soft }}>
-              <li>一個字一個字往後傳，前面的內容靠一路傳下來的「記憶」，越前面越模糊</li>
-              <li>只能照順序算，很難用很多晶片一起訓練，模型做不大</li>
-            </ul>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 24, lineHeight: 1.5 }}>
+              <div><b style={{ color: c.cardinal }}>問題一：越前面越模糊。</b>便條紙就那麼大，讀到「牠」時，「小狗」已經被改寫好幾次。</div>
+              <div><b style={{ color: c.cardinal }}>問題二：沒辦法平行。</b>第 6 個字要等第 5 個字的便條寫好才能算，晶片再多也只能排隊，模型做不大。</div>
+            </div>
           </Card>
-          <Card style={{ padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 14, borderTop: `8px solid ${c.cardinal}` }}>
-            <div style={{ fontSize: 27, fontWeight: 700, color: c.cardinal }}>Transformer（2017）</div>
-            <svg width={W} height={96} style={{ display: 'block' }}>
-              {words.slice(0, -1).map((_, i) => {
-                const x1 = (words.length - 1) * step + step / 2, x2 = i * step + step / 2;
-                return <path key={i} d={`M ${x1} 40 Q ${(x1 + x2) / 2} ${-10 - (x1 - x2) * 0.04} ${x2} 40`} fill="none" stroke={c.cardinal} strokeWidth={2} opacity={0.55} />;
+          <Card style={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 12, borderTop: `8px solid ${c.cardinal}` }}>
+            <div style={{ fontSize: 27, fontWeight: 700, color: c.cardinal }}>Transformer：只用注意力（attention）</div>
+            <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5 }}>
+              不傳便條。每個字直接看整段的每一個字，替每個字打「跟我有多相關」的分數，高分的拿來用，像拿螢光筆畫重點。
+            </div>
+            <svg width={W} height={112} style={{ display: 'block' }}>
+              {words.slice(0, focus).map((_, i) => {
+                const x1 = focus * step + step / 2, x2 = i * step + step / 2;
+                return <path key={i} d={`M ${x1} 56 Q ${(x1 + x2) / 2} ${-8 - (x1 - x2) * 0.05} ${x2} 56`} fill="none" stroke={c.cardinal} strokeWidth={1 + weight[i] * 9} opacity={0.25 + weight[i] * 0.7} />;
               })}
               {words.map((w, i) => (
-                <g key={w + i}>
-                  <rect x={i * step + 6} y={44} width={step - 12} height={44} rx={4} fill={i === words.length - 1 ? c.cardinal : c.stone} stroke={c.line} />
-                  <text x={i * step + step / 2} y={73} textAnchor="middle" fontSize={22} fontWeight={600} fill={i === words.length - 1 ? '#fff' : c.text} fontFamily={FONT}>{w}</text>
+                <g key={w}>
+                  <rect x={i * step + 4} y={60} width={step - 8} height={44} rx={4} fill={i === focus ? c.cardinal : i === 0 ? '#F6D5D5' : c.stone} stroke={c.line} />
+                  <text x={i * step + step / 2} y={89} textAnchor="middle" fontSize={21} fontWeight={600} fill={i === focus ? '#fff' : c.text} fontFamily={FONT}>{w}</text>
                 </g>
               ))}
             </svg>
-            <ul style={{ fontSize: 24, lineHeight: 1.6, margin: 0, paddingLeft: 28, color: c.soft }}>
-              <li>每個字都能直接回頭看前面所有的字（attention），再遠都看得清楚</li>
-              <li>整段一起算，可以用大量晶片平行訓練，模型才做得大</li>
-            </ul>
+            <div style={{ fontSize: 20, color: c.muted, marginTop: -6 }}>線越粗＝越相關：讀到「牠」時，直接看出指的是「小狗」（示意）</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 24, lineHeight: 1.5 }}>
+              <div><b style={{ color: c.cardinal }}>為什麼只要注意力就夠？</b>注意力原本是加在 RNN 上的輔助工具。這篇論文把 RNN 整個拿掉、只留注意力，發現效果更好，所以叫「Attention Is All You Need」。</div>
+              <div><b style={{ color: c.cardinal }}>好處：</b>字跟字的關係直接算，再遠都看得清；每個字的分數可以同時算，能用大量晶片平行訓練。</div>
+            </div>
           </Card>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 18 }}>
-          <Term size={23} en="Attention" zh="注意力機制" plain="產生每個字時，回頭看前面所有字、挑出相關的來用" />
-          <Quote en="Attention Is All You Need" zh="只要注意力機制就夠了（論文標題）" />
-        </div>
-        <div style={{ flex: 1 }} />
-        <BlackCard>
+        <BlackCard style={{ marginTop: 14 }}>
           能回頭看 prompt 裡的每個字、又能做得很大：<span style={{ color: c.pink }}>這兩點是後面 in-context learning 的基礎</span>
         </BlackCard>
       </Pad>
-      <Footer source={<PaperSrc items={[['Vaswani et al., 2017（Transformer）', '1706.03762']]} />} />
+      <Footer source={<PaperSrc items={[['Vaswani et al., 2017（Transformer）', '1706.03762'], ['Bahdanau et al., 2014（attention 用在 RNN 翻譯）', '1409.0473']]} />} />
     </div>
   );
 };
@@ -1508,7 +1536,13 @@ CoTWhy.transition = rise;
 
 // 過渡頁：歷史的下半段
 const HistTurn: Page = () => (
-  <OutlineDivider idx={0} kicker="第 1 段 · 下半" title="有了通用的大腦，研究分兩路：讓它想、讓它做" sub="最後兩路合起來，就是 ReAct：想和做一起用，準確率大幅提升" steps={HIST2.story} />
+  <OutlineDivider
+    idx={0}
+    kicker="第 1 段 · 下半：有了通用的大腦之後"
+    title="還要補上 agent 的兩件事：會想、會做"
+    sub="Agent 要能觀察、自己行動：會想＝決定下一步，會做＝真的去動手"
+    steps={['讓它想：Chain-of-Thought', '讓它做：讓 LLM 輸出動作', '合起來：ReAct，今天 agent 的前身']}
+  />
 );
 HistTurn.transition = rise;
 
