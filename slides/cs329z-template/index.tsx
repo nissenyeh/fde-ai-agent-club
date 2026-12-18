@@ -3067,18 +3067,63 @@ DQ1.transition = rise;
 //       ],
 //     ];
 
-const DQ2: Page = () => (
-  <DiscussSet
-    part="第 2 段 Agent 的組成"
-    qs={[
-      [
-        '你工作上會設計 agent 嗎？你覺得哪一個零件最需要特別設計和關注？',
-        ['對照第 24 頁的表：LLM 核心、規劃推理、記憶、工具、外部環境', '你花最多時間在哪一塊？哪一塊最常出問題？'],
-      ],
-    ]}
-    source={<span>零件與工程決定見第 23–26 頁</span>}
-  />
-);
+const DQ2: Page = () => {
+  const rows: [string, string, string, boolean][] = [
+    ['LLM 核心', '模型本身，呼叫 API 就有', '選模型、定成本和速度的預算；換模型時重測一遍', false],
+    ['規劃推理', '迴圈多半現成：API 內建工具呼叫，agent SDK、框架有寫好的迴圈；「先想再做」也內建在模型裡', '哪些步驟寫死、哪些交給模型；什麼時候該停（最多幾輪、花多少錢）；寫 system prompt', false],
+    ['記憶', '框架會自動壓縮太長的對話，也有現成的記憶工具', '要存什麼；哪些規則絕不能被壓縮掉；公司資料怎麼查（RAG）', true],
+    ['工具', '通用工具內建：搜尋、跑程式、讀寫檔案', '接自家系統的工具或 MCP server；說明怎麼寫、回傳什麼、出錯回什麼', true],
+    ['外部環境', '平台提供沙盒等基本元件', '權限給多大、高風險動作要不要人先按同意、帳密怎麼管', true],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="討論">
+        <div className="cz-fadeUp">
+          <DqTag>討論 · 第 2 段 Agent 的組成</DqTag>
+        </div>
+        <div style={{ fontSize: 24, color: c.soft, marginTop: 14 }}>先看：每個零件，現在哪些有現成的、哪些要工程師自己做</div>
+        <div style={{ marginTop: 10, fontSize: 23, border: `1.5px solid ${c.line}` }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr 1.15fr', background: c.head, fontWeight: 700, borderBottom: `2px solid ${c.line}` }}>
+            {['零件', '現成的有什麼', '工程師自己要做的'].map((h) => (
+              <div key={h} style={{ padding: '8px 14px' }}>{h}</div>
+            ))}
+          </div>
+          {rows.map(([k, ready, own, focus], i) => (
+            <div key={k} style={{ display: 'grid', gridTemplateColumns: '150px 1fr 1.15fr', borderTop: i ? `1px solid ${c.line}` : 'none', alignItems: 'center', background: focus ? '#FFF6F1' : 'transparent' }}>
+              <div style={{ padding: '8px 14px', fontWeight: 700, fontSize: 24, color: focus ? c.cardinal : c.text }}>{k}</div>
+              <div style={{ padding: '11px 14px', lineHeight: 1.4, color: c.soft }}>{ready}</div>
+              <div style={{ padding: '11px 14px', lineHeight: 1.4 }}>{own}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ fontSize: 18, color: c.muted, marginTop: 6 }}>表格為讀書會整理（課程沒有逐列講）；淡紅底三列是這題的重點</div>
+        <StoneCard style={{ marginTop: 22, padding: '26px 32px', borderLeft: `14px solid ${c.cardinal}` }}>
+          <div style={{ display: 'flex', gap: 22, alignItems: 'flex-start' }}>
+            <Num n={1} size={56} />
+            <div style={{ flex: 1 }}>
+              <p style={{ fontSize: 38, fontWeight: 700, lineHeight: 1.35, margin: 0 }}>
+                除了 LLM 核心、規劃推理，你會自己設計記憶、工具、環境相關的 harness 嗎？
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 10 }}>
+                {[
+                  '例如：自己決定哪些規則每次都要帶上、自己寫接公司系統的工具、自己設權限和確認流程',
+                  '還是直接用現成產品（Claude Code、Cursor）的預設就好？哪一塊你覺得預設不夠用？',
+                ].map((h) => (
+                  <div key={h} style={{ display: 'grid', gridTemplateColumns: '34px 1fr', fontSize: 25, lineHeight: 1.45, color: c.soft }}>
+                    <span style={{ color: c.cardinal, fontWeight: 700 }}>→</span>
+                    <span>{h}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </StoneCard>
+      </Pad>
+      <Footer source={<span>Harness＝包在模型外面、負責迴圈、記憶、工具、權限的那層程式 · 零件見第 23–26 頁</span>} />
+    </div>
+  );
+};
 DQ2.transition = rise;
 
 const DQ3: Page = () => (
