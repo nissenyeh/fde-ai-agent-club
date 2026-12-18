@@ -1665,11 +1665,11 @@ HistTurn.transition = rise;
 
 // Agent 名詞定義：課程 p19、p21、p22；白話說明參考 bohr wiki〈History of agents〉
 const AgentDef: Page = () => {
-  const props: [string, string, string][] = [
-    ['Autonomy', '自主', '不用人在旁邊一步步下指令，自己運作'],
-    ['Social ability', '社交', '能跟人或其他 agent 溝通、協商'],
-    ['Reactivity', '反應', '感知到環境變了，會及時回應'],
-    ['Proactivity', '主動', '會為了目標主動做事，不只是被動反應'],
+  const props: [string, string, string, boolean][] = [
+    ['Autonomy', '自主', '不用人在旁邊一步步下指令，自己運作', true],
+    ['Reactivity', '反應', '感知到環境變了，會及時回應', true],
+    ['Proactivity', '主動', '會為了目標主動做事，不只是被動反應', false],
+    ['Social ability', '溝通協作', '能跟人或其他 agent 溝通、分工、協調', false],
   ];
   return (
     <div style={pageFill}>
@@ -1688,12 +1688,14 @@ const AgentDef: Page = () => {
         </StoneCard>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 640px', gap: 28, marginTop: 18, flex: 1, minHeight: 0 }}>
           <Card style={{ padding: '14px 24px', display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ fontSize: 25, fontWeight: 700 }}>
-              Wooldridge & Jennings（1995）：夠格叫 agent 的四個特性
+            <div>
+              <div style={{ fontSize: 25, fontWeight: 700 }}>Wooldridge & Jennings（1995）：agent 能力的四個面向，不是每個都要有</div>
+              <div style={{ fontSize: 20, color: c.soft, marginTop: 2 }}>像四個可以各自調高調低的旋鈕。右上角是恆溫器的表現：只做到兩個，仍然算 agent</div>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, flex: 1 }}>
-              {props.map(([en, zh, d]) => (
-                <div key={en} style={{ background: c.stone, padding: '10px 16px', borderLeft: `5px solid ${c.cardinal}`, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              {props.map(([en, zh, d, thermo]) => (
+                <div key={en} style={{ position: 'relative', background: c.stone, padding: '10px 16px', borderLeft: `5px solid ${c.cardinal}`, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                  <span style={{ position: 'absolute', top: 8, right: 12, fontSize: 17, fontWeight: 700, color: thermo ? c.lagunita : c.faint }}>恆溫器 {thermo ? '✓' : '✗'}</span>
                   <div style={{ fontSize: 26, fontWeight: 700 }}>{zh} <span style={{ fontSize: 20, color: c.muted, fontWeight: 600 }}>{en}</span></div>
                   <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.4 }}>{d}</div>
                 </div>
@@ -3040,7 +3042,7 @@ const DQ0: Page = () => (
         [
           '它怎麼「觀察」：讀你的檔案、看網頁，還是看指令跑出來的結果？',
           '它能自己「行動」到哪一步：只給建議，還是會自己跑指令、改檔案？',
-          '對照第 9 頁的四個特性（自主、社交、反應、主動），它符合幾個？',
+          '對照第 9 頁的四個面向（自主、反應、主動、溝通協作），它做到幾個？',
         ],
       ],
     ]}
