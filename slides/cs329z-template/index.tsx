@@ -1049,29 +1049,27 @@ const PromptBox = ({ title, lines, verdict, ok }: { title: string; lines: [strin
 
 const HIST: Agenda = {
   part: '1 · 從專才到通才',
-  items: ['Agent 是什麼', '以前：專才', 'Transformer', '先放大再發現', 'In-context learning'],
+  items: ['Agent 是什麼', '以前：專才', 'Transformer', '先放大再發現', '大腦變通才'],
   story: [
     'Agent 的定義：能觀察、能行動的角色',
     '以前的專才：架構做不大、連不遠，一個任務一個模型',
     'Transformer：能平行訓練、參數做得大，有機會成為通才',
-    '先放大再發現：新能力是做大後才看到的',
-    'In-context learning：給幾個範例就會新任務',
+    '先放大再發現：agent 能做什麼要實際測過',
+    '大腦變通才：給幾個範例就會新任務',
   ],
 };
 
 // 歷史的下半段：從「會想」到「會做」
 const HIST2: Agenda = {
   part: '1 · 從會想到會做',
-  items: ['讓它想：CoT', 'CoT 為何有效', '讓它做：Act', 'ReAct 的問題', 'ReAct 做法', 'ReAct 結果', 'Agent 前身', '產品三代'],
+  items: ['會想：CoT', '會做：Act', 'ReAct 迴圈', 'ReAct 結果', 'Agent 的零件', '產品三代'],
   story: [
-    '第一路「讓它想」：示範推理過程（CoT），大模型的答案明顯變準',
-    'CoT 有效，是因為多寫幾個字，模型就多想幾趟',
-    '第二路「讓它做」：LLM 能輸出動作，但不先想就動手，長任務會迷路',
-    '於是 ReAct 問：「想」和「做」一直分開研究，合起來會更好嗎？',
-    'ReAct 的做法：把想和做接成迴圈，想、做、看，反覆到任務完成',
-    '結果：ReAct 比「只想」和「只做」都準，問答題跟 CoT 搭配最好',
-    'ReAct 就是今天 agent 的前身：課程直接拿它的紀錄來拆解 agent',
-    '之後的產品沿著這個迴圈長出三代：只會回答 → 幫你寫 → 自己跑完迴圈',
+    '會想：先寫出推理再決定',
+    '會做：輸出直接當動作',
+    'ReAct 迴圈：觀察 → 想 → 做 → 再觀察',
+    'ReAct 結果：比只想、只做都準',
+    'Agent 的零件：ReAct 紀錄裡的每一塊',
+    '產品三代：只會回答 → 幫你寫 → 自己跑完迴圈',
   ],
 };
 
@@ -1346,7 +1344,7 @@ const HistBackground: Page = () => (
     <Styles />
     <Pad nav="正文" agenda={HIST} step={3}>
       <div className="cz-fadeUp">
-        <Heading size={50}>模型做大後才看清 LLM 的特性：先發現新能力，再回頭研究為什麼</Heading>
+        <Heading size={50}>大腦做大後才發現新能力：agent 能做到什麼，要實際測過才知道</Heading>
       </div>
       <div style={{ fontSize: 27, lineHeight: 1.5, marginTop: 12 }}>
         LLM 研究的順序跟傳統軟體相反：先放大、做實驗<b style={{ color: c.cardinal }}>觀察</b>，再回頭解釋。
@@ -1448,7 +1446,7 @@ const GPT3: Page = () => {
     <div style={pageFill}>
       <Styles />
       <Pad nav="正文" agenda={HIST} step={4}>
-        <Heading size={50}>最關鍵的發現是 in-context learning：GPT-3 給幾個範例就會新任務</Heading>
+        <Heading size={50}>agent 的大腦第一次變成通才：給幾個範例就會新任務，不用重新訓練</Heading>
         <div style={{ fontSize: 24, lineHeight: 1.5, marginTop: 8, color: c.soft }}>
           例子：GPT-3《Language Models are Few-Shot Learners》，OpenAI，2020（1,750 億參數）。模型夠大之後，只要在 prompt 裡給幾個範例，
           <b style={{ color: c.text }}>不用重新訓練</b>，就能做沒特別教過的新任務。
@@ -1535,7 +1533,7 @@ const CoT: Page = () => (
     <Styles />
     <Pad nav="正文" agenda={HIST2} step={0}>
       <div className="cz-fadeUp">
-        <Heading size={50}>第一路「讓它想」：示範推理過程（CoT），大模型的答案明顯變準</Heading>
+        <Heading size={50}>agent 要會想：先寫出推理再決定（CoT），下一步選得更準</Heading>
       </div>
       <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 1.35fr', gap: 28, marginTop: 14, animationDelay: '0.08s' }}>
         <PromptBox title="一般 prompt" ok={false} lines={[['問', '達文西出生的國家，現在的首都是哪裡？'], ['答', '']]} verdict="佛羅倫斯（被最明顯的聯想帶走）" />
@@ -1551,7 +1549,7 @@ const CoT: Page = () => (
           verdict="達文西出生在文西鎮，現在屬於義大利。義大利的首都是羅馬。所以答案是羅馬。"
         />
       </div>
-      <div style={{ fontSize: 20, color: c.muted, marginTop: 4 }}>示意例子，不是論文原題</div>
+      <div style={{ fontSize: 20, color: c.muted, marginTop: 4 }}>示意例子，不是論文原題。<b style={{ color: c.soft }}>為什麼有效：</b>模型每產生一個字只能「想」固定的量，先寫出推理＝多想幾趟，寫下的步驟後面還能回頭參考（目前的主要解釋，學界還沒定論）</div>
       <div style={{ display: 'grid', gridTemplateColumns: '0.8fr 1.2fr', gap: 28, marginTop: 10 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ fontSize: 27, fontWeight: 700 }}>不給範例也行：Zero-shot CoT</div>
@@ -1660,7 +1658,7 @@ const HistTurn: Page = () => (
     kicker="第 1 段 · 下半：有了通用的大腦之後"
     title="還要補上 agent 的兩件事：會想、會做"
     sub="Agent 要能觀察、自己行動：會想＝決定下一步，會做＝真的去動手"
-    steps={['讓它想：Chain-of-Thought', '讓它做：讓 LLM 輸出動作', '合起來：ReAct，今天 agent 的前身']}
+    steps={['會想：Chain-of-Thought', '會做：讓 LLM 輸出動作', '合起來：ReAct，就是 LLM agent 的迴圈']}
   />
 );
 HistTurn.transition = rise;
@@ -1781,9 +1779,9 @@ const ActLine: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST2} step={2}>
+      <Pad nav="正文" agenda={HIST2} step={1}>
         <div className="cz-fadeUp">
-          <Heading size={50}>第二路「讓它做」：LLM 能輸出動作，但不先想就動手，長任務會迷路</Heading>
+          <Heading size={50}>agent 要會做：輸出直接當動作，但不先想就動手，長任務會迷路</Heading>
         </div>
         <div style={{ fontSize: 28, lineHeight: 1.5, marginTop: 16 }}>
           研究問題：LLM 能不能<b style={{ color: c.cardinal }}>執行任務</b>，而不只是回答問題？衡量方式是<b>任務成功率</b>。
@@ -1896,9 +1894,9 @@ const ReActLoop: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST2} step={4}>
+      <Pad nav="正文" agenda={HIST2} step={2}>
         <div className="cz-fadeUp">
-          <Heading size={50}>ReAct 的做法：把想和做接成迴圈，想、做、看，反覆到任務完成</Heading>
+          <Heading size={46}>ReAct 把想和做接成迴圈：觀察 → 想 → 做 → 再觀察，就是 LLM agent</Heading>
         <div style={{ fontSize: 22, color: c.muted, marginTop: 6 }}>Yao 等人，2022；ICLR 2023</div>
         </div>
         <div style={{ fontSize: 26, lineHeight: 1.5, marginTop: 14, color: c.soft }}>
@@ -1970,7 +1968,7 @@ const ReActLoop: Page = () => {
           </div>
         </div>
       </Pad>
-      <Footer source={<PaperSrc items={[['Yao et al., 2022（ReAct）', '2210.03629']]} p={36} />} />
+      <Footer source={<span><PaperSrc items={[['Yao et al., 2022（ReAct）', '2210.03629']]} p={36} /> · 論文用同一個模型（凍結的 PaLM-540B），只換 prompt 寫法比較只想、只做、想＋做</span>} />
     </div>
   );
 };
@@ -1998,9 +1996,9 @@ const ReActResult: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST2} step={5}>
+      <Pad nav="正文" agenda={HIST2} step={3}>
         <div className="cz-fadeUp">
-          <Heading size={50}>結果：ReAct 比「只想」和「只做」都準，問答題跟 CoT 搭配最好</Heading>
+          <Heading size={48}>邊想邊做的 agent 比只想、只做都準：查真資料少幻覺，但搜不到就卡住</Heading>
         </div>
         <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr', gap: 26, marginTop: 20, animationDelay: '0.08s' }}>
           <Card style={{ padding: '18px 26px', display: 'flex', flexDirection: 'column', gap: 22 }}>
@@ -2065,9 +2063,9 @@ const AgentPrecursor: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST2} step={6}>
+      <Pad nav="正文" agenda={HIST2} step={4}>
         <div className="cz-fadeUp">
-          <Heading size={50}>ReAct 就是今天 agent 的前身：課程直接拿它的紀錄來拆解 agent</Heading>
+          <Heading size={50}>ReAct 紀錄裡的每一塊，就是今天 agent 的一個零件</Heading>
         </div>
         <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 30, marginTop: 22, animationDelay: '0.08s' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -2126,7 +2124,7 @@ const Products: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST2} step={7}>
+      <Pad nav="正文" agenda={HIST2} step={5}>
         <div className="cz-fadeUp">
           <Heading size={50}>之後的產品沿著這個迴圈長出三代：只會回答 → 幫你寫 → 自己跑完迴圈</Heading>
         </div>
@@ -3151,9 +3149,7 @@ export default [
   GPT3,
   HistTurn,
   CoT,
-  CoTWhy,
   ActLine,
-  ReActProblem,
   ReActLoop,
   ReActResult,
   AgentPrecursor,
