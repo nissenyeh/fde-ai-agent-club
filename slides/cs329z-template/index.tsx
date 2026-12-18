@@ -17,6 +17,14 @@ import kaplanFig1 from './assets/kaplan-2020-fig1.png';
 import weiEmergentFig2 from './assets/wei-2022-emergent-fig2.png';
 import weiCotFig3a from './assets/wei-2022-emergent-fig3a-cot.png';
 import l01Loop from './assets/l01-p22-loop.jpg';
+import memberNissen from './assets/member-nissen.jpg';
+import memberHannah from './assets/member-hannah.jpg';
+import memberKyle from './assets/member-kyle.jpg';
+import memberOliver from './assets/member-oliver.jpg';
+import memberZong from './assets/member-zong.jpg';
+import memberSam from './assets/member-sam.jpg';
+import memberDanny from './assets/member-danny.jpg';
+import memberJill from './assets/member-jill.jpg';
 
 // ── 這份是範本：第 1 講的內容只是示範。新場次複製整個資料夾，改 LECTURE、頁面內容與 export 清單 ──
 
@@ -117,7 +125,7 @@ const rise: SlideTransition = {
 // ── 共用元件 ───────────────────────────────────────────────
 
 // 頂端紅條，對應課程網站的 navbar；active 是這頁所在的段落
-const NAV = ['課程地圖', '今天讀什麼', '暖身', '正文', '實務', '討論'] as const;
+const NAV = ['參與者', '課程地圖', '今天讀什麼', '暖身', '正文', '實務', '討論'] as const;
 type Nav = (typeof NAV)[number];
 
 const NavBar = ({ active }: { active?: Nav }) => (
@@ -474,6 +482,61 @@ const Cover: Page = () => (
   </div>
 );
 Cover.transition = { ...rise, enter: { ...rise.enter, duration: 280, delay: 80 } };
+
+// ── 1b. 參與者：輪流自我介紹 ─────────────────────────────
+
+const MEMBERS: [string, string][] = [
+  ['Nissen', memberNissen],
+  ['Hannah', memberHannah],
+  ['Kyle', memberKyle],
+  ['Oliver', memberOliver],
+  ['Zong', memberZong],
+  ['廖泓舜 Sam', memberSam],
+  ['彥廷 Danny', memberDanny],
+  ['李季陵 Jill Lee', memberJill],
+];
+
+const INTRO: [string, string][] = [
+  ['背景', '現在在做什麼、跟 AI／Agent 的關係'],
+  ['想從讀書會學到什麼、期待', '讀完這門課，希望自己會做什麼'],
+  ['目前讀起來的心得', '讀到現在，哪裡最有感、哪裡卡住'],
+];
+
+const Members: Page = () => (
+  <div style={pageFill}>
+    <Styles />
+    <Pad nav="參與者">
+      <div className="cz-fadeUp">
+        <ThemeTag>Members · 參與者</ThemeTag>
+        <Heading>今天的參與者：每人輪流自我介紹</Heading>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 640px', gap: 56, marginTop: 40, flex: 1, minHeight: 0 }}>
+        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', rowGap: 44, alignContent: 'center', animationDelay: '0.08s' }}>
+          {MEMBERS.map(([name, src]) => (
+            <div key={name} style={{ textAlign: 'center' }}>
+              <img src={src} alt={name} style={{ width: 168, height: 168, borderRadius: '50%', objectFit: 'cover', display: 'block', margin: '0 auto 14px', border: `3px solid ${c.line}` }} />
+              <div style={{ fontSize: 27, fontWeight: 600, lineHeight: 1.3 }}>{name}</div>
+            </div>
+          ))}
+        </div>
+        <StoneCard style={{ padding: '36px 40px', borderLeft: `14px solid ${c.cardinal}`, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 34 }}>
+          <div style={{ fontSize: 30, fontWeight: 700, color: c.cardinal }}>自我介紹講三件事</div>
+          {INTRO.map(([k, d], i) => (
+            <div key={k} style={{ display: 'grid', gridTemplateColumns: '64px 1fr', gap: 20, alignItems: 'start' }}>
+              <Num n={i + 1} size={56} />
+              <div>
+                <div style={{ fontSize: 36, fontWeight: 700, lineHeight: 1.3 }}>{k}</div>
+                <div style={{ fontSize: 25, color: c.soft, lineHeight: 1.5, marginTop: 6 }}>{d}</div>
+              </div>
+            </div>
+          ))}
+        </StoneCard>
+      </div>
+    </Pad>
+    <Footer />
+  </div>
+);
+Members.transition = rise;
 
 // ── 2. 課程地圖：整學期的課表（照課程網站 Schedule，按網站的主題分組）──────
 
@@ -2196,6 +2259,7 @@ export const meta: SlideMeta = {
 
 export default [
   Cover,
+  Members,
   CourseMap,
   BohrWiki,
   Schedule,
