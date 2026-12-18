@@ -1663,58 +1663,48 @@ const HistTurn: Page = () => (
 );
 HistTurn.transition = rise;
 
-// Agent 名詞定義：課程 p19、p21、p22；白話說明參考 bohr wiki〈History of agents〉
-const AgentDef: Page = () => {
-  const props: [string, string, string, boolean][] = [
-    ['Autonomy', '自主', '不用人在旁邊一步步下指令，自己運作', true],
-    ['Reactivity', '反應', '感知到環境變了，會及時回應', true],
-    ['Proactivity', '主動', '會為了目標主動做事，不只是被動反應', false],
-    ['Social ability', '溝通協作', '能跟人或其他 agent 溝通、分工、協調', false],
-  ];
-  return (
-    <div style={pageFill}>
-      <Styles />
-      <Pad nav="正文" agenda={HIST} step={0}>
-        <div className="cz-fadeUp">
-          <Heading size={50}>Agent 是能觀察環境、自己行動的角色：恆溫器、人、機器人都算</Heading>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '0.75fr 1.25fr', gap: 24, marginTop: 20 }}>
-          <Quote en={<><b>agens</b>: one who acts</>} zh="字源是拉丁文，意思是「行動的人」（15 世紀末）" />
-          <Quote en="anything that perceives through sensors and acts through actuators" zh="透過感測器感知、透過執行器行動的任何東西（Russell & Norvig 教科書，1995）" />
-        </div>
-        <StoneCard style={{ marginTop: 14, padding: '12px 24px', fontSize: 24, lineHeight: 1.5 }}>
-          <b style={{ color: c.cardinal }}>白話：</b>這個定義刻意放得很寬。恆溫器「感知」室溫、「行動」開關暖氣，就算一個 agent；人、機器人、軟體也都算。
-          重點不在聰不聰明，而在<b>「看到什麼 → 做什麼」</b>這個對應關係。
-        </StoneCard>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 640px', gap: 28, marginTop: 18, flex: 1, minHeight: 0 }}>
-          <Card style={{ padding: '14px 24px', display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div>
-              <div style={{ fontSize: 25, fontWeight: 700 }}>Wooldridge & Jennings（1995）：agent 能力的四個面向，不是每個都要有</div>
-              <div style={{ fontSize: 20, color: c.soft, marginTop: 2 }}>像四個可以各自調高調低的旋鈕。右上角是恆溫器的表現：只做到兩個，仍然算 agent</div>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, flex: 1 }}>
-              {props.map(([en, zh, d, thermo]) => (
-                <div key={en} style={{ position: 'relative', background: c.stone, padding: '10px 16px', borderLeft: `5px solid ${c.cardinal}`, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                  <span style={{ position: 'absolute', top: 8, right: 12, fontSize: 17, fontWeight: 700, color: thermo ? c.lagunita : c.faint }}>恆溫器 {thermo ? '✓' : '✗'}</span>
-                  <div style={{ fontSize: 26, fontWeight: 700 }}>{zh} <span style={{ fontSize: 20, color: c.muted, fontWeight: 600 }}>{en}</span></div>
-                  <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.4 }}>{d}</div>
-                </div>
-              ))}
-            </div>
-          </Card>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <img src={l01Loop} alt="原投影片 p22：Sutton 與 Barto 的 agent–environment 迴圈" style={{ display: 'block', width: '100%', maxHeight: 250, objectFit: 'contain', border: `1.5px solid ${c.line}` }} />
-            <div style={{ fontSize: 20, color: c.muted, lineHeight: 1.4 }}>原投影片 p22：agent 做動作（action）→ 環境回傳新狀態（state）和獎勵（reward）→ 再決定下一步</div>
+// Agent 名詞定義：課程 p21 Russell & Norvig 定義＋p22 agent–environment 迴圈
+const AgentDef: Page = () => (
+  <div style={pageFill}>
+    <Styles />
+    <Pad nav="正文" agenda={HIST} step={0}>
+      <div className="cz-fadeUp">
+        <Heading size={50}>Agent 是能觀察環境、自己行動的角色：恆溫器、人、機器人都算</Heading>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 860px', gap: 32, marginTop: 22, flex: 1, minHeight: 0 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <Quote style={{ fontSize: 26 }} en="anything that perceives through sensors and acts through actuators" zh="透過感測器感知、透過執行器行動的任何東西（Russell & Norvig 教科書，1995）" />
+          <StoneCard style={{ padding: '18px 24px', fontSize: 25, lineHeight: 1.6 }}>
+            <b style={{ color: c.cardinal }}>白話：</b>這個定義刻意放得很寬。恆溫器「感知」室溫、「行動」開關暖氣，就算一個 agent；人、機器人、軟體也都算。
+            重點不在聰不聰明，而在<b>「看到什麼 → 做什麼」</b>。
+          </StoneCard>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+            {[
+              ['感知（perceive）', '恆溫器：讀到室溫 18 度', '寫程式的 agent：讀檔案、看指令跑出來的結果'],
+              ['行動（act）', '恆溫器：打開暖氣', '寫程式的 agent：改檔案、執行指令'],
+            ].map(([k, a1, a2]) => (
+              <Card key={k} style={{ padding: '14px 18px' }}>
+                <div style={{ fontSize: 24, fontWeight: 700, color: c.cardinal }}>{k}</div>
+                <div style={{ fontSize: 21, lineHeight: 1.5, marginTop: 6 }}>{a1}</div>
+                <div style={{ fontSize: 21, lineHeight: 1.5, color: c.soft }}>{a2}</div>
+              </Card>
+            ))}
           </div>
         </div>
-        <BlackCard style={{ marginTop: 14 }}>
-          LLM 時代沿用同一個迴圈，<span style={{ color: c.pink }}>把做決定的大腦換成 LLM</span>
-        </BlackCard>
-      </Pad>
-      <Footer source={<Src p={21} extra="p19、p22 · 白話說明參考 bohr wiki〈History of agents〉" />} />
-    </div>
-  );
-};
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <img src={l01Loop} alt="原投影片 p22：Sutton 與 Barto 的 agent–environment 迴圈" style={{ display: 'block', width: '100%', maxHeight: 470, objectFit: 'contain', border: `1.5px solid ${c.line}` }} />
+          <div style={{ fontSize: 22, lineHeight: 1.5 }}>
+            <b style={{ color: c.cardinal }}>agent–environment 迴圈（原投影片 p22）：</b>agent 做一個動作（action）→ 環境回傳新的狀態（state）和獎勵（reward）→ agent 再決定下一步，一直重複。
+          </div>
+        </div>
+      </div>
+      <BlackCard style={{ marginTop: 14 }}>
+        LLM 時代沿用同一個迴圈，<span style={{ color: c.pink }}>把做決定的大腦換成 LLM</span>
+      </BlackCard>
+    </Pad>
+    <Footer source={<Src p={21} extra="p22 Sutton & Barto, 1998" />} />
+  </div>
+);
 AgentDef.transition = rise;
 
 // Agent 的 50 年：課程 p19–22 只列名字，說明參考 bohr wiki〈History of agents〉（課外補充）
@@ -3042,7 +3032,7 @@ const DQ0: Page = () => (
         [
           '它怎麼「觀察」：讀你的檔案、看網頁，還是看指令跑出來的結果？',
           '它能自己「行動」到哪一步：只給建議，還是會自己跑指令、改檔案？',
-          '對照第 9 頁的四個面向（自主、反應、主動、溝通協作），它做到幾個？',
+          '套進第 9 頁的迴圈：它看到結果之後，會自己決定下一步嗎？',
         ],
       ],
     ]}
