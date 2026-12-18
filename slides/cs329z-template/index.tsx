@@ -1672,7 +1672,8 @@ const AgentDef: Page = () => (
         <Heading size={50}>Agent 是能觀察環境、自己行動的角色：恆溫器、人、機器人都算</Heading>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 860px', gap: 32, marginTop: 22, flex: 1, minHeight: 0 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <Quote en={<><b>agens</b>: one who acts</>} zh="字源是拉丁文 agens，意思是「行動的人」（15 世紀末）" />
           <Quote style={{ fontSize: 26 }} en="anything that perceives through sensors and acts through actuators" zh="透過感測器感知、透過執行器行動的任何東西（Russell & Norvig 教科書，1995）" />
           <StoneCard style={{ padding: '18px 24px', fontSize: 25, lineHeight: 1.6 }}>
             <b style={{ color: c.cardinal }}>白話：</b>這個定義刻意放得很寬。恆溫器「感知」室溫、「行動」開關暖氣，就算一個 agent；人、機器人、軟體也都算。
@@ -1702,7 +1703,7 @@ const AgentDef: Page = () => (
         LLM 時代沿用同一個迴圈，<span style={{ color: c.pink }}>把做決定的大腦換成 LLM</span>
       </BlackCard>
     </Pad>
-    <Footer source={<span>來源：Russell & Norvig《AI: A Modern Approach》1995（<a href={slideUrl(21)} style={{ color: c.cardinal, textDecoration: 'underline' }}>投影片 p21</a>）· Sutton & Barto《Reinforcement Learning》1998（<a href={slideUrl(22)} style={{ color: c.cardinal, textDecoration: 'underline' }}>投影片 p22</a>）· 白話與例子為讀書會補充</span>} />
+    <Footer source={<span>來源：Russell & Norvig《AI: A Modern Approach》1995（<a href={slideUrl(21)} style={{ color: c.cardinal, textDecoration: 'underline' }}>投影片 p21</a>；字源 p19）· Sutton & Barto《Reinforcement Learning》1998（<a href={slideUrl(22)} style={{ color: c.cardinal, textDecoration: 'underline' }}>投影片 p22</a>）· 白話與例子為讀書會補充</span>} />
   </div>
 );
 AgentDef.transition = rise;
