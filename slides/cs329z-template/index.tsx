@@ -1702,7 +1702,7 @@ const AgentDef: Page = () => (
         LLM 時代沿用同一個迴圈，<span style={{ color: c.pink }}>把做決定的大腦換成 LLM</span>
       </BlackCard>
     </Pad>
-    <Footer source={<Src p={21} extra="p22 Sutton & Barto, 1998" />} />
+    <Footer source={<span>來源：Russell & Norvig《AI: A Modern Approach》1995（<a href={slideUrl(21)} style={{ color: c.cardinal, textDecoration: 'underline' }}>投影片 p21</a>）· Sutton & Barto《Reinforcement Learning》1998（<a href={slideUrl(22)} style={{ color: c.cardinal, textDecoration: 'underline' }}>投影片 p22</a>）· 白話與例子為讀書會補充</span>} />
   </div>
 );
 AgentDef.transition = rise;
