@@ -485,16 +485,26 @@ Cover.transition = { ...rise, enter: { ...rise.enter, duration: 280, delay: 80 }
 
 // ── 1b. 參與者：輪流自我介紹 ─────────────────────────────
 
-const MEMBERS: [string, string][] = [
+// 共同主持人另外一排，其他成員在下面
+const HOSTS: [string, string][] = [
   ['Nissen', memberNissen],
+  ['李季陵 Jill Lee', memberJill],
+];
+const MEMBERS: [string, string][] = [
   ['Hannah', memberHannah],
   ['Kyle', memberKyle],
   ['Oliver', memberOliver],
   ['Zong', memberZong],
   ['廖泓舜 Sam', memberSam],
   ['彥廷 Danny', memberDanny],
-  ['李季陵 Jill Lee', memberJill],
 ];
+
+const Person = ({ name, src, size }: { name: string; src: string; size: number }) => (
+  <div style={{ textAlign: 'center' }}>
+    <img src={src} alt={name} style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', display: 'block', margin: '0 auto 12px', border: `3px solid ${c.line}` }} />
+    <div style={{ fontSize: size > 150 ? 28 : 24, fontWeight: 600, lineHeight: 1.3, whiteSpace: 'nowrap' }}>{name}</div>
+  </div>
+);
 
 const INTRO: [string, string][] = [
   ['背景', '現在在做什麼、跟 AI／Agent 的關係'],
@@ -511,13 +521,28 @@ const Members: Page = () => (
         <Heading>今天的參與者：每人輪流自我介紹</Heading>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 640px', gap: 56, marginTop: 40, flex: 1, minHeight: 0 }}>
-        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', rowGap: 44, alignContent: 'center', animationDelay: '0.08s' }}>
-          {MEMBERS.map(([name, src]) => (
-            <div key={name} style={{ textAlign: 'center' }}>
-              <img src={src} alt={name} style={{ width: 168, height: 168, borderRadius: '50%', objectFit: 'cover', display: 'block', margin: '0 auto 14px', border: `3px solid ${c.line}` }} />
-              <div style={{ fontSize: 27, fontWeight: 600, lineHeight: 1.3 }}>{name}</div>
+        <div className="cz-fadeUp" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 40, animationDelay: '0.08s' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 44 }}>
+            <div style={{ width: 150, flexShrink: 0 }}>
+              <Tag solid>共同主持</Tag>
+              <div style={{ fontSize: 20, color: c.muted, marginTop: 8 }}>Co-hosts</div>
             </div>
-          ))}
+            {HOSTS.map(([name, src]) => (
+              <Person key={name} name={name} src={src} size={176} />
+            ))}
+          </div>
+          <div style={{ borderTop: `1px solid ${c.line}` }} />
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 24 }}>
+            <div style={{ width: 150, flexShrink: 0, paddingTop: 40 }}>
+              <Tag>成員</Tag>
+              <div style={{ fontSize: 20, color: c.muted, marginTop: 8 }}>Members</div>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', rowGap: 28, columnGap: 20, flex: 1 }}>
+              {MEMBERS.map(([name, src]) => (
+                <Person key={name} name={name} src={src} size={128} />
+              ))}
+            </div>
+          </div>
         </div>
         <StoneCard style={{ padding: '36px 40px', borderLeft: `14px solid ${c.cardinal}`, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 34 }}>
           <div style={{ fontSize: 30, fontWeight: 700, color: c.cardinal }}>自我介紹講三件事</div>
