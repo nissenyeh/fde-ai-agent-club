@@ -2628,15 +2628,6 @@ const Safety: Page = () => (
 );
 Safety.transition = rise;
 
-const Q2: Page = () => (
-  <Discuss
-    tag="討論 · Q2"
-    q="你的 agent 交出一個看起來對的答案，你要怎麼確認它的證據可靠、動作安全？"
-    hints={['看它的紀錄：查了什麼、用了哪些工具、看到什麼結果', '同一題多跑幾次，答案一樣嗎？', '哪些動作你會要求它先問你？']}
-    source={<span>題目改寫自 bohr wiki 第 1 講〈Questions to carry forward〉</span>}
-  />
-);
-Q2.transition = rise;
 
 const Part1: Page = () => <OutlineDivider idx={1} steps={COMP.story} />;
 Part1.transition = rise;
@@ -3009,15 +3000,110 @@ Challenges.transition = rise;
 
 // ── 12. 討論 ──────────────────────────────────────────────
 
-const Q1: Page = () => (
-  <Discuss
-    tag="討論 · Q1"
-    q="你工作裡的哪件事適合做成 Workflow？哪件事非得交給 Agent？"
-    hints={['步驟能不能事先寫下來？寫下來之後，例外多不多？', '出錯時，你要能說出「是哪一步錯的」嗎？', '慢一點、貴一點可以接受嗎？']}
-    source={<Src p={56} />}
+
+// ── 每段結尾的討論頁：兩題，每題附提示 ─────────────────────
+const DiscussSet = ({ part, qs, source }: { part: string; qs: [React.ReactNode, string[]][]; source?: React.ReactNode }) => (
+  <div style={pageFill}>
+    <Styles />
+    <Pad nav="討論">
+      <div className="cz-fadeUp">
+        <DqTag>討論 · {part}</DqTag>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 36, marginTop: 36, flex: 1, justifyContent: 'center', paddingBottom: 40 }}>
+        {qs.map(([q, hints], i) => (
+          <StoneCard key={i} style={{ padding: '40px 44px', borderLeft: `14px solid ${c.cardinal}` }}>
+            <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>
+              <Num n={i + 1} size={64} />
+              <div style={{ flex: 1 }}>
+                <p style={{ fontSize: 46, fontWeight: 700, lineHeight: 1.35, margin: 0 }}>{q}</p>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 20 }}>
+                  {hints.map((h) => (
+                    <div key={h} style={{ display: 'grid', gridTemplateColumns: '36px 1fr', fontSize: 29, lineHeight: 1.45, color: c.soft }}>
+                      <span style={{ color: c.cardinal, fontWeight: 700 }}>→</span>
+                      <span>{h}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </StoneCard>
+        ))}
+      </div>
+    </Pad>
+    <Footer source={source} />
+  </div>
+);
+
+const DQ1: Page = () => (
+  <DiscussSet
+    part="第 1 段 Agent 的歷史"
+    qs={[
+      [
+        '你工作上有哪件事，以前要收資料、訓練專用模型，現在給 LLM 幾個範例就做得到？',
+        ['例如：分類客訴、從文件抽出欄位、寫第一版回覆', '換成 LLM 之後，哪裡變好了、哪裡反而變難了？'],
+      ],
+      [
+        'LLM 的能力是「先放大、再發現」的。這對做產品的人有什麼影響？',
+        ['能力沒辦法事先寫成規格，要怎麼知道它做不做得到？', '換了新模型，原本能做的事還做得到嗎？你怎麼檢查？'],
+      ],
+    ]}
   />
 );
-Q1.transition = rise;
+DQ1.transition = rise;
+
+const DQ2: Page = () => (
+  <DiscussSet
+    part="第 2 段 Agent 的組成"
+    qs={[
+      [
+        '回想一次 AI 工具讓你失望的經驗：用除錯地圖看，是哪個零件壞了？',
+        ['忘了你交代過的事（記憶）、叫錯工具或填錯參數（工具）、繞圈做不完（規劃推理）', '要修的話，你會改模型、改流程、改記憶，還是改工具？'],
+      ],
+      [
+        '如果要做一個幫你管 email 的 agent，哪些規則不能只靠它「記得」？',
+        ['想想 OpenClaw：「動手前先問我」被壓縮掉了', '哪些要寫進 system prompt？哪些要用程式碼強制擋下？'],
+      ],
+    ]}
+    source={<Src p={45} extra="OpenClaw 事故見第 28 頁" />}
+  />
+);
+DQ2.transition = rise;
+
+const DQ3: Page = () => (
+  <DiscussSet
+    part="第 3 段 複合式 AI 系統"
+    qs={[
+      [
+        '你工作裡的哪件事適合做成 Workflow？哪件事非得交給 Agent？',
+        ['步驟能不能事先寫下來？寫下來之後，例外多不多？', '出錯時，你要能說出「是哪一步錯的」嗎？慢一點、貴一點可以接受嗎？'],
+      ],
+      [
+        '公司的資料要給 AI 用，你會做成 RAG，還是做成工具（例如 MCP server）？',
+        ['只是要查文件、回答問題，還是要拿即時資料、真的去改東西？', '資料多久更新一次？誰有權限看？'],
+      ],
+    ]}
+    source={<Src p={56} extra="p57–59" />}
+  />
+);
+DQ3.transition = rise;
+
+const DQ4: Page = () => (
+  <DiscussSet
+    part="第 4 段 五個難題"
+    qs={[
+      [
+        '你的 agent 交出一個看起來對的答案，你要怎麼確認它的證據可靠、動作安全？',
+        ['看它的紀錄：查了什麼、用了哪些工具、看到什麼結果', '哪些動作你會要求它先問你？'],
+      ],
+      [
+        'agent 在展示時跑對了一次。要看到什麼，你才敢讓它上線？',
+        ['同一個任務跑很多次，結果一樣嗎？prompt 改一點，還做得好嗎？', '失敗的時候，你看得出來、救得回來嗎？'],
+      ],
+    ]}
+    source={<span>Q1 改寫自 bohr wiki 第 1 講〈Questions to carry forward〉· Q2 對應投影片 p62 可靠度三件事</span>}
+  />
+);
+DQ4.transition = rise;
 
 // ── 13. 收尾：下次讀什麼 ───────────────────────────────────
 
@@ -3075,11 +3161,13 @@ export default [
   ReActResult,
   AgentPrecursor,
   Products,
+  DQ1,
   Part1,
   Components,
   EngDecisions,
   Memory,
   ToolsPage,
+  DQ2,
   Part3,
   ThreeLayers,
   WorkflowVsAgent,
@@ -3087,11 +3175,11 @@ export default [
   RAGPage,
   ToolCall,
   MCPPage,
+  DQ3,
   Part4,
   Challenges,
   Reliability,
   Safety,
-  Q1,
-  Q2,
+  DQ4,
   Close,
 ] satisfies Page[];

@@ -19,13 +19,13 @@ https://cs329z-club-slides.vercel.app （Vercel，公開）
 | 路徑 | 內容 |
 |---|---|
 | `slides/<YYYY-MM-DD>-l<NN>-<slug>/index.tsx` | 一場一份簡報，圖放同層 `assets/` |
-| `slides/cs329z-template/` | **範本**：43 頁，用第 1 講當示範內容。新場次從這裡複製 |
+| `slides/cs329z-template/` | **範本**：45 頁，用第 1 講當示範內容。新場次從這裡複製 |
 | `themes/cs329z.md` | 主題：色票、字型、元件，全部取自課程網站的 CSS |
 | `.claude/skills/cs329z-deck/` | 給 Claude Code 的做簡報流程（架構、內容偏好、截圖腳本） |
 
 ## 範本有哪幾種頁
 
-範本 43 頁，第 1 講當示範內容。故事線：只讀每頁標題就能讀成一段話。章節頁左邊是這講大綱，內文頁上方有議程列（`AgendaBar`）。
+範本 45 頁，第 1 講當示範內容。故事線：只讀每頁標題就能讀成一段話。章節頁左邊是這講大綱，內文頁上方有議程列（`AgendaBar`）。
 
 | 段落 | 頁 | 內容 |
 |---|---|---|
@@ -35,7 +35,9 @@ https://cs329z-club-slides.vercel.app （Vercel，公開）
 | 2 · Agent 的組成 | 25–29 | 五個零件 → 每個零件的工程決定與壞法 → 記憶（含 OpenClaw 刪信事故）→ 工具（Toolformer 四個決定） |
 | 3 · 複合式 AI 系統 | 30–36 | 三層工作 → workflow vs agent → 真實案例 → RAG → 工具呼叫 → MCP |
 | 4 · 五個難題 | 37–40 | 五個難題 → 可靠度 → 安全（彈出視窗、PrivacyLens） |
-| 討論、收尾 | 41–43 | 兩題討論、下次讀什麼 |
+| 收尾 | 45 | 下次讀什麼 |
+
+每段結尾有一頁討論（`DiscussSet`，兩題各附提示）：第 25、31、39、44 頁。
 
 ## 教材
 
