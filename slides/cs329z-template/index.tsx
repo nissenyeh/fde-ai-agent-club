@@ -3031,17 +3031,35 @@ const DiscussSet = ({ part, qs, source }: { part: string; qs: [React.ReactNode, 
   </div>
 );
 
+const DQ0: Page = () => (
+  <DiscussSet
+    part="第 1 段上半 從專才到通才"
+    qs={[
+      [
+        '你有在用什麼 AI agent 的工具？你覺得它哪裡符合 agent 的定義？',
+        [
+          '它怎麼「觀察」：讀你的檔案、看網頁，還是看指令跑出來的結果？',
+          '它能自己「行動」到哪一步：只給建議，還是會自己跑指令、改檔案？',
+          '對照第 9 頁的四個特性（自主、社交、反應、主動），它符合幾個？',
+        ],
+      ],
+    ]}
+    source={<Src p={21} extra="agent 定義見第 9 頁" />}
+  />
+);
+DQ0.transition = rise;
+
 const DQ1: Page = () => (
   <DiscussSet
     part="第 1 段 Agent 的歷史"
     qs={[
       [
-        '你工作上有哪件事，以前要收資料、訓練專用模型，現在給 LLM 幾個範例就做得到？',
-        ['例如：分類客訴、從文件抽出欄位、寫第一版回覆', '換成 LLM 之後，哪裡變好了、哪裡反而變難了？'],
+        '你工作上會設計 agent 嗎？你覺得哪一個零件最需要特別設計和關注？',
+        ['五個零件：LLM 核心、規劃推理、記憶、工具、外部環境（第 19 頁）', '你花最多時間在哪一塊？哪一塊最常出問題？'],
       ],
       [
         '你工作上用的 AI 工具，停在三代的哪一代？你讓它自己動手到哪一步？',
-        ['只給建議、幫你寫但你按下去、還是自己跑指令看結果再改（第 19 頁）？', '哪一步你還不敢交給它？是怕它做錯，還是出錯了不好查？'],
+        ['只給建議、幫你寫但你按下去、還是自己跑指令看結果再改（第 20 頁）？', '哪一步你還不敢交給它？是怕它做錯，還是出錯了不好查？'],
       ],
     ]}
   />
@@ -3061,7 +3079,7 @@ const DQ2: Page = () => (
         ['想想 OpenClaw：「動手前先問我」被壓縮掉了', '哪些要寫進 system prompt？哪些要用程式碼強制擋下？'],
       ],
     ]}
-    source={<Src p={45} extra="OpenClaw 事故見第 24 頁" />}
+    source={<Src p={45} extra="OpenClaw 事故見第 25 頁" />}
   />
 );
 DQ2.transition = rise;
@@ -3147,6 +3165,7 @@ export default [
   Transformer,
   HistBackground,
   GPT3,
+  DQ0,
   CoT,
   ActLine,
   ReActLoop,
