@@ -1082,10 +1082,10 @@ const HistBackground: Page = () => (
     <Styles />
     <Pad nav="正文" agenda={HIST} step={0}>
       <div className="cz-fadeUp">
-        <Heading>放大規模能預測整體變強，但預測不到會冒出哪些新能力</Heading>
+        <Heading>LLM 的特性：先放大規模、發現新能力，再回頭研究為什麼</Heading>
       </div>
       <div style={{ fontSize: 27, lineHeight: 1.5, marginTop: 12 }}>
-        所以 LLM 研究的順序跟傳統軟體相反：先放大、做實驗<b style={{ color: c.cardinal }}>觀察</b>，再回頭解釋。
+        LLM 研究的順序跟傳統軟體相反：先放大、做實驗<b style={{ color: c.cardinal }}>觀察</b>，再回頭解釋。
       </div>
       <div className="cz-fadeUp" style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12, animationDelay: '0.08s' }}>
         {[
