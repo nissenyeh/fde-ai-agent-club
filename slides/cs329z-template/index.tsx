@@ -1147,73 +1147,84 @@ const OldAgents: Page = () => {
 };
 OldAgents.transition = rise;
 
-// Transformer：RNN 靠一張便條紙往後傳；Transformer 每個字直接看全部
+// Transformer：RNN 像閉書考只靠一張便條；注意力像開書考隨時翻回原文
 const Transformer: Page = () => {
-  const rnnWords = ['小狗', '沒有', '過', '馬路', '因為', '牠', '太累了'];
-  const words = ['小狗', '沒有', '過', '馬路', '，因為', '牠', '太累了'];
-  const focus = 5; // 「牠」
-  const weight = [0.9, 0.1, 0.1, 0.3, 0.15]; // 「牠」對前面每個字的注意力（示意）
-  const W = 760, step = W / words.length;
+  // 便條只寫得下 8 個字：每讀一個字，就把最舊的字擠掉（示意）
+  const notes: [string, string, string][] = [
+    ['小狗', '', '小狗'],
+    ['沒有', '', '小狗沒有'],
+    ['過馬路', '', '小狗沒有過馬路'],
+    ['，因為', '小狗', '沒有過馬路，因為'],
+    ['牠', '沒', '有過馬路，因為牠'],
+    ['太累了', '有過馬', '路，因為牠太累了'],
+  ];
+  const scores: [string, number][] = [
+    ['小狗', 70],
+    ['沒有', 5],
+    ['過', 5],
+    ['馬路', 15],
+    ['，因為', 5],
+  ];
   return (
     <div style={pageFill}>
       <Styles />
       <Pad nav="正文" agenda={HIST} step={2}>
         <Heading size={50}>轉機是 Transformer：一次看完整段文字、能平行訓練，模型才做得大</Heading>
         <div style={{ fontSize: 24, lineHeight: 1.5, marginTop: 8, color: c.soft }}>
-          《Attention Is All You Need》，Google，2017。今天的 GPT、Claude、Gemini 都是 Transformer。
+          《Attention Is All You Need》，Google，2017。今天的 GPT、Claude、Gemini 都是 Transformer。例句：「小狗沒有過馬路，因為牠太累了」，模型讀到「牠」時，要知道牠是誰。
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 16, flex: 1, minHeight: 0 }}>
-          <Card style={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div style={{ fontSize: 27, fontWeight: 700, color: c.muted }}>以前：RNN（循環神經網路）</div>
-            <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5 }}>
-              一次讀一個字。每讀一個字，就把「到目前為止的理解」改寫進一張<b style={{ color: c.text }}>固定大小的便條紙</b>，再交給下一個字。
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 14, flex: 1, minHeight: 0 }}>
+          <Card style={{ padding: '16px 24px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ fontSize: 27, fontWeight: 700, color: c.muted }}>以前的 RNN：像閉書考，只能靠一張便條</div>
+            <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.45 }}>
+              一次讀一個字，讀完就把重點抄進便條。便條大小固定（這裡假設只寫得下 8 個字），寫不下就擦掉最舊的。
             </div>
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 4 }}>
-              {rnnWords.map((w, i) => (
-                <div key={w} style={{ display: 'flex', alignItems: 'flex-start', gap: 4 }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-                    <span style={{ fontSize: 21, fontWeight: 600, padding: '6px 8px', borderRadius: 4, background: c.stone, border: `1px solid ${c.line}`, whiteSpace: 'nowrap' }}>{w}</span>
-                    <span style={{ fontSize: 18, color: c.muted }}>↓</span>
-                    <span style={{ width: 52, height: 40, background: '#FFF4C2', border: '1px solid #E5C75A', borderRadius: 3, fontSize: 15, lineHeight: 1.2, color: '#7A5B00', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', opacity: 0.55 + i * 0.07 }}>
-                      便條
-                      <br />v{i + 1}
-                    </span>
+            <div style={{ fontSize: 22, border: `1.5px solid ${c.line}` }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', background: c.head, fontWeight: 700, borderBottom: `2px solid ${c.line}` }}>
+                <div style={{ padding: '6px 12px' }}>讀到</div>
+                <div style={{ padding: '6px 12px' }}>便條上寫的</div>
+              </div>
+              {notes.map(([w, gone, note], i) => (
+                <div key={w} style={{ display: 'grid', gridTemplateColumns: '120px 1fr', borderTop: i ? `1px solid ${c.line}` : 'none', background: w === '牠' ? '#FFF6F1' : 'transparent' }}>
+                  <div style={{ padding: '5px 12px', fontWeight: 700, color: w === '牠' ? c.cardinal : c.text }}>{w}</div>
+                  <div style={{ padding: '5px 12px', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    {gone && <span style={{ color: c.faint, textDecoration: 'line-through' }}>{gone}</span>}
+                    <span style={{ background: '#FFF4C2', border: '1px solid #E5C75A', padding: '0 8px', borderRadius: 3, fontFamily: 'ui-monospace, Menlo, monospace', letterSpacing: '0.05em' }}>{note}</span>
                   </div>
-                  {i < rnnWords.length - 1 && <span style={{ fontSize: 20, color: c.muted, marginTop: 64 }}>→</span>}
                 </div>
               ))}
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 24, lineHeight: 1.5 }}>
-              <div><b style={{ color: c.cardinal }}>問題一：越前面越模糊。</b>便條紙就那麼大，讀到「牠」時，「小狗」已經被改寫好幾次。</div>
-              <div><b style={{ color: c.cardinal }}>問題二：沒辦法平行。</b>第 6 個字要等第 5 個字的便條寫好才能算，晶片再多也只能排隊，模型做不大。</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 22, lineHeight: 1.45 }}>
+              <div><b style={{ color: c.cardinal }}>讀到「牠」時，「小狗」已經被擦掉了</b>：句子一長，前面的事就記不住。</div>
+              <div><b style={{ color: c.cardinal }}>而且只能照順序抄</b>：下一個字要等上一張便條寫完，晶片再多也只能排隊。</div>
             </div>
           </Card>
-          <Card style={{ padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 12, borderTop: `8px solid ${c.cardinal}` }}>
-            <div style={{ fontSize: 27, fontWeight: 700, color: c.cardinal }}>Transformer：只用注意力（attention）</div>
-            <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5 }}>
-              不傳便條。每個字直接看整段的每一個字，替每個字打「跟我有多相關」的分數，高分的拿來用，像拿螢光筆畫重點。
+          <Card style={{ padding: '16px 24px', display: 'flex', flexDirection: 'column', gap: 10, borderTop: `8px solid ${c.cardinal}` }}>
+            <div style={{ fontSize: 27, fontWeight: 700, color: c.cardinal }}>Transformer：像開書考，隨時翻回原文</div>
+            <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.45 }}>
+              不靠便條。讀到「牠」時，直接翻回整句，替前面每個字打「跟我有多相關」的分數：
             </div>
-            <svg width={W} height={112} style={{ display: 'block' }}>
-              {words.slice(0, focus).map((_, i) => {
-                const x1 = focus * step + step / 2, x2 = i * step + step / 2;
-                return <path key={i} d={`M ${x1} 56 Q ${(x1 + x2) / 2} ${-8 - (x1 - x2) * 0.05} ${x2} 56`} fill="none" stroke={c.cardinal} strokeWidth={1 + weight[i] * 9} opacity={0.25 + weight[i] * 0.7} />;
-              })}
-              {words.map((w, i) => (
-                <g key={w}>
-                  <rect x={i * step + 4} y={60} width={step - 8} height={44} rx={4} fill={i === focus ? c.cardinal : i === 0 ? '#F6D5D5' : c.stone} stroke={c.line} />
-                  <text x={i * step + step / 2} y={89} textAnchor="middle" fontSize={21} fontWeight={600} fill={i === focus ? '#fff' : c.text} fontFamily={FONT}>{w}</text>
-                </g>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {scores.map(([w, v]) => (
+                <div key={w} style={{ display: 'grid', gridTemplateColumns: '90px 1fr 60px', alignItems: 'center', gap: 12, fontSize: 22 }}>
+                  <span style={{ fontWeight: 700, color: v > 50 ? c.cardinal : c.text }}>{w}</span>
+                  <span style={{ height: 22, width: `${v}%`, minWidth: 8, background: v > 50 ? c.cardinal : '#E8B7B7', borderRadius: 3 }} />
+                  <span style={{ color: c.muted }}>{v}%</span>
+                </div>
               ))}
-            </svg>
-            <div style={{ fontSize: 20, color: c.muted, marginTop: -6 }}>線越粗＝越相關：讀到「牠」時，直接看出指的是「小狗」（示意）</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 24, lineHeight: 1.5 }}>
-              <div><b style={{ color: c.cardinal }}>為什麼只要注意力就夠？</b>注意力原本是加在 RNN 上的輔助工具。這篇論文把 RNN 整個拿掉、只留注意力，發現效果更好，所以叫「Attention Is All You Need」。</div>
-              <div><b style={{ color: c.cardinal }}>好處：</b>字跟字的關係直接算，再遠都看得清；每個字的分數可以同時算，能用大量晶片平行訓練。</div>
+            </div>
+            <div style={{ fontSize: 22, lineHeight: 1.45 }}>
+              「小狗」分數最高 → <b style={{ color: c.cardinal }}>牠＝小狗</b>。先翻回去打分數、再拿高分的字來用，這個動作就叫<b style={{ color: c.cardinal }}>注意力（attention）</b>。
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 22, lineHeight: 1.45 }}>
+              <div><b style={{ color: c.cardinal }}>為什麼只要注意力就夠？</b>以前注意力只是加在 RNN 上的輔助。這篇論文把便條（RNN）整個拿掉、只留翻書，效果反而更好。</div>
+              <div><b style={{ color: c.cardinal }}>每個字都能同時翻書</b>，不用排隊，可以用大量晶片一起訓練。</div>
             </div>
           </Card>
         </div>
-        <BlackCard style={{ marginTop: 14 }}>
-          能回頭看 prompt 裡的每個字、又能做得很大：<span style={{ color: c.pink }}>這兩點是後面 in-context learning 的基礎</span>
+        <div style={{ fontSize: 19, color: c.muted, marginTop: 6 }}>示意：真正的模型裡，便條和分數都是一串數字，不是文字</div>
+        <BlackCard style={{ marginTop: 8 }}>
+          能隨時翻回 prompt 裡的每個字、又能做得很大：<span style={{ color: c.pink }}>這兩點是後面 in-context learning 的基礎</span>
         </BlackCard>
       </Pad>
       <Footer source={<PaperSrc items={[['Vaswani et al., 2017（Transformer）', '1706.03762'], ['Bahdanau et al., 2014（attention 用在 RNN 翻譯）', '1409.0473']]} />} />
