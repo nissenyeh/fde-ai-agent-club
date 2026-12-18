@@ -1053,7 +1053,7 @@ const HIST: Agenda = {
   story: [
     'Agent 的定義：能觀察、能行動的角色',
     '以前的專才：架構做不大、連不遠，一個任務一個模型',
-    'Transformer：字再遠都連得上、能平行訓練',
+    'Transformer：能平行訓練、參數做得大，有機會成為通才',
     '先放大再發現：新能力是做大後才看到的',
     'In-context learning：給幾個範例就會新任務',
   ],
@@ -1281,7 +1281,7 @@ const Transformer: Page = () => {
     <div style={pageFill}>
       <Styles />
       <Pad nav="正文" agenda={HIST} step={2}>
-        <Heading size={50}>轉機是 Transformer：一次看完整段文字、能平行訓練，模型才做得大</Heading>
+        <Heading size={45}>轉機是 Transformer：能平行訓練，模型參數做得大，讓 Agent 有機會成為「通才」</Heading>
         <div style={{ fontSize: 24, lineHeight: 1.5, marginTop: 8, color: c.soft }}>
           《Attention Is All You Need》，Google，2017。今天的 GPT、Claude、Gemini 都是 Transformer。
         </div>
