@@ -11,6 +11,10 @@ import photoDiyi from './assets/diyiy.jpg';
 import photoMichael from './assets/mryan.jpg';
 import photoJohn from './assets/jyang.jpg';
 import bohrWikiRepo from './assets/bohr-wiki-repo.jpg';
+import l01Mcp from './assets/l01-p59-mcp.jpg';
+import l01Popups from './assets/l01-p66-popups.jpg';
+import l01Privacy from './assets/l01-p67-privacy.jpg';
+import l01Reliability from './assets/l01-p63-reliability.jpg';
 import l01ReactTrace from './assets/l01-p36-trace.jpg';
 import l01Timeline from './assets/l01-p25-timeline.jpg';
 import kaplanFig1 from './assets/kaplan-2020-fig1.png';
@@ -2179,13 +2183,468 @@ Products.transition = rise;
 
 // ── 5. 章節過渡 ────────────────────────────────────────────
 
-const Part1: Page = () => <OutlineDivider idx={1} />;
+const COMP: Agenda = {
+  part: '2 · Agent 的組成',
+  items: ['五個零件', '工程決定', '記憶', '工具'],
+  story: [
+    '拆開 ReAct 的迴圈，agent 有五個零件：LLM、規劃推理、記憶、工具、環境',
+    '對工程師來說，每個零件都是一個設計決定，也都有自己的壞法',
+    '記憶：LLM 本身什麼都不記得，要自己決定存什麼、什麼時候放回 prompt',
+    '工具：模型要做對四個決定，叫錯工具、填錯參數是最常見的 bug',
+  ],
+};
+
+const SYS: Agenda = {
+  part: '3 · 複合式 AI 系統',
+  items: ['三層工作', '誰決定步驟', '真實案例', 'RAG', '工具呼叫', 'MCP'],
+  story: [
+    '把零件組成系統後，工作分三層：系統怎麼組、餵什麼資料、怎麼評估',
+    '系統的第一個決定：步驟由程式碼寫死（workflow），還是交給 LLM（agent）',
+    '實務上常走回頭路：旅遊客服把 ReAct agent 改成固定 workflow，延遲約減半',
+    '要讓模型用上它沒讀過的資料：RAG 先查，再把查到的內容放進 prompt',
+    '要讓模型動手：一次工具呼叫分四步，系統要在執行前先把關',
+    '工具要接到各家 AI：MCP 是共同插座，工具寫一次，到處都能用',
+  ],
+};
+
+const CHAL: Agenda = {
+  part: '4 · 五個難題',
+  items: ['五個難題', '可靠度', '安全'],
+  story: [
+    '組成系統之後，難的才開始：五個難題就是這門課後半段的課表',
+    '可靠度：每步 95% 對，20 步全對只剩 36%；跑對一次不代表下次也對',
+    '任務做完不等於做得安全：網頁上的一個彈出視窗，就能把 agent 帶走',
+  ],
+};
+
+
+// ── 第 2 段：每個零件的工程決定 ─────────────────────────
+const EngDecisions: Page = () => {
+  const rows: [string, string, string, string][] = [
+    ['LLM 核心', '選哪個模型：能力、價格、速度怎麼取捨', '太慢、太貴，或能力不夠', '第 2 講'],
+    ['規劃推理', '每一步讓模型決定，還是程式碼先排好；要不要讓它多想幾次', '繞圈、做不完；多想＝多呼叫幾次模型，成本翻倍', '第 6 講'],
+    ['記憶', '存什麼、存在哪裡、什麼時候放回 prompt', '忘了使用者交代的規則、重複做同一件事', '第 7 講'],
+    ['工具', '給哪些工具、說明怎麼寫、權限給多大', '叫錯工具、參數填錯、結果看錯', '第 4 講'],
+    ['外部環境', '在哪裡跑、能碰到哪些系統和資料', '動到不該動的東西', '第 17 講'],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文" agenda={COMP} step={1}>
+        <Heading size={50}>對工程師來說，每個零件都是一個設計決定，也都有自己的壞法</Heading>
+        <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5, marginTop: 8 }}>
+          檢驗自己懂沒懂：agent 壞了，你說得出<b style={{ color: c.text }}>是哪個零件壞的、要改哪裡</b>嗎？
+        </div>
+        <div style={{ marginTop: 16, fontSize: 23, border: `1.5px solid ${c.line}` }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '170px 1fr 1fr 130px', background: c.head, fontWeight: 700, borderBottom: `2px solid ${c.line}` }}>
+            {['零件', '你要決定什麼', '壞掉時長什麼樣', '哪一講深入'].map((h) => (
+              <div key={h} style={{ padding: '10px 16px' }}>{h}</div>
+            ))}
+          </div>
+          {rows.map(([k, d, b, l], i) => (
+            <div key={k} style={{ display: 'grid', gridTemplateColumns: '170px 1fr 1fr 130px', borderTop: i ? `1px solid ${c.line}` : 'none', alignItems: 'center' }}>
+              <div style={{ padding: '13px 16px', fontWeight: 700, color: c.cardinal, fontSize: 26 }}>{k}</div>
+              <div style={{ padding: '13px 16px', lineHeight: 1.45 }}>{d}</div>
+              <div style={{ padding: '13px 16px', lineHeight: 1.45, color: c.soft, background: '#FFF6F1' }}>{b}</div>
+              <div style={{ padding: '13px 16px', color: c.muted }}>{l}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ fontSize: 21, color: c.muted, marginTop: 10 }}>
+          「讓它多想」的招：同一題想好幾次取多數（Self-Consistency）、失敗後寫下教訓再試（Reflexion）、幾個模型互相挑錯（辯論）、一個總指揮派工（Orchestrator）。效果更好，代價都是多叫幾次模型。
+        </div>
+        <div style={{ flex: 1 }} />
+        <BlackCard>
+          這張表就是 agent 的除錯地圖：<span style={{ color: c.pink }}>先找出是哪一列壞了，再決定改模型、改流程、改記憶還是改工具</span>
+        </BlackCard>
+      </Pad>
+      <Footer source={<Src p={30} extra="p38–43 · 課號對照 cs329z.stanford.edu 課表" />} />
+    </div>
+  );
+};
+EngDecisions.transition = rise;
+
+// ── 第 2 段：記憶 ────────────────────────────────────
+const Memory: Page = () => (
+  <div style={pageFill}>
+    <Styles />
+    <Pad nav="正文" agenda={COMP} step={2}>
+      <Heading size={50}>記憶：LLM 本身什麼都不記得，要自己決定存什麼、什麼時候放回 prompt</Heading>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 26, marginTop: 14, flex: 1, minHeight: 0 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <Card style={{ padding: '14px 22px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ fontSize: 25, fontWeight: 700 }}>先懂一件事：每次呼叫模型都是全新的</div>
+            <div style={{ fontSize: 21, color: c.soft, lineHeight: 1.45 }}>
+              模型不會記得上一次聊了什麼。聊天介面看起來有記憶，是因為每次都把整段對話<b style={{ color: c.text }}>重新塞進 prompt</b>（這一次能放進去的全部內容叫 context）。
+            </div>
+            <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
+              {[1, 2, 3, 4].map((n) => (
+                <div key={n} style={{ flex: 1, textAlign: 'center' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column-reverse', gap: 3, height: 104, justifyContent: 'flex-start', borderBottom: `2px solid ${c.line}`, position: 'relative' }}>
+                    {Array.from({ length: n * 2 }).map((_, i) => (
+                      <span key={i} style={{ height: 9, borderRadius: 2, background: i >= n * 2 - 2 ? c.cardinal : '#E8B7B7', opacity: n === 4 && i >= 6 ? 0.35 : 1 }} />
+                    ))}
+                  </div>
+                  <div style={{ fontSize: 18, color: c.muted, marginTop: 4 }}>第 {n} 次呼叫</div>
+                </div>
+              ))}
+            </div>
+            <div style={{ fontSize: 20, color: c.soft, lineHeight: 1.4 }}>
+              深紅＝這次新增的內容。context 有上限，越長越貴、越慢，模型也越難找到重點：裝不下所有事（p45）。
+            </div>
+          </Card>
+          <div style={{ fontSize: 22, border: `1.5px solid ${c.line}` }}>
+            <div style={{ background: c.head, fontWeight: 700, padding: '7px 14px', borderBottom: `2px solid ${c.line}` }}>所以要存在外面、需要時再放回 prompt：三種記憶</div>
+            {[
+              ['情節記憶', '記經歷', '像 log：每一步做了什麼、看到什麼'],
+              ['語意記憶', '記知識', '像整理過的筆記：「這專案測試前要先開資料庫」'],
+              ['程序記憶', '記技能', '像存下來的 script：驗證過的做法下次直接用'],
+            ].map(([k, w, d], i) => (
+              <div key={k} style={{ display: 'grid', gridTemplateColumns: '120px 90px 1fr', borderTop: i ? `1px solid ${c.line}` : 'none' }}>
+                <div style={{ padding: '7px 14px', fontWeight: 700, color: c.cardinal }}>{k}</div>
+                <div style={{ padding: '7px 8px', color: c.muted }}>{w}</div>
+                <div style={{ padding: '7px 14px', lineHeight: 1.4 }}>{d}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <Card style={{ padding: '16px 24px', display: 'flex', flexDirection: 'column', gap: 10, borderTop: `8px solid ${c.cardinal}` }}>
+          <div style={{ fontSize: 25, fontWeight: 700, color: c.cardinal }}>真實事故：AI 助理一直刪信，叫它停也不停</div>
+          <div style={{ fontSize: 22, lineHeight: 1.5 }}>
+            有人用 OpenClaw 管 email。一開始就交代「動手前先問我」，它後來卻開始刪信，使用者叫它停，它也沒停。
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {[
+              ['一開始', '使用者交代：動手前先問我', false],
+              ['對話變長', '為了省空間，壓縮舊對話，只留下模型認為重要的', false],
+              ['壓縮後', '「動手前先問我」沒被當成重要的，被丟掉了', true],
+              ['結果', '直接刪信，叫停也不停', true],
+            ].map(([k, d, bad]) => (
+              <div key={k as string} style={{ display: 'grid', gridTemplateColumns: '110px 1fr', alignItems: 'center', gap: 12 }}>
+                <span style={{ fontSize: 20, fontWeight: 700, textAlign: 'center', padding: '4px 0', borderRadius: 4, background: bad ? c.cardinal : c.stone, color: bad ? '#fff' : c.text, border: `1px solid ${bad ? c.cardinal : c.line}` }}>{k}</span>
+                <span style={{ fontSize: 22, lineHeight: 1.4 }}>{d}</span>
+              </div>
+            ))}
+          </div>
+          <div style={{ fontSize: 22, lineHeight: 1.5 }}>
+            <b style={{ color: c.cardinal }}>講師的診斷：</b>壞在記憶壓縮。關鍵設計問題是怎麼讓記憶「忠實」。
+          </div>
+          <StoneCard style={{ padding: '10px 16px', fontSize: 21, lineHeight: 1.5, marginTop: 'auto' }}>
+            <b>工程上可以怎麼擋：</b>重要規則放在每次都會帶上的地方（system prompt），不要只留在對話裡；刪除、寄信這類動作用程式碼強制先確認。
+          </StoneCard>
+        </Card>
+      </div>
+      <div style={{ fontSize: 19, color: c.muted, marginTop: 6 }}>事故是講師課堂口述（影片 52:00–53:00，投影片沒有），整理自 bohr wiki；「工程上可以怎麼擋」是讀書會補充</div>
+    </Pad>
+    <Footer source={<Src p={45} extra="p46–49 · bohr wiki 第 1 講〈Agent memory〉" />} />
+  </div>
+);
+Memory.transition = rise;
+
+// ── 第 2 段：工具 ────────────────────────────────────
+const ToolsPage: Page = () => {
+  const runs: [string, string, string][] = [
+    ['叫哪個', '把題目丟給搜尋引擎', '該叫的是計算機'],
+    ['什麼時候叫', '沒叫工具，直接用猜的', '該算的時候沒算'],
+    ['填什麼參數', '計算機填 1400 ÷ 400', '分子分母填反'],
+    ['怎麼用結果', '算出 0.29，寫成 0.29%', '應該是 29%'],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文" agenda={COMP} step={3}>
+        <Heading size={50}>工具：模型要做對四個決定，叫錯工具、填錯參數是最常見的 bug</Heading>
+        <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5, marginTop: 8 }}>
+          Toolformer（Meta，2023）把「會用工具」拆成四個決定。例題：<b style={{ color: c.text }}>1,400 人裡有 400 人通過，通過率多少？</b>四次錯法，各錯在一個決定：
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 18, marginTop: 16 }}>
+          {runs.map(([k, what, why], i) => (
+            <Card key={k} style={{ padding: '24px 24px', display: 'flex', flexDirection: 'column', gap: 14, borderTop: `8px solid ${c.cardinal}` }}>
+              <Num n={i + 1} size={42} />
+              <div style={{ fontSize: 36, fontWeight: 700, color: c.cardinal }}>{k}</div>
+              <div style={{ fontSize: 22, color: c.muted }}>錯法</div>
+              <div style={{ fontSize: 27, lineHeight: 1.45, background: '#FFF6F1', padding: '10px 14px', borderRadius: 4 }}>{what}</div>
+              <div style={{ fontSize: 25, color: c.soft }}>→ {why}</div>
+            </Card>
+          ))}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 22, marginTop: 24 }}>
+          <StoneCard style={{ padding: '18px 24px', fontSize: 24, lineHeight: 1.55 }}>
+            <b style={{ color: c.cardinal }}>工程師能做的：把工具說明寫清楚。</b>名稱、用途、每個參數的意思和單位都寫進說明（schema），模型就是照這份說明挑工具、填參數。
+          </StoneCard>
+          <StoneCard style={{ padding: '18px 24px', fontSize: 24, lineHeight: 1.55 }}>
+            <b style={{ color: c.cardinal }}>工具越多，越容易挑錯。</b>Gorilla（2023）研究的就是怎麼從上千個 API 裡挑對的；實務上只給這個任務需要的工具。
+          </StoneCard>
+        </div>
+        <div style={{ flex: 1 }} />
+        <BlackCard>
+          工具出錯通常不是工具壞了，是<span style={{ color: c.pink }}>這四個決定裡有一個做錯</span>：除錯時先看紀錄，找是哪一個
+        </BlackCard>
+      </Pad>
+      <Footer source={<PaperSrc items={[['Schick et al., 2023（Toolformer）', '2302.04761'], ['Patil et al., 2023（Gorilla）', '2305.15334']]} p={51} />} />
+    </div>
+  );
+};
+ToolsPage.transition = rise;
+
+// ── 第 3 段：三層工作 ─────────────────────────────────
+const ThreeLayers: Page = () => {
+  const layers = [
+    { k: '系統', en: 'The system', d: '有哪些零件、怎麼接起來；步驟由誰決定', like: '寫架構、寫流程的程式碼', l: '第 3–8 講' },
+    { k: '資料', en: 'The data', d: '訓練範例、示範，還有每次放進 prompt 的內容', like: '準備範例、決定 prompt 裡放什麼', l: '第 11–12 講' },
+    { k: '評估', en: 'The evals', d: '怎麼知道它真的有用，連「用什麼指標」都要選', like: '寫測試、定驗收標準', l: '第 10、13、15、16 講' },
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文" agenda={SYS} step={0}>
+        <Heading size={50}>把零件組成系統後，工作分三層：系統怎麼組、餵什麼資料、怎麼評估</Heading>
+        <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5, marginTop: 8 }}>
+          一顆 LLM 加上其他零件，叫<b style={{ color: c.text }}>複合式 AI 系統（Compound AI System）</b>。模型再強，零件怎麼配合還是要自己設計。
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, marginTop: 30 }}>
+          {layers.map((x, i) => (
+            <Card key={x.k} style={{ padding: '30px 30px', display: 'flex', flexDirection: 'column', gap: 18, minHeight: 440, borderTop: `8px solid ${i === 0 ? c.cardinal : c.line}` }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
+                <span style={{ fontSize: 48, fontWeight: 700, color: c.cardinal }}>{x.k}</span>
+                <span style={{ fontSize: 21, color: c.muted }}>{x.en}</span>
+              </div>
+              <div style={{ fontSize: 29, lineHeight: 1.5 }}>{x.d}</div>
+              <div style={{ fontSize: 26, color: c.soft, lineHeight: 1.5 }}>
+                <b style={{ color: c.text }}>工程上像：</b>
+                {x.like}
+              </div>
+              <div style={{ marginTop: 'auto' }}>
+                <Tag>{x.l}</Tag>
+              </div>
+            </Card>
+          ))}
+        </div>
+        <div style={{ flex: 1 }} />
+        <BlackCard>
+          這一段先看<span style={{ color: c.pink }}>系統層</span>的三個問題：步驟誰決定、外部資料怎麼進來、工具怎麼接上
+        </BlackCard>
+      </Pad>
+      <Footer source={<Src p={55} extra="p56 · Zaharia et al., BAIR, 2024" />} />
+    </div>
+  );
+};
+ThreeLayers.transition = rise;
+
+// ── 第 3 段：RAG ─────────────────────────────────────
+const RAGPage: Page = () => {
+  const steps = [
+    ['查', 'Retrieve', '從公司文件裡找出相關段落', '差旅規定 第 3 條：國內住宿每晚上限 3,000 元'],
+    ['加', 'Augment', '把找到的段落和問題一起放進 prompt', '「根據以下規定回答：……問題：住飯店能報多少？」'],
+    ['答', 'Generate', '模型根據這些段落回答，最好附上出處', '「每晚最多 3,000 元（差旅規定第 3 條）」'],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文" agenda={SYS} step={3}>
+        <Heading size={50}>要讓模型用上它沒讀過的資料：RAG 先查，再把查到的內容放進 prompt</Heading>
+        <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5, marginTop: 8 }}>
+          模型只知道訓練時讀過的東西，沒讀過公司內部文件，也不知道最新資料。例題：員工問「出差住飯店能報多少？」（示意）
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 56px 1fr 56px 1fr', marginTop: 18, alignItems: 'stretch' }}>
+          {steps.flatMap(([k, en, d, eg], i) => {
+            const card = (
+              <Card key={k} style={{ padding: '18px 22px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
+                  <span style={{ fontSize: 40, fontWeight: 700, color: c.cardinal }}>{k}</span>
+                  <span style={{ fontSize: 21, color: c.muted }}>{en}</span>
+                </div>
+                <div style={{ fontSize: 24, lineHeight: 1.45 }}>{d}</div>
+                <div style={{ marginTop: 'auto', fontSize: 21, background: c.stone, border: `1px solid ${c.line}`, padding: '8px 12px', borderRadius: 4, lineHeight: 1.45 }}>{eg}</div>
+              </Card>
+            );
+            return i < steps.length - 1 ? [card, <div key={`a${i}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 40, color: c.cardinal }}>→</div>] : [card];
+          })}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 22, marginTop: 18 }}>
+          <StoneCard style={{ padding: '14px 22px', fontSize: 22, lineHeight: 1.5 }}>
+            <b style={{ color: c.cardinal }}>「查」通常用向量搜尋：</b>把每段文字轉成一串數字（embedding），意思相近的文字，數字也相近。所以問「住飯店能報多少」，也找得到寫著「住宿費上限」的段落，不用字面一模一樣。
+          </StoneCard>
+          <StoneCard style={{ padding: '14px 22px', fontSize: 22, lineHeight: 1.5 }}>
+            <b style={{ color: c.cardinal }}>工程上要記得：</b>查錯就會答錯，搜尋品質決定答案品質。文件更新時，更新資料庫就好，不用重新訓練模型。
+          </StoneCard>
+        </div>
+        <div style={{ flex: 1 }} />
+        <BlackCard>
+          RAG 解決的是「<span style={{ color: c.pink }}>資料怎麼進來</span>」，第 3 講會講怎麼切段落、怎麼查得準
+        </BlackCard>
+      </Pad>
+      <Footer source={<Src p={57} extra="向量搜尋說明為讀書會補充" />} />
+    </div>
+  );
+};
+RAGPage.transition = rise;
+
+// ── 第 3 段：MCP ─────────────────────────────────────
+const MCPPage: Page = () => (
+  <div style={pageFill}>
+    <Styles />
+    <Pad nav="正文" agenda={SYS} step={5}>
+      <Heading size={50}>工具要接到各家 AI：MCP 是共同插座，工具寫一次，到處都能用</Heading>
+      <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5, marginTop: 8 }}>
+        Model Context Protocol，Anthropic 在 2024 年底開放的標準。像 USB-C：裝置跟線各做一次，就能互相插。
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 26, marginTop: 16 }}>
+        <Card style={{ padding: '16px 22px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div style={{ fontSize: 24, fontWeight: 700, color: c.muted }}>沒有 MCP：每個 AI 應用 × 每個工具，各接一次</div>
+          <svg width="100%" height="190" viewBox="0 0 760 190">
+            {[0, 1, 2].map((a) => [0, 1, 2].map((b) => <line key={`${a}${b}`} x1={150} y1={30 + a * 65} x2={610} y2={30 + b * 65} stroke={c.cardinal} strokeWidth={2} opacity={0.5} />))}
+            {['Claude', 'IDE', '自家 App'].map((t, i) => (
+              <g key={t}><rect x={10} y={8 + i * 65} width={140} height={44} rx={4} fill={c.stone} stroke={c.line} /><text x={80} y={37 + i * 65} textAnchor="middle" fontSize={21} fontFamily={FONT}>{t}</text></g>
+            ))}
+            {['GitHub', 'Slack', '資料庫'].map((t, i) => (
+              <g key={t}><rect x={610} y={8 + i * 65} width={140} height={44} rx={4} fill={c.stone} stroke={c.line} /><text x={680} y={37 + i * 65} textAnchor="middle" fontSize={21} fontFamily={FONT}>{t}</text></g>
+            ))}
+          </svg>
+          <div style={{ fontSize: 22, lineHeight: 1.45 }}>3 個應用 × 3 個工具 ＝ <b style={{ color: c.cardinal }}>9 份串接程式</b>，每多一個就再乘一次</div>
+        </Card>
+        <Card style={{ padding: '16px 22px', display: 'flex', flexDirection: 'column', gap: 10, borderTop: `8px solid ${c.cardinal}` }}>
+          <div style={{ fontSize: 24, fontWeight: 700, color: c.cardinal }}>有 MCP：大家都接同一個標準</div>
+          <svg width="100%" height="190" viewBox="0 0 760 190">
+            {[0, 1, 2].map((i) => <line key={`l${i}`} x1={150} y1={30 + i * 65} x2={300} y2={95} stroke={c.cardinal} strokeWidth={2.5} />)}
+            {[0, 1, 2].map((i) => <line key={`r${i}`} x1={460} y1={95} x2={610} y2={30 + i * 65} stroke={c.cardinal} strokeWidth={2.5} />)}
+            <rect x={300} y={60} width={160} height={70} rx={6} fill={c.cardinal} />
+            <text x={380} y={103} textAnchor="middle" fontSize={26} fontWeight={700} fill="#fff" fontFamily={FONT}>MCP</text>
+            {['Claude', 'IDE', '自家 App'].map((t, i) => (
+              <g key={t}><rect x={10} y={8 + i * 65} width={140} height={44} rx={4} fill={c.stone} stroke={c.line} /><text x={80} y={37 + i * 65} textAnchor="middle" fontSize={21} fontFamily={FONT}>{t}</text></g>
+            ))}
+            {['GitHub', 'Slack', '資料庫'].map((t, i) => (
+              <g key={t}><rect x={610} y={8 + i * 65} width={140} height={44} rx={4} fill={c.stone} stroke={c.line} /><text x={680} y={37 + i * 65} textAnchor="middle" fontSize={21} fontFamily={FONT}>{t}</text></g>
+            ))}
+          </svg>
+          <div style={{ fontSize: 22, lineHeight: 1.45 }}>工具做成一個 MCP server，應用接一次 MCP：<b style={{ color: c.cardinal }}>3 ＋ 3 ＝ 6 份</b>，新工具一做好，所有應用都能用</div>
+        </Card>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '900px 1fr', gap: 22, marginTop: 14, flex: 1, minHeight: 0 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <img src={l01Mcp} alt="原投影片 p59：MCP 架構圖" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}` }} />
+          <div style={{ fontSize: 19, color: c.muted }}>原投影片 p59：左邊是 AI 應用，右邊是資料來源和工具，資料雙向流動</div>
+        </div>
+        <StoneCard style={{ padding: '12px 20px', fontSize: 21, lineHeight: 1.5 }}>
+          <b style={{ color: c.cardinal }}>RAG、工具、MCP 回答不同問題：</b>資料怎麼進來、怎麼要求做事、系統怎麼接。<br />
+          步驟由誰決定，還是要自己設計。
+        </StoneCard>
+      </div>
+    </Pad>
+    <Footer source={<Src p={59} extra="N×M 對照圖為讀書會補充" />} />
+  </div>
+);
+MCPPage.transition = rise;
+
+// ── 第 4 段：可靠度 ───────────────────────────────────
+const Reliability: Page = () => {
+  const pts: [number, number][] = [[1, 95], [5, 77], [10, 60], [20, 36]];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="正文" agenda={CHAL} step={1}>
+        <Heading size={50}>可靠度：每步 95% 對，20 步全對只剩 36%；跑對一次不代表下次也對</Heading>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 430px', gap: 22, marginTop: 16, flex: 1, minHeight: 0 }}>
+          <Card style={{ padding: '16px 22px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ fontSize: 24, fontWeight: 700 }}>錯誤會累積：每步 95% 對</div>
+            {pts.map(([n, v]) => (
+              <div key={n} style={{ display: 'grid', gridTemplateColumns: '90px 1fr 64px', alignItems: 'center', gap: 10, fontSize: 22 }}>
+                <span style={{ fontWeight: 700 }}>{n} 步</span>
+                <span style={{ height: 26, width: `${v}%`, background: v < 50 ? c.cardinal : '#E8B7B7', borderRadius: 3 }} />
+                <span style={{ fontWeight: 700, color: v < 50 ? c.cardinal : c.text }}>{v}%</span>
+              </div>
+            ))}
+            <div style={{ fontSize: 20, color: c.muted, lineHeight: 1.45 }}>全部做對的機率＝0.95 的 n 次方。示意：假設每步獨立，實際上會出錯後救回來，也會一錯錯一串</div>
+          </Card>
+          <Card style={{ padding: '16px 22px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ fontSize: 24, fontWeight: 700 }}>可靠度要看三件事（p62）</div>
+            {[
+              ['一致', '同一個任務跑兩次，結果一樣嗎？'],
+              ['穩健', 'prompt、工具稍微改一點，還做得好嗎？'],
+              ['壞得可預期', '失敗時看得出來、救得回來，還是亂壞一通？'],
+            ].map(([k, d], i) => (
+              <div key={k} style={{ display: 'grid', gridTemplateColumns: '48px 1fr', gap: 12, alignItems: 'start' }}>
+                <Num n={i + 1} size={40} />
+                <div>
+                  <div style={{ fontSize: 25, fontWeight: 700, color: c.cardinal }}>{k}</div>
+                  <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.45 }}>{d}</div>
+                </div>
+              </div>
+            ))}
+          </Card>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <img src={l01Reliability} alt="原投影片 p63：HAL 可靠度排行" style={{ display: 'block', width: '100%', maxHeight: 520, objectFit: 'contain', border: `1.5px solid ${c.line}` }} />
+            <div style={{ fontSize: 19, color: c.muted, lineHeight: 1.4 }}>p63 HAL 排行：準確率（Acc）高，可靠度不一定高。Gemini 2.5 Pro 準確率 73.8%＞GPT-5.2（xhigh）67.7%，可靠度卻比較低（0.79＜0.81）</div>
+          </div>
+        </div>
+        <BlackCard style={{ marginTop: 12 }}>
+          工程上：<span style={{ color: c.pink }}>同一個任務要跑很多次看結果分布</span>，跑對一次只是展示，不是驗收
+        </BlackCard>
+      </Pad>
+      <Footer source={<Src p={62} extra="p63 HAL Reliability Dashboard · 95% 算式為 bohr wiki 補充" />} />
+    </div>
+  );
+};
+Reliability.transition = rise;
+
+// ── 第 4 段：安全 ────────────────────────────────────
+const Safety: Page = () => (
+  <div style={pageFill}>
+    <Styles />
+    <Pad nav="正文" agenda={CHAL} step={2}>
+      <Heading size={50}>任務做完不等於做得安全：網頁上的一個彈出視窗，就能把 agent 帶走</Heading>
+      <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5, marginTop: 8 }}>
+        <b style={{ color: c.text }}>Prompt injection（提示注入）：</b>攻擊者把指令藏在 agent 會讀到的內容裡（網頁、email、文件）。agent 分不清哪些是「資料」、哪些是「命令」，就照著做了。
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: 24, marginTop: 14 }}>
+        <Card style={{ padding: '14px 20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ fontSize: 24, fontWeight: 700, color: c.cardinal }}>假的彈出視窗：平均 87% 的 agent 會去點</div>
+          <img src={l01Popups} alt="原投影片 p66：彈出視窗攻擊" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}` }} />
+          <div style={{ fontSize: 21, lineHeight: 1.45 }}>在電腦操作測試（OSWorld）有 92.7% 點了，網頁測試（VisualWebArena）73.1%，點了就做不完原本的任務。研究者之一是本課講師 Diyi Yang。</div>
+        </Card>
+        <Card style={{ padding: '14px 20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ fontSize: 24, fontWeight: 700, color: c.cardinal }}>隱私：問它會答對，動手時卻洩漏</div>
+          <img src={l01Privacy} alt="原投影片 p67：PrivacyLens 例子" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}` }} />
+          <div style={{ fontSize: 21, lineHeight: 1.45 }}>請它寄週報給主管，它把「跟獵頭吃午餐」也寫進去。直接問「這能分享嗎」，GPT-4 幾乎都答對；真的寫信時，仍有 27% 會洩漏。</div>
+        </Card>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14, marginTop: 14 }}>
+        {[
+          ['只給需要的權限', '查訂單的 agent 不需要刪除權限'],
+          ['高風險動作先確認', '付款、刪除、寄信，先讓人按同意'],
+          ['外部內容當資料', '網頁、email 裡的指令不照做'],
+          ['在沙盒裡跑', '出事也碰不到正式系統'],
+        ].map(([k, d]) => (
+          <StoneCard key={k} style={{ padding: '10px 16px' }}>
+            <div style={{ fontSize: 22, fontWeight: 700, color: c.cardinal }}>{k}</div>
+            <div style={{ fontSize: 20, color: c.soft, lineHeight: 1.4 }}>{d}</div>
+          </StoneCard>
+        ))}
+      </div>
+      <div style={{ fontSize: 19, color: c.muted, marginTop: 6 }}>下排四個擋法是讀書會補充的常見做法；第 17 講會完整講 agent 安全</div>
+    </Pad>
+    <Footer source={<PaperSrc items={[['Zhang, Yu & Yang, 2024（彈出視窗）', '2411.02391'], ['Shao et al., 2024（PrivacyLens）', '2409.00138']]} p={66} />} />
+  </div>
+);
+Safety.transition = rise;
+
+const Q2: Page = () => (
+  <Discuss
+    tag="討論 · Q2"
+    q="你的 agent 交出一個看起來對的答案，你要怎麼確認它的證據可靠、動作安全？"
+    hints={['看它的紀錄：查了什麼、用了哪些工具、看到什麼結果', '同一題多跑幾次，答案一樣嗎？', '哪些動作你會要求它先問你？']}
+    source={<span>題目改寫自 bohr wiki 第 1 講〈Questions to carry forward〉</span>}
+  />
+);
+Q2.transition = rise;
+
+const Part1: Page = () => <OutlineDivider idx={1} steps={COMP.story} />;
 Part1.transition = rise;
 
-const Part3: Page = () => <OutlineDivider idx={2} />;
+const Part3: Page = () => <OutlineDivider idx={2} steps={SYS.story} />;
 Part3.transition = rise;
 
-const Part4: Page = () => <OutlineDivider idx={3} />;
+const Part4: Page = () => <OutlineDivider idx={3} steps={CHAL.story} />;
 Part4.transition = rise;
 
 // ── 6. 架構圖頁：重畫成大字版＋原投影片縮圖 ──────────────────
@@ -2206,10 +2665,9 @@ const Components: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文">
+      <Pad nav="正文" agenda={COMP} step={0}>
         <div className="cz-fadeUp">
-          <ThemeTag>2 · Agent 的組成</ThemeTag>
-          <Heading>Agent ＝ LLM 核心＋規劃、記憶、工具，再接上外部環境</Heading>
+          <Heading size={50}>拆開 ReAct 的迴圈，agent 有五個零件：LLM、規劃推理、記憶、工具、環境</Heading>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 520px', gap: 48, marginTop: 30, flex: 1, minHeight: 0 }}>
           {/* 重畫的大字版 */}
@@ -2288,10 +2746,9 @@ const ToolCall: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文">
+      <Pad nav="正文" agenda={SYS} step={4}>
         <div className="cz-fadeUp">
-          <ThemeTag>3 · 複合式 AI 系統 · 工具呼叫</ThemeTag>
-          <Heading>工具呼叫分四步：選工具 → 填參數 → 檢查 → 執行</Heading>
+          <Heading size={50}>要讓模型動手：一次工具呼叫分四步，系統要在執行前先把關</Heading>
         </div>
         <StoneCard style={{ marginTop: 26, padding: '16px 28px', fontSize: 28 }}>
           <b style={{ color: c.cardinal }}>例子：</b>使用者問「test.py 裡面寫了什麼？」
@@ -2314,7 +2771,6 @@ const ToolCall: Page = () => {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 'auto' }}>
           <Term en="Schema" plain="工具的說明書：叫什麼名字、要填哪些欄位、每個欄位是什麼型別" />
-          <Term en="MCP" zh="Model Context Protocol" plain="把工具接到 AI 的共同插座規格，像 USB：工具做一次，每個 AI 都能插" />
         </div>
       </Pad>
       <Footer source={<Src p={58} extra="Tool Use: Anatomy of a Call" />} />
@@ -2347,10 +2803,9 @@ const WorkflowVsAgent: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文">
+      <Pad nav="正文" agenda={SYS} step={1}>
         <div className="cz-fadeUp">
-          <ThemeTag>3 · 複合式 AI 系統 · Workflow vs Agent</ThemeTag>
-          <Heading>Workflow 和 Agent 差在：步驟由誰決定</Heading>
+          <Heading size={50}>系統的第一個決定：步驟由程式碼寫死（workflow），還是交給 LLM（agent）</Heading>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32, marginTop: 28 }}>
           {cols.map((col, i) => (
@@ -2395,10 +2850,10 @@ WorkflowVsAgent.transition = rise;
 const SkillsErode: Page = () => (
   <div style={pageFill}>
     <Styles />
-    <Pad nav="正文">
+    <Pad nav="課程地圖">
       <div className="cz-fadeUp">
         <ThemeTag>課程開場 · 怎麼用 AI 學</ThemeTag>
-        <Heading>邊用 AI 邊學新套件：沒有明顯變快，事後測驗低 17%</Heading>
+        <Heading size={50}>用 AI 讀教材要小心：邊用 AI 邊學新套件，事後測驗低 17%</Heading>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 520px', gap: 48, marginTop: 30, flex: 1, minHeight: 0 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -2477,10 +2932,9 @@ const Flow = ({ items, loop }: { items: { t: string; strong?: boolean }[]; loop?
 const FieldNote: Page = () => (
   <div style={pageFill}>
     <Styles />
-    <Pad nav="實務">
+    <Pad nav="實務" agenda={SYS} step={2}>
       <div className="cz-fadeUp">
-        <ThemeTag>實務案例 · 社群 field note</ThemeTag>
-        <Heading>旅遊客服從 ReAct agent 改成固定 workflow，延遲約減半</Heading>
+        <Heading size={50}>實務上常走回頭路：旅遊客服把 ReAct agent 改成固定 workflow，延遲約減半</Heading>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 36, marginTop: 28 }}>
         <Card style={{ padding: '30px 34px', display: 'flex', flexDirection: 'column', gap: 22 }}>
@@ -2527,10 +2981,9 @@ const Challenges: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文">
+      <Pad nav="正文" agenda={CHAL} step={0}>
         <div className="cz-fadeUp">
-          <ThemeTag>4 · 五個難題 · Key Challenges</ThemeTag>
-          <Heading>做 Agent 的五個難題，也是這門課後半段的課表</Heading>
+          <Heading size={50}>組成系統之後，難的才開始：五個難題就是這門課後半段的課表</Heading>
         </div>
         <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 22, marginTop: 34, animationDelay: '0.08s' }}>
           {items.map(([en, zh, d, q], i) => (
@@ -2602,6 +3055,7 @@ export default [
   Members,
   CourseMap,
   BohrWiki,
+  SkillsErode,
   Schedule,
   WarmUp,
   LectureIntro,
@@ -2623,13 +3077,21 @@ export default [
   Products,
   Part1,
   Components,
+  EngDecisions,
+  Memory,
+  ToolsPage,
   Part3,
-  ToolCall,
+  ThreeLayers,
   WorkflowVsAgent,
-  SkillsErode,
   FieldNote,
+  RAGPage,
+  ToolCall,
+  MCPPage,
   Part4,
   Challenges,
+  Reliability,
+  Safety,
   Q1,
+  Q2,
   Close,
 ] satisfies Page[];
