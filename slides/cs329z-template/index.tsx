@@ -11,6 +11,7 @@ import photoDiyi from './assets/diyiy.jpg';
 import photoMichael from './assets/mryan.jpg';
 import photoJohn from './assets/jyang.jpg';
 import bohrWikiRepo from './assets/bohr-wiki-repo.jpg';
+import leeSedol from './assets/lee-sedol-2016.jpg';
 import l01Mcp from './assets/l01-p59-mcp.jpg';
 import l01Popups from './assets/l01-p66-popups.jpg';
 import l01Privacy from './assets/l01-p67-privacy.jpg';
@@ -1048,11 +1049,10 @@ const PromptBox = ({ title, lines, verdict, ok }: { title: string; lines: [strin
 
 const HIST: Agenda = {
   part: '1 · 從專才到通才',
-  items: ['Agent 是什麼', '專才到通才', '專才的例子', 'Transformer', '先放大再發現', 'In-context learning'],
+  items: ['Agent 是什麼', '以前：專才', 'Transformer', '先放大再發現', 'In-context learning'],
   story: [
     'Agent 的定義：能觀察、能行動的角色',
-    '專才到通才：Transformer 讓模型能靠 prompt 換任務',
-    '專才的例子：一個任務訓練一個模型',
+    '以前的專才：架構做不大、連不遠，一個任務一個模型',
     'Transformer：字再遠都連得上、能平行訓練',
     '先放大再發現：新能力是做大後才看到的',
     'In-context learning：給幾個範例就會新任務',
@@ -1167,98 +1167,102 @@ const Mark = ({ ok, children }: { ok: boolean | null; children: React.ReactNode 
   </span>
 );
 
-// Transformer 之前：RNN 和 CNN
+// Transformer 之前：RNN 和 CNN（問題是重點，例子輔助）
+// Transformer 之前：通才要兩個條件，RNN／CNN 各卡在哪裡 → 所以只能當專才
+const Cell = ({ ok, k, d }: { ok: boolean; k: string; d: React.ReactNode }) => (
+  <div style={{ background: ok ? '#EAF5F7' : '#FFF6F1', borderLeft: `8px solid ${ok ? c.lagunita : c.cardinal}`, padding: '18px 18px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+    <div style={{ fontSize: 28, fontWeight: 700, color: ok ? c.lagunita : c.cardinal }}>
+      {ok ? '✓' : '✗'} {k}
+    </div>
+    <div style={{ fontSize: 23, lineHeight: 1.5 }}>{d}</div>
+  </div>
+);
+
+const Specialist = ({ title, visual, children }: { title: string; visual: React.ReactNode; children: React.ReactNode }) => (
+  <div style={{ border: `1.5px solid ${c.line}`, borderRadius: 6, padding: '16px 14px', display: 'grid', gridTemplateColumns: '120px 1fr', gap: 12, alignItems: 'center' }}>
+    {visual}
+    <div>
+      <div style={{ fontSize: 23, fontWeight: 700 }}>{title}</div>
+      <div style={{ fontSize: 21, color: c.soft, lineHeight: 1.45, marginTop: 2 }}>{children}</div>
+    </div>
+  </div>
+);
+
 const OldArch: Page = () => {
-  const notes: [string, string][] = [
-    ['書', '我今天買了一本書'],
-    ['圖書館', '上午去了趟圖書館'],
-    ['咖啡廳', '然後下午又去咖啡廳'],
-    ['它', '晚上才開始讀它'],
-  ];
+  const cols = '210px 1fr 1fr 1.25fr';
   return (
     <div style={pageFill}>
       <Styles />
       <Pad nav="正文" agenda={HIST} step={1}>
-        <Heading size={38}>以前 AI 多半是為單一任務訓練的「專才」：換一個任務，重新準備資料、重新訓練或微調。Transformer 讓超大規模預訓練變得可行，模型才開始能靠 prompt 切換任務，成為「通才」。</Heading>
-        <div style={{ display: 'grid', gridTemplateColumns: '560px 1fr', gap: 20, marginTop: 10 }}>
-          {/* 當時 AI 界的慣性 */}
-          <div style={{ background: c.black, color: '#fff', borderRadius: 6, padding: '10px 20px' }}>
-            <div style={{ fontSize: 20, fontWeight: 700, color: c.pink, letterSpacing: '0.06em' }}>2017 年以前，AI 界的常識</div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 6, textAlign: 'center' }}>
-              {[['處理序列（文字、語音）', 'RNN'], ['處理圖片', 'CNN']].map(([k, v]) => (
-                <div key={v}>
-                  <div style={{ fontSize: 21 }}>{k}</div>
-                  <div style={{ fontSize: 18, opacity: 0.7, lineHeight: 1 }}>↓</div>
-                  <div style={{ fontSize: 28, fontWeight: 700 }}>{v}</div>
-                </div>
-              ))}
+        <Heading size={50}>因為架構限制，以前 AI agent 多半只能是單一任務訓練的「專才」</Heading>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginTop: 8, fontSize: 21 }}>
+          <span style={{ background: c.black, color: '#fff', borderRadius: 4, padding: '3px 12px', fontWeight: 700 }}>2017 年以前，AI 界的常識</span>
+          <span>處理序列（文字、語音）→ <b>RNN</b></span>
+          <span style={{ color: c.muted }}>｜</span>
+          <span>處理圖片 → <b>CNN</b></span>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: cols, gap: 14, marginTop: 18 }}>
+          <div style={{ fontSize: 22, fontWeight: 700, color: c.muted, alignSelf: 'end', paddingBottom: 6 }}>要當通才，得做到：</div>
+          {[
+            ['① 做得大', '先讀過海量文字，學到通用知識。要能用很多晶片平行訓練，模型才做得大'],
+            ['② 連得遠', '讀懂一長段 prompt（說明＋範例），照著換任務。字再遠都要連得上'],
+          ].map(([k, d]) => (
+            <div key={k} style={{ background: c.black, color: '#fff', borderRadius: 6, padding: '10px 16px' }}>
+              <div style={{ fontSize: 26, fontWeight: 700, color: c.pink }}>{k}</div>
+              <div style={{ fontSize: 20, lineHeight: 1.4, marginTop: 2 }}>{d}</div>
             </div>
+          ))}
+          <div style={{ background: c.cardinal, color: '#fff', borderRadius: 6, padding: '10px 16px' }}>
+            <div style={{ fontSize: 26, fontWeight: 700 }}>所以：只能當專才</div>
+            <div style={{ fontSize: 20, lineHeight: 1.4, marginTop: 2 }}>做不到其中一件，就只能拿標註資料、一個任務訓練一個模型</div>
           </div>
-          <StoneCard style={{ padding: '10px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4 }}>
-            <LongSentence size={23} />
-            <span style={{ fontSize: 21, color: c.soft }}>「它」是什麼？要往回找 20 多個字，才找到「書」</span>
-          </StoneCard>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 8, flex: 1, minHeight: 0 }}>
-          <Card style={{ padding: '10px 20px', display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <div style={{ fontSize: 25, fontWeight: 700 }}>RNN（循環神經網路）：一個字一個字往後傳</div>
-            <div style={{ fontSize: 20, color: c.soft, lineHeight: 1.35 }}>
-              每讀一個字，就把「到目前為止的理解」寫進一張固定大小的便條，交給下一步，<b style={{ color: c.text }}>靠前一步的便條來預測下一個字</b>。
-            </div>
-            <div style={{ fontSize: 22, border: `1.5px solid ${c.line}` }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '110px 1fr', background: c.head, fontWeight: 700, borderBottom: `2px solid ${c.line}` }}>
-                <div style={{ padding: '1px 12px' }}>讀到</div>
-                <div style={{ padding: '1px 12px' }}>便條上還記得的（示意）</div>
+
+          <div style={{ alignSelf: 'center' }}>
+            <div style={{ fontSize: 28, fontWeight: 700 }}>RNN</div>
+            <div style={{ fontSize: 18, color: c.soft, lineHeight: 1.4 }}>循環神經網路：一個字一個字讀，把理解寫進一張便條往後傳</div>
+          </div>
+          <Cell ok={false} k="沒辦法平行" d="每一步都要等前一步的便條寫完，晶片再多也只能排隊，模型很難做大。" />
+          <Cell ok={false} k="隔太遠就記不住" d={<>便條傳了 20 多手，讀到「它」時，前面的「書」早就被擠掉了。</>} />
+          <Specialist
+            title="Google 翻譯（2016）"
+            visual={
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: 15 }}>
+                <span style={{ background: c.stone, border: `1px solid ${c.line}`, borderRadius: 4, padding: '3px 6px' }}>我買了一本書</span>
+                <span style={{ textAlign: 'center', color: c.muted }}>↓</span>
+                <span style={{ background: '#EAF5F7', border: `1px solid ${c.lagunita}`, borderRadius: 4, padding: '3px 6px' }}>I bought a book</span>
               </div>
-              {notes.map(([w, n], i) => (
-                <div key={w} style={{ display: 'grid', gridTemplateColumns: '110px 1fr', borderTop: i ? `1px solid ${c.line}` : 'none', background: w === '它' ? '#FFF6F1' : 'transparent' }}>
-                  <div style={{ padding: '1px 12px', fontWeight: 700, color: w === '它' ? c.cardinal : c.text }}>{w}</div>
-                  <div style={{ padding: '1px 12px' }}>
-                    <span style={{ background: '#FFF4C2', border: '1px solid #E5C75A', padding: '0 8px', borderRadius: 3 }}>{n}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: 20, lineHeight: 1.35 }}>
-              <div><b style={{ color: c.cardinal }}>問題一：隔太遠就記不住。</b>便條傳了 20 多手，讀到「它」時，「書」早就被擠掉了。</div>
-              <div><b style={{ color: c.cardinal }}>問題二：沒辦法平行。</b>每一步都要等前一步的便條寫完，晶片再多也只能排隊，模型很難做大。</div>
-            </div>
-          </Card>
-          <Card style={{ padding: '10px 20px', display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <div style={{ fontSize: 25, fontWeight: 700 }}>CNN（卷積神經網路）：拿放大鏡看相鄰幾個字</div>
-            <div style={{ fontSize: 20, color: c.soft, lineHeight: 1.35 }}>
-              原本用在看圖片。用在文字時，一次只看<b style={{ color: c.text }}>旁邊幾個字</b>，整句切成很多小段同時看，再一層層往上疊。
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              {[
-                ['第 1 層', '一次看 3 個字', ['買了一本書', '一本書，上午', '圖書館，然後']],
-                ['第 2 層', '看得到 5 個字', ['我今天買了一本書，', '…，上午去了趟圖書館']],
-                ['第 N 層', '才連到「書」和「它」', ['書 …………（隔 20 多字）………… 它']],
-              ].map(([k, d, wins]) => (
-                <div key={k as string} style={{ display: 'grid', gridTemplateColumns: '150px 1fr', alignItems: 'center', gap: 10 }}>
-                  <div>
-                    <div style={{ fontSize: 21, fontWeight: 700 }}>{k}</div>
-                    <div style={{ fontSize: 17, color: c.muted }}>{d}</div>
-                  </div>
-                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                    {(wins as string[]).map((w) => (
-                      <span key={w} style={{ fontSize: 20, padding: '3px 10px', border: `2px solid ${c.lagunita}`, borderRadius: 6, background: '#EAF5F7', whiteSpace: 'nowrap' }}>{w}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: 20, lineHeight: 1.35 }}>
-              <div><b style={{ color: c.lagunita }}>優點：能平行。</b>每一小段都可以同時算，比 RNN 快。</div>
-              <div><b style={{ color: c.cardinal }}>問題：遠的字還是難連。</b>一層只看得到鄰居，「書」和「它」要疊很多層、一層層轉手才碰得到。</div>
-            </div>
-          </Card>
+            }
+          >
+            用 RNN 做翻譯，翻得順很多，但<b style={{ color: c.text }}>只會翻譯</b>：要它摘要、回信，得另外訓練一個模型
+          </Specialist>
+
+          <div style={{ alignSelf: 'center' }}>
+            <div style={{ fontSize: 28, fontWeight: 700 }}>CNN</div>
+            <div style={{ fontSize: 18, color: c.soft, lineHeight: 1.4 }}>卷積神經網路：原本用來看圖片，像拿放大鏡一次看相鄰的一小塊</div>
+          </div>
+          <Cell ok k="能平行" d="每一小塊可以同時算，比 RNN 快。" />
+          <Cell ok={false} k="遠的字很難連起來" d={<>一層只看得到鄰居，「書」和「它」隔 20 多個字，要疊很多層才碰得到。</>} />
+          <Specialist
+            title="AlphaGo（2016）"
+            visual={
+              <div style={{ textAlign: 'center' }}>
+                <img src={leeSedol} alt="李世乭，2016" style={{ width: 84, height: 84, borderRadius: '50%', objectFit: 'cover', display: 'block', margin: '0 auto' }} />
+                <div style={{ fontSize: 14, color: c.muted }}>對手：李世乭</div>
+              </div>
+            }
+          >
+            用 CNN 把棋盤當圖片看，4 比 1 贏李世乭，但<b style={{ color: c.text }}>只會下圍棋</b>：換成西洋棋就要重新訓練
+          </Specialist>
         </div>
-        <BlackCard style={{ marginTop: 10 }}>
-          要做出通用的大腦，得同時做到兩件事：<span style={{ color: c.pink }}>字再遠都連得上，又能平行算、把模型做大</span>
+        <div style={{ fontSize: 19, color: c.muted, marginTop: 14, lineHeight: 1.45 }}>
+          例句：「我今天買了一本<b>書</b>，上午去了趟圖書館，然後下午又去咖啡廳，晚上才開始讀<b>它</b>」。AlphaGo 也用了強化學習和搜尋，不只 CNN。2018 年起也有人先用 RNN 讀大量文字再微調（例如 ELMo），但換任務仍要重新微調。
+        </div>
+        <div style={{ flex: 1 }} />
+        <BlackCard>
+          兩個架構都做不到「又大又連得遠」：<span style={{ color: c.pink }}>沒辦法先讀海量文字、也沒辦法靠 prompt 換任務，只好一個任務訓練一個模型</span>
         </BlackCard>
       </Pad>
-      <Footer source={<PaperSrc items={[['Vaswani et al., 2017（論文 Table 1 比較 RNN／CNN／attention）', '1706.03762']]} />} />
+      <Footer source={<span>來源：<a href="https://arxiv.org/abs/1706.03762" style={{ color: c.cardinal, textDecoration: 'underline' }}>Vaswani et al., 2017</a>（Table 1 比較 RNN／CNN／attention）· Google 翻譯：Wu et al., 2016（GNMT）· AlphaGo：Silver et al., 2016 · 照片：LG Electronics，CC BY 2.0</span>} />
     </div>
   );
 };
@@ -1276,7 +1280,7 @@ const Transformer: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST} step={3}>
+      <Pad nav="正文" agenda={HIST} step={2}>
         <Heading size={50}>轉機是 Transformer：一次看完整段文字、能平行訓練，模型才做得大</Heading>
         <div style={{ fontSize: 24, lineHeight: 1.5, marginTop: 8, color: c.soft }}>
           《Attention Is All You Need》，Google，2017。今天的 GPT、Claude、Gemini 都是 Transformer。
@@ -1340,7 +1344,7 @@ Transformer.transition = rise;
 const HistBackground: Page = () => (
   <div style={pageFill}>
     <Styles />
-    <Pad nav="正文" agenda={HIST} step={4}>
+    <Pad nav="正文" agenda={HIST} step={3}>
       <div className="cz-fadeUp">
         <Heading size={50}>模型做大後才看清 LLM 的特性：先發現新能力，再回頭研究為什麼</Heading>
       </div>
@@ -1443,7 +1447,7 @@ const GPT3: Page = () => {
   return (
     <div style={pageFill}>
       <Styles />
-      <Pad nav="正文" agenda={HIST} step={5}>
+      <Pad nav="正文" agenda={HIST} step={4}>
         <Heading size={50}>最關鍵的發現是 in-context learning：GPT-3 給幾個範例就會新任務</Heading>
         <div style={{ fontSize: 24, lineHeight: 1.5, marginTop: 8, color: c.soft }}>
           例子：GPT-3《Language Models are Few-Shot Learners》，OpenAI，2020（1,750 億參數）。模型夠大之後，只要在 prompt 裡給幾個範例，
@@ -3142,7 +3146,6 @@ export default [
   Part0,
   AgentDef,
   OldArch,
-  OldAgents,
   Transformer,
   HistBackground,
   GPT3,

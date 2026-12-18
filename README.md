@@ -19,13 +19,13 @@ https://cs329z-club-slides.vercel.app （Vercel，公開）
 | 路徑 | 內容 |
 |---|---|
 | `slides/<YYYY-MM-DD>-l<NN>-<slug>/index.tsx` | 一場一份簡報，圖放同層 `assets/` |
-| `slides/cs329z-template/` | **範本**：44 頁，用第 1 講當示範內容。新場次從這裡複製 |
+| `slides/cs329z-template/` | **範本**：43 頁，用第 1 講當示範內容。新場次從這裡複製 |
 | `themes/cs329z.md` | 主題：色票、字型、元件，全部取自課程網站的 CSS |
 | `.claude/skills/cs329z-deck/` | 給 Claude Code 的做簡報流程（架構、內容偏好、截圖腳本） |
 
 ## 範本有哪幾種頁
 
-範本 44 頁，第 1 講當示範內容。故事線：只讀每頁標題就能讀成一段話。章節頁左邊是這講大綱，內文頁上方有議程列（`AgendaBar`）。
+範本 43 頁，第 1 講當示範內容。故事線：只讀每頁標題就能讀成一段話。章節頁左邊是這講大綱，內文頁上方有議程列（`AgendaBar`）。
 
 | 段落 | 頁 | 內容 |
 |---|---|---|
