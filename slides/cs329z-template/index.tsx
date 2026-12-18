@@ -1519,7 +1519,7 @@ const GPT3: Page = () => {
           </div>
         </div>
         <BlackCard style={{ marginTop: 16 }}>
-          示範「答案」，模型就學得會。<span style={{ color: c.pink }}>那如果示範的是「推理過程」呢？</span>
+          大腦變通才了，但只會回答還不是 agent：<span style={{ color: c.pink }}>還要會想（決定下一步）、會做（真的動手）</span>
         </BlackCard>
       </Pad>
       <Footer source={<PaperSrc items={[['Brown et al., 2020（GPT-3）', '2005.14165']]} p={23} />} />
@@ -3041,7 +3041,7 @@ const DQ1: Page = () => (
       ],
       [
         '你工作上用的 AI 工具，停在三代的哪一代？你讓它自己動手到哪一步？',
-        ['只給建議、幫你寫但你按下去、還是自己跑指令看結果再改（第 20 頁）？', '哪一步你還不敢交給它？是怕它做錯，還是出錯了不好查？'],
+        ['只給建議、幫你寫但你按下去、還是自己跑指令看結果再改（第 19 頁）？', '哪一步你還不敢交給它？是怕它做錯，還是出錯了不好查？'],
       ],
     ]}
   />
@@ -3061,7 +3061,7 @@ const DQ2: Page = () => (
         ['想想 OpenClaw：「動手前先問我」被壓縮掉了', '哪些要寫進 system prompt？哪些要用程式碼強制擋下？'],
       ],
     ]}
-    source={<Src p={45} extra="OpenClaw 事故見第 28 頁" />}
+    source={<Src p={45} extra="OpenClaw 事故見第 24 頁" />}
   />
 );
 DQ2.transition = rise;
@@ -3147,7 +3147,6 @@ export default [
   Transformer,
   HistBackground,
   GPT3,
-  HistTurn,
   CoT,
   ActLine,
   ReActLoop,
