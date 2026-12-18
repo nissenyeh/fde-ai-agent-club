@@ -1253,7 +1253,7 @@ const HistBackground: Page = () => (
       </div>
       <div style={{ flex: 1 }} />
       <BlackCard style={{ fontSize: 28 }}>
-        接下來的 in-context learning、CoT、ReAct，都是在大模型上先試出來、再回頭解釋的，而且兩個都<span style={{ color: c.pink }}>只改 prompt，沒有改模型</span>
+        接下來的 in-context learning、CoT、ReAct，都是在大模型上先試出來、再回頭解釋的，而且都<span style={{ color: c.pink }}>只改 prompt，沒有改模型</span>
       </BlackCard>
     </Pad>
     <Footer source={<PaperSrc items={[['Kaplan et al., 2020（Scaling Laws）', '2001.08361'], ['Wei et al., 2022（湧現能力）', '2206.07682'], ['Wei et al., 2022（CoT）', '2201.11903'], ['Yao et al., 2022（ReAct）', '2210.03629']]} />} />
