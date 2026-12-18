@@ -3068,13 +3068,25 @@ DQ1.transition = rise;
 //     ];
 
 const DQ2: Page = () => {
-  const rows: [string, string, string, boolean][] = [
-    ['LLM 核心', '模型本身，呼叫 API 就有', '選模型、定成本和速度的預算；換模型時重測一遍', false],
-    ['規劃推理', '迴圈多半現成：API 內建工具呼叫，agent SDK、框架有寫好的迴圈；「先想再做」也內建在模型裡', '哪些步驟寫死、哪些交給模型；什麼時候該停（最多幾輪、花多少錢）；寫 system prompt', false],
-    ['記憶', '框架會自動壓縮太長的對話，也有現成的記憶工具', '要存什麼；哪些規則絕不能被壓縮掉；公司資料怎麼查（RAG）', true],
-    ['工具', '通用工具內建：搜尋、跑程式、讀寫檔案', '接自家系統的工具或 MCP server；說明怎麼寫、回傳什麼、出錯回什麼', true],
-    ['外部環境', '平台提供沙盒等基本元件', '權限給多大、高風險動作要不要人先按同意、帳密怎麼管', true],
+  // 邊界依課程：第 5 講 p80–81（harness 決定的五件事）、第 7 講 p17（工作記憶＝context window）、
+  // 第 4 講（Toolformer／Gorilla 把用工具訓練進模型）、第 2 講 p144（推理量是訓練出來的）
+  const rows: [string, string[], string[], boolean][] = [
+    ['LLM 核心', ['預訓練學到的知識', '聽懂指令、看範例學新任務', 'context window 能放多少'], ['選哪個模型、什麼時候換', '輸出長度、隨機程度、失敗重試'], false],
+    ['規劃推理', ['先想再答（推理模型是訓練出來的）', '看完結果，決定下一步做什麼'], ['迴圈何時停：最多幾輪、多久、花多少錢', '哪些步驟用程式碼寫死（workflow）', 'system prompt 怎麼寫'], false],
+    ['記憶', ['只記得訓練學到的、和這次 prompt 裡看得到的', '不會記得上一次呼叫'], ['每次把哪些歷史放回 prompt', '太長時壓縮、或遮掉舊的工具輸出', '長期記憶存哪、怎麼取回（RAG）'], true],
+    ['工具', ['挑哪個工具、填參數（訓練學會的）', '模型只送出「請求」，自己不會執行'], ['給哪些工具、說明和格式怎麼寫', '執行前檢查參數，真的去執行', '結果怎麼放回 prompt、出錯回什麼'], true],
+    ['外部環境', ['沒有：模型碰不到外界，只能透過工具'], ['在哪裡跑：沙盒、持續開著的終端機', '權限多大、哪些動作要人先同意', '帳密怎麼管'], true],
   ];
+  const Bullets = ({ items, color }: { items: string[]; color: string }) => (
+    <div style={{ padding: '7px 14px', lineHeight: 1.38, color, display: 'flex', flexDirection: 'column', gap: 2 }}>
+      {items.map((x) => (
+        <div key={x} style={{ display: 'grid', gridTemplateColumns: '18px 1fr' }}>
+          <span style={{ color: c.cardinal, fontWeight: 700 }}>•</span>
+          <span>{x}</span>
+        </div>
+      ))}
+    </div>
+  );
   return (
     <div style={pageFill}>
       <Styles />
@@ -3082,45 +3094,42 @@ const DQ2: Page = () => {
         <div className="cz-fadeUp">
           <DqTag>討論 · 第 2 段 Agent 的組成</DqTag>
         </div>
-        <div style={{ fontSize: 24, color: c.soft, marginTop: 14 }}>先看：每個零件，現在哪些有現成的、哪些要工程師自己做</div>
-        <div style={{ marginTop: 10, fontSize: 23, border: `1.5px solid ${c.line}` }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr 1.15fr', background: c.head, fontWeight: 700, borderBottom: `2px solid ${c.line}` }}>
-            {['零件', '現成的有什麼', '工程師自己要做的'].map((h) => (
-              <div key={h} style={{ padding: '8px 14px' }}>{h}</div>
-            ))}
+        <div style={{ fontSize: 23, color: c.soft, marginTop: 8 }}>
+          先看：每個零件，哪些是<b style={{ color: c.text }}>模型本身就會的</b>（訓練進去的），哪些是 <b style={{ color: c.cardinal }}>harness 可以設計的</b>（包在模型外面的程式）
+        </div>
+        <div style={{ marginTop: 8, fontSize: 20, border: `1.5px solid ${c.line}` }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '140px 1fr 1.15fr', background: c.head, fontWeight: 700, borderBottom: `2px solid ${c.line}`, fontSize: 21 }}>
+            <div style={{ padding: '6px 14px' }}>零件</div>
+            <div style={{ padding: '6px 14px' }}>模型本身就會的</div>
+            <div style={{ padding: '6px 14px', color: c.cardinal }}>harness 可以設計的</div>
           </div>
-          {rows.map(([k, ready, own, focus], i) => (
-            <div key={k} style={{ display: 'grid', gridTemplateColumns: '150px 1fr 1.15fr', borderTop: i ? `1px solid ${c.line}` : 'none', alignItems: 'center', background: focus ? '#FFF6F1' : 'transparent' }}>
-              <div style={{ padding: '8px 14px', fontWeight: 700, fontSize: 24, color: focus ? c.cardinal : c.text }}>{k}</div>
-              <div style={{ padding: '11px 14px', lineHeight: 1.4, color: c.soft }}>{ready}</div>
-              <div style={{ padding: '11px 14px', lineHeight: 1.4 }}>{own}</div>
+          {rows.map(([k, model, harness, focus], i) => (
+            <div key={k} style={{ display: 'grid', gridTemplateColumns: '140px 1fr 1.15fr', borderTop: i ? `1px solid ${c.line}` : 'none', alignItems: 'center', background: focus ? '#FFF6F1' : 'transparent' }}>
+              <div style={{ padding: '6px 14px', fontWeight: 700, fontSize: 23, color: focus ? c.cardinal : c.text }}>{k}</div>
+              <Bullets items={model} color={c.soft} />
+              <Bullets items={harness} color={c.text} />
             </div>
           ))}
         </div>
-        <div style={{ fontSize: 18, color: c.muted, marginTop: 6 }}>表格為讀書會整理（課程沒有逐列講）；淡紅底三列是這題的重點</div>
-        <StoneCard style={{ marginTop: 22, padding: '26px 32px', borderLeft: `14px solid ${c.cardinal}` }}>
-          <div style={{ display: 'flex', gap: 22, alignItems: 'flex-start' }}>
-            <Num n={1} size={56} />
+        <div style={{ fontSize: 17, color: c.muted, marginTop: 4 }}>
+          邊界依第 5 講 p80–81、第 7 講 p17、第 4 講（Toolformer、Gorilla）、第 2 講 p144 整理；淡紅底三列是這題的重點
+        </div>
+        <StoneCard style={{ marginTop: 10, padding: '16px 28px', borderLeft: `14px solid ${c.cardinal}` }}>
+          <div style={{ display: 'flex', gap: 20, alignItems: 'flex-start' }}>
+            <Num n={1} size={50} />
             <div style={{ flex: 1 }}>
-              <p style={{ fontSize: 38, fontWeight: 700, lineHeight: 1.35, margin: 0 }}>
+              <p style={{ fontSize: 34, fontWeight: 700, lineHeight: 1.3, margin: 0 }}>
                 除了 LLM 核心、規劃推理，你會自己設計記憶、工具、環境相關的 harness 嗎？
               </p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 10 }}>
-                {[
-                  '例如：自己決定哪些規則每次都要帶上、自己寫接公司系統的工具、自己設權限和確認流程',
-                  '還是直接用現成產品（Claude Code、Cursor）的預設就好？哪一塊你覺得預設不夠用？',
-                ].map((h) => (
-                  <div key={h} style={{ display: 'grid', gridTemplateColumns: '34px 1fr', fontSize: 25, lineHeight: 1.45, color: c.soft }}>
-                    <span style={{ color: c.cardinal, fontWeight: 700 }}>→</span>
-                    <span>{h}</span>
-                  </div>
-                ))}
+              <div style={{ display: 'grid', gridTemplateColumns: '30px 1fr', fontSize: 22, lineHeight: 1.45, color: c.soft, marginTop: 6 }}>
+                <span style={{ color: c.cardinal, fontWeight: 700 }}>→</span>
+                <span>還是直接用現成產品（Claude Code、Cursor）的預設？哪一塊你覺得預設不夠用？</span>
               </div>
             </div>
           </div>
         </StoneCard>
       </Pad>
-      <Footer source={<span>Harness＝包在模型外面、負責迴圈、記憶、工具、權限的那層程式 · 零件見第 23–26 頁</span>} />
+      <Footer source={<span>Harness＝包在模型外面、讓模型能當 agent 的那層程式（第 10 講 p42 的定義）· 零件見第 23–26 頁</span>} />
     </div>
   );
 };
