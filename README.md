@@ -41,7 +41,7 @@ npx open-slide build   # 輸出到 dist/
 3. 在這個資料夾打開 Claude Code，跟它說「我要 host ○○模組的讀書會簡報」。
    `.claude/skills/agent-club-deck/` 這個 skill 會自動載入，裡面寫好了故事線、頁型、討論題的做法。
 4. 素材先到模組地圖站挑：https://agent-club-modules.vercel.app
-5. 做好的簡報放在 `slides/<日期>-<主題>/`，開新 branch 推上來就好。
+5. 做好的簡報放在 `slides/<日期>-<主題>/`，fork 這個 repo 後開 PR 回來就好。
 
 ## 結構
 

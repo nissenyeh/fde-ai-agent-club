@@ -915,7 +915,7 @@ const HostHow: Page = () => (
             ]}
           />
           <StoneCard style={{ padding: '20px 24px', fontSize: 25, lineHeight: 1.6 }}>
-            <b style={{ color: c.cardinal }}>prompt 裡寫清楚三件事：</b>哪個模組、主要素材（Stanford 或 CMU 哪一講）、要加的補充素材。做好的簡報開新 branch 推上去。
+            <b style={{ color: c.cardinal }}>prompt 裡寫清楚三件事：</b>哪個模組、主要素材（Stanford 或 CMU 哪一講）、要加的補充素材。做好的簡報 fork 這個 repo、開 PR 回來。
           </StoneCard>
         </div>
       </div>
