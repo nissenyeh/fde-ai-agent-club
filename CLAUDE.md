@@ -1,4 +1,4 @@
-# Agent 讀書會 repo
+# FDE & AI agent 讀書會 repo
 
 做或改讀書會簡報時，先讀 `.claude/skills/agent-club-deck/SKILL.md`（流程、整份架構、內容偏好）和 `themes/cs329z.md`（視覺規格）。
 

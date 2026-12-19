@@ -1,16 +1,16 @@
 ---
 name: agent-club-deck
 description: |
-  「Agent 讀書會簡報」——做或改 Agent 讀書會的每場簡報。讀書會一次讀一個主題（模組），
+  「FDE & AI agent 讀書會簡報」——做或改 FDE & AI agent 讀書會的每場簡報。讀書會一次讀一個主題（模組），
   主要素材從 Stanford CS329Z 或 CMU 11-768 挑，模組清單在 https://agent-club-modules.vercel.app 。
   open-slide 網頁簡報，放在這個 repo 的 `slides/<日期>-<slug>/index.tsx`，從 `slides/cs329z-template/` 複製；
   素材是 Stanford CS329Z 和 CMU 11-768 兩門課；視覺沿用 CS329Z 課程網站的配色（Cardinal 紅導覽列、白底、石色區塊、Source Sans Pro），
-  但品牌一律寫「Agent 讀書會」，提到素材時兩門課都要寫，不要只寫 Stanford。
-  觸發詞：「讀書會簡報」「Agent 讀書會簡報」「CS329Z 簡報」「做○○模組的簡報」「我要 host 下一場」
+  但品牌一律寫「FDE & AI agent 讀書會」，提到素材時兩門課都要寫，不要只寫 Stanford。
+  觸發詞：「讀書會簡報」「FDE & AI agent 讀書會簡報」「CS329Z 簡報」「做○○模組的簡報」「我要 host 下一場」
   「幫我加一頁」「這頁視覺化」「幫我出討論題」。
 ---
 
-# Agent 讀書會簡報
+# FDE & AI agent 讀書會簡報
 
 讀書會由成員輪流 host，一次一個模組（例如工具呼叫、記憶與技能、評估與基準）。
 host 從模組地圖站挑主要素材（CS329Z 或 CMU），其他補充（論文、文章、實作）要事先丟給大家讀。
@@ -95,7 +95,7 @@ host 從模組地圖站挑主要素材（CS329Z 或 CMU），其他補充（論�
 - **頁尾來源用 `CmuSrc`：** `<CmuSrc date="8/27" title="Tool Use" pdf="https://www.cmu-agents.com/slides/lecture-02-tool-use.pdf" p={14} />`；CS329Z 的用 `Src`。兩門課都引用時，兩個都放。
 - **檔頭 `LECTURE`：** 照主要素材填；CMU 的講次用日期（例如 `8/27`），投影片網址填 CMU 的 PDF。
 - **開場兩頁：** 「課程地圖」改放模組地圖（今天這個模組標紅），「今天讀什麼」列這場的主要素材、補充素材、建議先讀的經典論文（`modules/papers.py`）。
-- **品牌：** 導覽列、頁尾、封面寫「Agent 讀書會 · Stanford CS329Z × CMU 11-768」，不要只寫 Stanford。
+- **品牌：** 導覽列、頁尾、封面寫「FDE & AI agent 讀書會 · Stanford CS329Z × CMU 11-768」，不要只寫 Stanford。
 
 ## 6. 元件（都在範本 `index.tsx`）
 

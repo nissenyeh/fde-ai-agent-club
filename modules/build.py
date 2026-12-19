@@ -1,4 +1,4 @@
-"""Agent 讀書會模組地圖：一次一個主題，左＝模組，中＝CS329Z＋bohr wiki，右＝CMU 11-768。
+"""FDE & AI agent 讀書會模組地圖：一次一個主題，左＝模組，中＝CS329Z＋bohr wiki，右＝CMU 11-768。
 
 資料：
 - cs329z_data/：CS329Z 課表、bohr wiki 索引、每講單元、中文標題（從 CS329Z 課綱站複製）
@@ -166,7 +166,7 @@ def units_cmu(pfx):
 
 def make_prompt(title, q, csn, cmup, plist):
     L = []
-    L.append('你是我的讀書夥伴，陪我準備 Agent 讀書會。請全程用繁體中文和我對話，技術名詞保留英文。')
+    L.append('你是我的讀書夥伴，陪我準備 FDE & AI agent 讀書會。請全程用繁體中文和我對話，技術名詞保留英文。')
     L.append('')
     L.append(f'【這次的模組】{title}')
     L.append(f'要討論的問題：{q}')

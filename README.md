@@ -1,6 +1,6 @@
-# Agent 讀書會
+# FDE & AI agent 讀書會
 
-Agent 讀書會一次讀一個主題（模組），素材來自 Stanford CS329Z、CMU 11-768 和經典論文。這個 repo 放每場的 open-slide 網頁簡報、做簡報用的 Claude skill，以及模組地圖網站。
+FDE & AI agent 讀書會一次讀一個主題（模組），素材來自 Stanford CS329Z、CMU 11-768 和經典論文。這個 repo 放每場的 open-slide 網頁簡報、做簡報用的 Claude skill，以及模組地圖網站。
 
 ## 教材
 

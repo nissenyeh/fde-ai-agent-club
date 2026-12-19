@@ -150,7 +150,7 @@ const NavBar = ({ active }: { active?: Nav }) => (
       zIndex: 3,
     }}
   >
-    <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: '0.02em' }}>Agent 讀書會</span>
+    <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: '0.02em' }}>FDE & AI agent 讀書會</span>
     <span style={{ fontSize: 22, marginLeft: 22, opacity: 0.8 }}>
       第 {LECTURE.n} 講 · {LECTURE.zh}
     </span>
@@ -395,7 +395,7 @@ const Footer = ({ source, light = false }: { source?: React.ReactNode; light?: b
       }}
     >
       <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-        {source ?? `Agent 讀書會 · 素材：Stanford CS329Z × CMU 11-768`}
+        {source ?? `FDE & AI agent 讀書會 · 素材：Stanford CS329Z × CMU 11-768`}
       </span>
       <span style={{ fontWeight: 600, letterSpacing: '0.08em', fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}>
         {String(current).padStart(2, '0')} / {String(total).padStart(2, '0')}
@@ -480,7 +480,7 @@ const Cover: Page = () => (
     <BigWordmark />
     <div style={{ position: 'absolute', left: 140, top: 0, bottom: 0, width: 1400, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
       <div className="cz-fadeUp" style={{ fontSize: 30, fontWeight: 600, color: c.pink, letterSpacing: '0.04em' }}>
-        Agent 讀書會 · Stanford CS329Z × CMU 11-768
+        FDE & AI agent 讀書會 · Stanford CS329Z × CMU 11-768
       </div>
       <h1 className="cz-fadeUp" style={{ fontSize: 104, fontWeight: 700, lineHeight: 1.15, margin: '24px 0 0', animationDelay: '0.12s' }}>
         Agent 是什麼？
@@ -3484,7 +3484,7 @@ const Close: Page = () => (
 Close.transition = rise;
 
 export const meta: SlideMeta = {
-  title: 'Agent 讀書會 · 範本（第 1 場：CS329Z 第 1 講）',
+  title: 'FDE & AI agent 讀書會 · 範本（第 1 場：CS329Z 第 1 講）',
   theme: 'cs329z',
   createdAt: '2026-12-17T00:00:00.000Z',
 };
