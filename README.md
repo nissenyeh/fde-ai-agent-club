@@ -53,7 +53,7 @@ https://cs329z-club-slides.vercel.app （Vercel，公開）
 
 - **模組地圖站**（每個模組的 CS329Z、CMU 對應講次、經典論文、讀書 prompt）：https://agent-club-modules.vercel.app
 - **Stanford CS329Z《Engineering AI Agents》**：https://cs329z.stanford.edu ，投影片 `https://web.stanford.edu/class/cs329z/slides/lectureNN.pdf`
-- **bohr wiki**（CS329Z 社群導讀＋實務 field notes）：https://github.com/bohr109/cs329z-learning-notes
+  - bohr wiki（CS329Z 的社群導讀＋實務 field notes）：https://github.com/bohr109/cs329z-learning-notes
 - **CMU 11-768《AI Agents》**：https://www.cmu-agents.com/#/schedule （投影片、錄影、指定閱讀）
 - **經典論文**：每個模組 1–3 篇，Semantic Scholar 引用數約 2,000 以上，另加業界常引用的 Anthropic 工程文章，清單在 `modules/papers.py`
 
