@@ -1,63 +1,91 @@
 ---
 name: cs329z-deck
 description: |
-  「CS329Z 讀書會簡報」——做或改 Stanford CS 329Z（Engineering AI Agents）讀書會的每場簡報。
-  open-slide 網頁簡報，放在這個 repo 的 `slides/<日期>-l<NN>-<slug>/index.tsx`，從 `slides/cs329z-template/` 複製；
-  視覺照課程網站（Cardinal 紅導覽列、白底、石色區塊、Source Sans Pro），架構照 Biz Sense 讀書會（暖身 → 講次介紹 → 正文 → 實務 → 討論）。
-  觸發詞：「CS329Z 簡報」「Agent 讀書會簡報」「做第 N 講的簡報」「讀書會下一場」「幫我加一頁」「這頁視覺化」。
+  「Agent 讀書會簡報」——做或改 Agent 讀書會的每場簡報。讀書會一次讀一個主題（模組），
+  主要素材從 Stanford CS329Z 或 CMU 11-768 挑，模組清單在 https://agent-club-modules.vercel.app 。
+  open-slide 網頁簡報，放在這個 repo 的 `slides/<日期>-<slug>/index.tsx`，從 `slides/cs329z-template/` 複製；
+  視覺照 CS329Z 課程網站（Cardinal 紅導覽列、白底、石色區塊、Source Sans Pro）。
+  觸發詞：「讀書會簡報」「Agent 讀書會簡報」「CS329Z 簡報」「做○○模組的簡報」「我要 host 下一場」
+  「幫我加一頁」「這頁視覺化」「幫我出討論題」。
 ---
 
-# CS329Z 讀書會簡報
+# Agent 讀書會簡報
 
-主幹教材是 CS 329Z 的課堂投影片與影片；社群筆記 `bohr109/cs329z-learning-notes` 補兩樣東西：
-每講的導讀（`lectures/`），以及別人在真實專案踩過的實務案例（`field-notes/`）。
+讀書會由成員輪流 host，一次一個模組（例如工具呼叫、記憶與技能、評估與基準）。
+host 從模組地圖站挑主要素材（CS329Z 或 CMU），其他補充（論文、文章、實作）要事先丟給大家讀。
+範本 `slides/cs329z-template/` 是第一場（CS329Z 第 1 講〈Agent 是什麼〉）的完整簡報，所有頁型和元件都在裡面。
+
+下文的「host」指正在請 Claude 做簡報的那位成員；有疑問就問他。
 
 ## 0. 環境
 
-- 新簡報：複製 `slides/cs329z-template/` → `slides/<YYYY-MM-DD>-l<NN>-<slug>/`。改檔頭 `LECTURE`（講次、英文標題、中文短名、網站上的 theme label、日期、投影片網址），
-  再改頁面、改檔尾 `export default`。用不到的範本頁直接刪，不要留著空殼。
+- **開新簡報：** 複製 `slides/cs329z-template/` → `slides/<YYYY-MM-DD>-<slug>/`。
+  改檔頭 `LECTURE`（講次、標題、中文短名、日期、投影片網址），改 `OUTLINE`（這場的段落大綱），
+  再改頁面和檔尾 `export default [...]`。用不到的範本頁直接從 export 清單拿掉。
 - `npm install` → `npx open-slide build` → `dist/`；`npm run dev` 本機預覽。
-- 截圖：`NODE_PATH=$(npm root -g) node .claude/skills/cs329z-deck/scripts/shot.cjs ./dist /tmp/x <slide-id> 1 2 3`（1920×1080 播放模式）。
-  每改一頁就看圖：字有沒有斷得很醜、頁尾上方是不是空一大片（超過約 150px 就放大字或圖）、有沒有超出頁面。
-- 課堂投影片轉圖：`pdftoppm -f N -l N -r 120 -jpeg -singlefile lectureNN.pdf assets/lNN-pN`；只要圖表時用 Pillow 裁切。
-- 部署（Vercel，公開）：
-  ```bash
-  cd dist && echo '{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}' > vercel.json \
-    && rm -rf .vercel && vercel link --yes --project cs329z-club-slides >/dev/null && vercel deploy --yes
-  ```
-  正式網址 `https://cs329z-club-slides.vercel.app`（公開，2026-12-17 主持人同意；專案已關掉 Vercel 登入保護）：`vercel deploy --prod --yes`。
-  給網址一律帶頁碼：`…/s/<slide-id>?p=N`。
+- **截圖檢查（每改一頁都要）：** `NODE_PATH=$(npm root -g) node .claude/skills/cs329z-deck/scripts/shot.cjs ./dist /tmp/x <slide-id> 1 2 3`（1920×1080）。
+  看三件事：字有沒有斷得很醜（標題最後一行只剩一兩個字就縮短）、頁尾上方是不是空一大片、有沒有超出頁面或被底部的卡片蓋住。
+- **課程投影片轉圖：** `pdftoppm -f N -l N -r 120 -jpeg -singlefile lecture.pdf assets/<名稱>`；只要圖表時用 Pillow 裁切。
+- **部署：** 用自己的 Vercel 帳號部署 `dist/`（`vercel.json` 要加 SPA rewrite：`{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}`），給網址帶頁碼：`…/s/<slide-id>?p=N`。
+  頁碼一變動，簡報裡寫死的「第 N 頁」都要重查一次。
 
-## 1. 每場架構
+## 1. 先在對話裡定故事線，再做投影片
+
+**只讀每頁標題，就要能讀成一段話。** 這是這份簡報最重要的規則。
+
+1. 先讀完素材（投影片、bohr wiki 導讀、CMU 指定閱讀），在對話裡用文字列出每頁標題，host 說 OK 才動手。
+2. 標題要接住上一頁：用「但」「轉機是」「於是」「做大後」這類連接，不要變成一串名詞。
+3. **主角是 agent**，不是模型或論文。每一頁都要回答「這讓 agent 多了什麼／壞在哪」。
+   論文、產品是例子，放內文或副標，不當標題的主詞。
+4. 段落用 `OutlineDivider`（章節頁）：左邊是這場的大綱（`OUTLINE`），目前這段標亮；右邊是這段的故事線，用「主題：一句話」的短句。
+5. 一段超過三頁，內文頁上方加 `AgendaBar`（`<Pad agenda={X} step={N}>`），讓大家知道現在講到哪。
+
+## 2. 給工程師的深度
+
+判斷原則：**會影響你怎麼設計、怎麼除錯的，要懂；只跟模型怎麼訓練出來有關的，知道名字就好。**
+檢驗：聽完後能不能回答「agent 壞了，是哪個零件壞的、我該改哪裡」。
+
+- 模型內部原理（attention 的數學、CoT 為什麼有效）縮成一行補充，不單獨一頁。
+- 抽象機制要用大家做過的事比喻：RNN＝閉書考靠一張便條、attention＝開書考翻回原文打分數。
+- 課程沒講、但不懂會看不懂的觀念可以補（例如「每次呼叫模型都是全新的」），頁面上標「讀書會補充」。
+- 「模型本身就會的」和「harness 可以設計的」要分清楚；工具呼叫是模型送出請求、harness 執行。
+
+## 3. 每場架構
 
 | 段落 | 頁 | 重點 |
 |---|---|---|
-| 開場 | 封面 | 不寫日期（分組不同天），寫「第 N 講」；標題講這講的核心主張 |
-| 開場 | 課程地圖 | 整學期課表按網站主題分組，今天那講自動標紅（照 `LECTURE.n`）；不用改，只在課表變動時改 `TERM` |
-| 開場 | bohr wiki 介紹 | 每期第一場才放；數字（講數、篇數、star、貢獻者）每期重數一次，截圖用 Playwright 重拍 |
-| 開場 | 今天讀什麼 | 照課程網站 Schedule 表格：今天那列石色底＋左紅條，之後的講次灰字 |
-| 暖身 | 討論頁 | 只放主持人給的題目；兩個候選就都放 |
-| 講次介紹 | 原投影片封面＋講者大頭照＋「這講在講什麼」4–6 點 | 每點標「細讀／只看時間軸／只讀結論」 |
-| 正文 | 每個 Part 一張 `SectionDivider`，接概念頁 | 見第 2 節 |
-| 實務 | field note 一頁：改之前 → 改之後＋帶走的問題 | 從 `field-notes/` 挑跟這講有關的，頁尾寫檔名和作者 |
-| 討論 | `Discuss` 頁，每 Part 一題 | 題目要能連到成員自己的工作 |
-| 收尾 | 下次讀什麼 | 附課綱地圖站的讀書 prompt |
+| 開場 | 封面 → 今日目的 → 參與者（自我介紹）→ 課程地圖／素材介紹 → 今天讀什麼 → 暖身 | 暖身一題就好，從大家的工作出發 |
+| 講次介紹 | 原投影片封面＋講者＋這場大綱（`OUTLINE`） | 每段標「細讀／只讀結論」 |
+| 正文 | 每段一張 `OutlineDivider`，接內文頁 | 見第 1、2 節 |
+| 討論 | **每段結尾一頁** `DiscussSet`（1–2 題，各附 2–3 個提示） | 題目要接這段剛講完的內容，問工作上用得上的事 |
+| 收尾 | 讀書會回饋 → 接下來要決定的事 → 下次讀什麼 | |
 
-## 2. 內容偏好
+討論題規則：
+- 問大家自己的工作經驗（「你用的工具停在哪一代」「哪個零件最常出問題」），不問「對產業有什麼影響」這種太廣的題目。
+- 題目要放在剛講完相關內容的那一段；提到前面某頁時寫頁碼。
+- 需要的話，在題目上方放一張對照表（例如「模型本身就會的 vs harness 可以設計的」），讓大家有東西可以指著講。
 
-- **標題要具體**：直接講主張（「Workflow 和 Agent 差在：步驟由誰決定」），不寫口號。
-- **一律視覺化**：條列改成流程、對照、格子、架構圖。課堂投影片已經有的圖，**先放原圖**（縮圖或裁切），旁邊再畫大字版。
+## 4. 內容偏好
+
+- **標題要具體**：直接講主張，不寫口號；不寫「不是 X 而是 Y」。
+- **一律視覺化**：條列改成流程、對照、格子、架構圖。課程投影片已經有的圖，**先放原圖**，旁邊再畫大字版。
 - **原文要留**：引述、定義放 `Quote`（英文原句＋中譯）。
-- **專有名詞第一次出現**用 `Term`：英文名＋一句白話（可以加比喻）。
-- **數字**：照投影片或原論文，標頁碼；從圖上讀的數字要寫「約」，p 值照抄。
+- **專有名詞第一次出現**用 `Term`：英文名＋一句白話。
+- **數字照原文**，標頁碼；跟原稿不一樣時（例如百分比 vs 百分點）要在對話裡說明。示意例子標「示意，不是論文原題」。
 - **不劇透下一頁**；過場話放講者備註。
 - **紅色要有意義**：只給今天、主角、要判斷的步驟；平行項目同色。
-- 來源一律寫在頁尾：`來源：CS329Z 第 N 講投影片 pXX · 原始投影片`（連結帶 `#page=XX`）。
-- 字級：1920 寬畫布上 ≥ 20px，內文 24–32px。
+- **來源寫在頁尾**：課程投影片標頁碼（連結帶 `#page=XX`）、論文附 arXiv 連結、讀書會自己整理的要標「讀書會整理」。
+- 字級：1920 寬畫布上 ≥ 18px，內文 22–30px。
 
-## 3. 視覺規格
+## 5. 素材從哪裡找
 
-見 `themes/cs329z.md`。元件都在範本 `index.tsx` 裡：
-`NavBar`（頂端紅條，`nav` 指定這頁屬於哪一段）、`AgendaBar`（章節議程列：一個 Part 超過三頁就加，`<Pad agenda={HIST} step={N}>`，章節頁也列出同一份清單，讓大家不迷失故事線）、`ThemeTag`、`Heading`、`Card`、`StoneCard`、`BlackCard`、`Num`、`MatLinks`、`Avatar`、
-`Quote`、`Term`、`Tag`、`DqTag`、`Hint`、`Src`、`Footer`、`SectionDivider`、`Discuss`、`Chip`、`Flow`。
+- **模組地圖：** https://agent-club-modules.vercel.app ，每個模組列出 CS329Z＋bohr wiki、CMU 11-768 的對應講次（拆好段落、附頁碼），以及經典論文，還有一鍵複製的讀書 prompt。
+- **CS329Z 投影片：** `https://web.stanford.edu/class/cs329z/slides/lectureNN.pdf`
+- **bohr wiki：** https://github.com/bohr109/cs329z-learning-notes （`lectures/` 導讀、`concepts/` 概念頁、`field-notes/` 實務案例）
+- **CMU 11-768：** https://www.cmu-agents.com/#/schedule （投影片、錄影、指定閱讀）
+
+## 6. 元件（都在範本 `index.tsx`）
+
+`NavBar`（頂端紅條）、`AgendaBar`、`OutlineDivider`（章節頁）、`ThemeTag`、`Heading`、`Card`、`StoneCard`、`BlackCard`、`Num`、
+`Quote`、`Term`、`Tag`、`DqTag`、`DiscussSet`（每段討論頁）、`Src`／`PaperSrc`（頁尾來源）、`Footer`、`Flow`、`Chip`。
 新頁照範本寫法：`const X: Page = () => …; X.transition = rise;`，再加進檔尾 `export default [...]`。

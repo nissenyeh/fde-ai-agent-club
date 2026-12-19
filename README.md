@@ -14,6 +14,15 @@ npx open-slide build   # 輸出到 dist/
 https://cs329z-club-slides.vercel.app （Vercel，公開）
 範本：`/s/cs329z-template?p=1`
 
+## 給讀書會成員：用 Claude Code 做自己 host 的那場簡報
+
+1. 接受 repo 邀請後 clone 下來：`git clone https://github.com/nissenyeh/cs329z-club-slides.git`
+2. `cd cs329z-club-slides && npm install`
+3. 在這個資料夾打開 Claude Code，跟它說「我要 host ○○模組的讀書會簡報」。
+   `.claude/skills/cs329z-deck/` 這個 skill 會自動載入，裡面寫好了故事線、頁型、討論題的做法。
+4. 素材先到模組地圖站挑：https://agent-club-modules.vercel.app
+5. 做好的簡報放在 `slides/<日期>-<主題>/`，開新 branch 推上來就好。
+
 ## 結構
 
 | 路徑 | 內容 |
