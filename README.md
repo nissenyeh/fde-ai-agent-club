@@ -24,7 +24,7 @@ Agent 讀書會一次讀一個主題（模組），素材來自 Stanford CS329Z�
 
 每多一場就加一列，標題連到那場的簡報；「課程大綱・素材」連到模組地圖站的那個模組（`#m<編號>`），裡面有 CS329Z、CMU 的講次、經典論文和讀書 prompt。第一場的簡報同時是範本，新場次從 `slides/cs329z-template/` 複製；所有簡報都在 https://cs329z-club-slides.vercel.app 。
 
-**主持人指南：** [輪到你 host 時怎麼挑素材、怎麼排一場、怎麼出討論題](https://cs329z-club-slides.vercel.app/s/2026-12-19-host-guide?p=1)，最後兩頁是給學習者和 host 的使用教學。
+**讀書會指南：** [給學習者：讀書會前怎麼準備；給 host：怎麼挑素材、怎麼排一場、怎麼出討論題](https://cs329z-club-slides.vercel.app/s/2026-12-19-host-guide?p=1)，分「給學習者」「給 host」兩段，各附操作教學。
 
 ## 本機預覽簡報
 

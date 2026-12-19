@@ -7,6 +7,7 @@
 """
 import json, html, os, re
 from papers import PAPERS
+from stars import STARS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
@@ -89,20 +90,30 @@ def cs_block(n):
     if os.path.exists(up):
         U = json.load(open(up))
         items = []
-        for u in U['units']:
+        for ui, u in enumerate(U['units']):
             if u['kind'] != 'content':
                 continue
             a, b = u['pages']
+            st = STAR if starred(f'L{n:02d}#{ui}') else ''
             pg = f'<a class="pg" href="{pdf}#page={a}">p.{a}–{b}</a>' if pdf else f'<span class="pg">p.{a}–{b}</span>'
             w = u.get('wiki')
             wl = ''
             if w and main and (w.get('file') in (None, main['path'])):
                 wl = f'<a class="ga" href="{GH}{main["path"]}#{w["anchor"]}">導讀段落</a>'
-            items.append(f'<li><span class="uz">{e(u["zh"])}</span>{pg}{wl}<div class="us">{e(u["slides"])}</div></li>')
+            items.append(f'<li{" class=\"must\"" if st else ""}>{st}<span class="uz">{e(u["zh"])}</span>{pg}{wl}<div class="us">{e(u["slides"])}</div></li>')
         if items:
             wiki += f'<ol class="units">{"".join(items)}</ol>'
     return (f'<div class="src cs"><div class="sh"><span class="no">L{n:02d}</span><span class="st">{e(zt)}</span></div>'
             f'<div class="en">{e(o["title"])}</div><div class="ln">{" · ".join(links)}</div>{wiki}</div>')
+
+
+CUR = {'mod': None}
+
+def starred(key):
+    v = STARS.get(CUR['mod'], [])
+    return v == 'ALL' or key in v
+
+STAR = '<span class="star" title="必講：兩門課都有講，或是必講重點的基礎">★</span>'
 
 def cmu_block(prefix):
     d = cmu(prefix)
@@ -125,11 +136,12 @@ def cmu_block(prefix):
         if os.path.exists(up):
             U = json.load(open(up))
             items = []
-            for u in U['units']:
+            for ui, u in enumerate(U['units']):
                 if u['kind'] != 'content':
                     continue
                 a, b = u['pages']
-                items.append(f'<li><span class="uz">{e(u["zh"])}</span><a class="pg c" href="{e(pdf)}#page={a}">p.{a}–{b}</a><div class="us">{e(u["slides"])}</div></li>')
+                st = STAR if starred(f'{mon(d["date"])}#{ui}') else ''
+                items.append(f'<li{" class=\"must\"" if st else ""}>{st}<span class="uz">{e(u["zh"])}</span><a class="pg c" href="{e(pdf)}#page={a}">p.{a}–{b}</a><div class="us">{e(u["slides"])}</div></li>')
             if items:
                 ref += f'<ol class="units c">{"".join(items)}</ol>'
     return (f'<div class="src cmu"><div class="sh"><span class="no">{mon(d["date"])}</span><span class="st">{e(d["title"])}</span></div>'
@@ -141,7 +153,7 @@ RAW = 'https://raw.githubusercontent.com/bohr109/cs329z-learning-notes/main/'
 
 def units_cs(n):
     up = f'{SY}/units/lecture{n:02d}.json'
-    return [u for u in json.load(open(up))['units'] if u['kind'] == 'content'] if os.path.exists(up) else []
+    return [(i, u) for i, u in enumerate(json.load(open(up))['units']) if u['kind'] == 'content'] if os.path.exists(up) else []
 
 def units_cmu(pfx):
     d = cmu(pfx)
@@ -149,7 +161,7 @@ def units_cmu(pfx):
         return d, None, []
     pdf = d['slides'][0][1]
     up = 'cmu_units/' + pdf.rsplit('/', 1)[1].replace('.pdf', '.json')
-    U = [u for u in json.load(open(up))['units'] if u['kind'] == 'content'] if os.path.exists(up) else []
+    U = [(i, u) for i, u in enumerate(json.load(open(up))['units']) if u['kind'] == 'content'] if os.path.exists(up) else []
     return d, pdf, U
 
 def make_prompt(title, q, csn, cmup, plist):
@@ -170,13 +182,14 @@ def make_prompt(title, q, csn, cmup, plist):
         L.append(f'■ Stanford CS329Z 第 {n} 講〈{ZH[n][0]}〉')
         if pdf: L.append(f'  投影片：{pdf}')
         if main: L.append(f'  bohr wiki 導讀：{RAW}{main}')
-        for u in units_cs(n):
+        for ui, u in units_cs(n):
             k += 1
+            mk = '★' if starred(f'L{n:02d}#{ui}') else ''
             a, b = u['pages']
             w = u.get('wiki')
             hd = re.sub(r'\s*\((PDF )?pages? [^)]*\)\s*$', '', w['heading']).strip() if w else ''
             wl = f'｜導讀〈{hd}〉' if w and (w.get('file') in (None, main)) else ''
-            L.append(f'  {k}. {u["zh"]}｜p.{a}–{b}{wl}')
+            L.append(f'  {k}. {mk}{u["zh"]}｜p.{a}–{b}{wl}')
     for pfx in cmup:
         d, pdf, U = units_cmu(pfx)
         L.append(f'■ CMU 11-768 {mon(d["date"])}〈{d["title"]}〉')
@@ -184,14 +197,17 @@ def make_prompt(title, q, csn, cmup, plist):
         else: L.append('  （這講還沒公開投影片，跳過）')
         if d.get('readings'):
             L.append('  CMU 指定閱讀：' + '、'.join(t for t, u in d['readings']))
-        for u in U:
+        for ui, u in U:
             k += 1
             a, b = u['pages']
-            L.append(f'  {k}. {u["zh"]}｜p.{a}–{b}')
+            mk = '★' if starred(f'{mon(d["date"])}#{ui}') else ''
+            L.append(f'  {k}. {mk}{u["zh"]}｜p.{a}–{b}')
     if plist:
         L.append('■ 可以搭配讀的經典論文和文章（選讀）')
         for t, y, u, pos, kind in plist:
             L.append(f'  - {t}（{y}）：{u}')
+    L.append('')
+    L.append('標 ★ 的單元是必講重點（兩門課都有講，或是必講重點的基礎），請一定要帶到；沒標的時間不夠可以略讀。')
     L.append('')
     if both:
         L.append('【開始前】先問我：這次 host 指定的主要素材是 CS329Z 還是 CMU？我回答之後，只照那一份的單元順序帶讀；另一份只在跟主題直接相關時，拿來對照補充。')
@@ -239,6 +255,7 @@ for pi, (ph, sub, why, mods) in enumerate(PHASES, 1):
     ov_rows = []
     for title, q, csn, cmup in mods:
         k += 1
+        CUR['mod'] = title
         mid = ''.join(cs_block(n) for n in csn) or '<div class="none">CS329Z 沒有專講</div>'
         right = ''.join(cmu_block(p) for p in cmup) or '<div class="none">CMU 沒有專講</div>'
         plist = PAPERS.get(title, [])

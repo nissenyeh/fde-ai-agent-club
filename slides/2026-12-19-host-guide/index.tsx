@@ -12,7 +12,7 @@ import tut2 from './assets/tut-2.jpg';
 const LECTURE = {
   n: 0,
   en: 'Host Guide',
-  zh: '主持人指南',
+  zh: '讀書會指南',
   theme: 'HOST GUIDE',
   date: '2026/12/19',
   slides: 'https://agent-club-modules.vercel.app',
@@ -106,7 +106,7 @@ const rise: SlideTransition = {
 // ── 共用元件 ───────────────────────────────────────────────
 
 // 頂端紅條，對應課程網站的 navbar；active 是這頁所在的段落
-const NAV = ['素材', '比例', '一場怎麼排', '討論題', '檢查清單', '學習者', 'host'] as const;
+const NAV = ['素材', '學習者', '比例', '一場怎麼排', '討論題', '檢查清單', '做簡報'] as const;
 type Nav = (typeof NAV)[number];
 
 const NavBar = ({ active }: { active?: Nav }) => (
@@ -448,7 +448,7 @@ const Discuss = ({ tag, q, hints, source }: { tag: string; q: React.ReactNode; h
   </div>
 );
 
-// ── 主持人指南 ─────────────────────────────────────────────
+// ── 讀書會指南 ─────────────────────────────────────────────
 const MODS = 'https://agent-club-modules.vercel.app';
 
 const Cover: Page = () => (
@@ -460,17 +460,28 @@ const Cover: Page = () => (
         Agent 讀書會 · Stanford CS329Z × CMU 11-768
       </div>
       <h1 className="cz-fadeUp" style={{ fontSize: 104, fontWeight: 700, lineHeight: 1.15, margin: '24px 0 0', animationDelay: '0.12s' }}>
-        主持人指南
+        讀書會指南
       </h1>
       <div className="cz-fadeUp" style={{ width: 120, height: 6, background: c.cardinalHi, margin: '40px 0 30px', animationDelay: '0.22s' }} />
       <div className="cz-fadeUp" style={{ fontSize: 32, lineHeight: 1.7, opacity: 0.9, animationDelay: '0.3s' }}>
-        輪到你 host 一個模組時，怎麼挑素材、怎麼排一場、怎麼出討論題
+        給學習者：讀書會前怎麼準備<br />給 host：怎麼挑素材、怎麼排一場、怎麼出討論題、怎麼做簡報
       </div>
     </div>
     <Footer light />
   </div>
 );
 Cover.transition = { ...rise, enter: { ...rise.enter, duration: 280, delay: 80 } };
+
+// ── 段落過場 ──
+const ForLearner: Page = () => (
+  <SectionDivider part="PART 1 · 給學習者" title="每個人：讀書會前怎麼準備" sub="用模組地圖站的讀書 prompt，跟 AI 一起先讀過一遍" />
+);
+ForLearner.transition = rise;
+
+const ForHost: Page = () => (
+  <SectionDivider part="PART 2 · 給 host" title="輪到你 host 一個模組" sub="分配時間 → 排流程 → 出討論題 → 檢查 → 做簡報" />
+);
+ForHost.transition = rise;
 
 // ── 原則一：素材 ──
 const Materials: Page = () => {
@@ -483,8 +494,8 @@ const Materials: Page = () => {
       <Styles />
       <Pad nav="素材">
         <div className="cz-fadeUp">
-          <ThemeTag>原則一 · 素材</ThemeTag>
-          <Heading>素材以 Stanford、CMU 為主，其他素材要事先告訴大家讀哪裡</Heading>
+          <ThemeTag>讀書會的素材</ThemeTag>
+          <Heading>素材以 Stanford、CMU 為主，也可以加其他素材</Heading>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 30 }}>
           {main.map(([n, k, en, items]) => (
@@ -506,14 +517,22 @@ const Materials: Page = () => {
           ))}
         </div>
         <StoneCard style={{ marginTop: 30, padding: '28px 34px', borderLeft: `10px solid ${c.cardinal}` }}>
-          <div style={{ fontSize: 32, fontWeight: 700 }}>想加其他論文、文章、實作都可以，但要提前告知閱讀範圍</div>
-          <div style={{ fontSize: 26, color: c.soft, lineHeight: 1.6, marginTop: 8 }}>
-            寫清楚讀哪一篇、哪幾頁或哪幾段，大家才準備得到。模組地圖站每個模組都附了經典論文，可以直接挑。
+          <div style={{ fontSize: 32, fontWeight: 700 }}>host 想加其他論文、文章、實作都可以</div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18, marginTop: 14 }}>
+            {[
+              ['要大家根據它延伸討論', 'host 提前告知閱讀範圍：讀哪一篇、哪幾頁或哪幾段'],
+              ['host 會幫大家導讀、補充介紹', '不用事先讀，當天聽就好'],
+            ].map(([k, d]) => (
+              <div key={k} style={{ background: c.surface, borderRadius: 6, padding: '14px 20px' }}>
+                <div style={{ fontSize: 26, fontWeight: 700, color: c.cardinal }}>{k}</div>
+                <div style={{ fontSize: 25, color: c.soft, lineHeight: 1.5, marginTop: 4 }}>→ {d}</div>
+              </div>
+            ))}
           </div>
         </StoneCard>
         <div style={{ flex: 1 }} />
         <BlackCard>
-          先到模組地圖站選模組：<span style={{ color: c.pink }}>兩門課的對應講次、段落頁碼、經典論文都整理好了</span>
+          每個模組的素材都在模組地圖站：<span style={{ color: c.pink }}>兩門課的對應講次、段落頁碼、經典論文都整理好了</span>
         </BlackCard>
       </Pad>
       <Footer source={<span>模組地圖站：{MODS.replace('https://', '')}</span>} />
@@ -538,7 +557,7 @@ const Ratio: Page = () => (
     <Styles />
     <Pad nav="比例">
       <div className="cz-fadeUp">
-        <ThemeTag>原則二 · 比例</ThemeTag>
+        <ThemeTag>原則一 · 比例</ThemeTag>
         <Heading>系統性學習和經驗交流，各占一半</Heading>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 30 }}>
@@ -583,6 +602,7 @@ const Coverage: Page = () => {
   const cs: [string, string, boolean][] = [
     ['機率與取樣', 'greedy、top-k/p、temperature', false],
     ['Transformer 與 attention', 'Q/K/V、causal mask、可平行訓練', true],
+    ['linear attention 與長 context', '速度與記憶體、長 context 弱點', true],
     ['LLM 訓練的三個階段', '預訓練、midtraining、RLHF／RLVR', false],
     ['推論：prefill 與 decode', 'KV cache、延遲指標、speculative decoding', true],
     ['推論時多花算力換品質', 'CoT、推理模型、重複取樣', false],
@@ -590,22 +610,22 @@ const Coverage: Page = () => {
   ];
   const cmu: [string, string, boolean][] = [
     ['LLM inference 基礎', 'prefill 與 decode、TTFT、attention 回顧', true],
-    ['長 context 的模型架構', 'sliding window、linear attention', false],
+    ['長 context 的模型架構', 'sliding window、linear attention', true],
     ['Prompt 與 KV cache', 'KV caching、快取效益與價格', true],
     ['Context compaction', '該保留什麼、觸發策略', true],
   ];
   const Col = ({ title, sub, rows }: { title: string; sub: string; rows: [string, string, boolean][] }) => (
-    <Card style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <Card style={{ padding: '16px 24px', display: 'flex', flexDirection: 'column', gap: 4 }}>
       <div>
         <div style={{ fontSize: 26, fontWeight: 700, color: c.cardinal }}>{title}</div>
         <div style={{ fontSize: 20, color: c.muted }}>{sub}</div>
       </div>
       {rows.map(([k, d, must]) => (
-        <div key={k} style={{ display: 'grid', gridTemplateColumns: '28px 1fr', gap: 10, alignItems: 'start', padding: '6px 10px', borderRadius: 4, background: must ? '#FFF6F1' : 'transparent' }}>
+        <div key={k} style={{ display: 'grid', gridTemplateColumns: '28px 1fr', gap: 10, alignItems: 'start', padding: '3px 10px', borderRadius: 4, background: must ? '#FFF6F1' : 'transparent' }}>
           <span style={{ fontSize: 22, fontWeight: 700, color: must ? c.cardinal : c.faint }}>{must ? '★' : '·'}</span>
           <div>
-            <div style={{ fontSize: 24, fontWeight: 700, lineHeight: 1.35 }}>{k}</div>
-            <div style={{ fontSize: 20, color: c.soft, lineHeight: 1.4 }}>{d}</div>
+            <div style={{ fontSize: 23, fontWeight: 700, lineHeight: 1.3 }}>{k}</div>
+            <div style={{ fontSize: 19, color: c.soft, lineHeight: 1.35 }}>{d}</div>
           </div>
         </div>
       ))}
@@ -616,22 +636,28 @@ const Coverage: Page = () => {
       <Styles />
       <Pad nav="比例">
         <div className="cz-fadeUp">
-          <ThemeTag>系統性學習 · 例子</ThemeTag>
-          <Heading size={50}>重點從素材的大綱來：以「LLM 與 context 管理」模組為例</Heading>
+          <ThemeTag>原則一 · 系統性學習那一半</ThemeTag>
+          <Heading size={50}>系統性學習要講哪些？照素材大綱，★ 的段落一定要講到</Heading>
         </div>
-        <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5, marginTop: 8 }}>
-          先看兩門課這講拆成哪幾段（模組地圖站都列好了），挑出工程師一定要懂的重點，每個都要講到。<b style={{ color: c.cardinal }}>★</b>＝這個模組必講
+        <div style={{ display: 'grid', gridTemplateColumns: '360px 1fr', gap: 24, alignItems: 'center', marginTop: 10 }}>
+          <div style={{ display: 'flex', height: 44, borderRadius: 5, overflow: 'hidden', fontSize: 19, fontWeight: 700, color: '#fff' }}>
+            <div style={{ width: '50%', background: c.cardinal, display: 'flex', alignItems: 'center', justifyContent: 'center', outline: `4px solid ${c.black}`, outlineOffset: -4 }}>系統性學習</div>
+            <div style={{ width: '50%', background: c.lagunita, opacity: 0.3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>經驗交流</div>
+          </div>
+          <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5 }}>
+            以「LLM 與 context 管理」模組為例。<b style={{ color: c.cardinal }}>★</b>＝必講：兩門課都有講的段落，或是必講重點的基礎。模組地圖站每個模組都標好了
+          </div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: 24, marginTop: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: 24, marginTop: 12 }}>
           <Col title="Stanford CS329Z 第 2 講" sub="LLMs for Builders" rows={cs} />
           <Col title="CMU 11-768 9/1" sub="Context Management for Long-Context Agents" rows={cmu} />
         </div>
         <div style={{ flex: 1 }} />
         <BlackCard>
-          這個模組至少要講到：<span style={{ color: c.pink }}>Transformer 與 attention、prefill 與 decode、KV cache、context 怎麼組和壓縮</span>
+          這個模組至少要講到：<span style={{ color: c.pink }}>Transformer 與 attention、長 context 架構、prefill 與 decode、KV cache、context 怎麼組和壓縮</span>
         </BlackCard>
       </Pad>
-      <Footer source={<span>段落取自模組地圖站模組 03（{MODS.replace('https://', '')}/#m3）· ★ 為讀書會建議，host 可依成員背景調整</span>} />
+      <Footer source={<span>段落取自模組地圖站模組 03（{MODS.replace('https://', '')}/#m3）· ★ 為讀書會初版，host 可依成員背景調整</span>} />
     </div>
   );
 };
@@ -713,32 +739,32 @@ const Questions: Page = () => (
     <Pad nav="討論題">
       <div className="cz-fadeUp">
         <ThemeTag>討論題</ThemeTag>
-        <Heading>討論題要接剛講完的內容，問工作上真的遇過的事</Heading>
+        <Heading>討論題接剛講完的內容，工作、產業、理論都可以問</Heading>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 30 }}>
-        <Card style={{ padding: '32px 34px', minHeight: 520, borderTop: `10px solid ${c.lagunita}`, display: 'flex', flexDirection: 'column', gap: 22 }}>
-          <div style={{ fontSize: 30, fontWeight: 700, color: c.lagunita }}>✓ 好的題目</div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr', gap: 28, marginTop: 30 }}>
+        <Card style={{ padding: '30px 34px', borderTop: `10px solid ${c.lagunita}`, display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div style={{ fontSize: 30, fontWeight: 700, color: c.lagunita }}>✓ 這些角度都可以</div>
           {[
-            ['具體、每個人都答得出來', '你工作上用的 AI 工具，停在三代的哪一代？你讓它自己動手到哪一步？'],
-            ['接剛講完的概念', '看剛才這張表：記憶、工具、環境，你會自己設計哪一塊？'],
+            ['工作經驗', '你工作上用的 AI 工具，停在三代的哪一代？你讓它自己動手到哪一步？'],
+            ['商業、產業', 'LLM 先放大、再發現的特性，對產業有什麼影響？'],
+            ['理論、學術', 'ReAct 讓模型先寫想法再動手，你覺得「想」這一步真的必要嗎？'],
           ].map(([k, q]) => (
             <div key={k}>
               <div style={{ fontSize: 24, fontWeight: 700, color: c.muted }}>{k}</div>
-              <StoneCard style={{ padding: '16px 22px', fontSize: 29, lineHeight: 1.5, marginTop: 4 }}>{q}</StoneCard>
+              <StoneCard style={{ padding: '14px 22px', fontSize: 27, lineHeight: 1.5, marginTop: 4 }}>{q}</StoneCard>
             </div>
           ))}
         </Card>
-        <Card style={{ padding: '32px 34px', minHeight: 520, borderTop: `10px solid ${c.cardinal}`, display: 'flex', flexDirection: 'column', gap: 22 }}>
-          <div style={{ fontSize: 30, fontWeight: 700, color: c.cardinal }}>✗ 要避免的題目</div>
-          {[
-            ['太廣，答不出具體的事', 'LLM 先放大、再發現的特性，對產業有什麼影響？'],
-            ['跟這段無關', '剛講完 Transformer，就問「換模型時怎麼確認沒壞」'],
-          ].map(([k, q]) => (
-            <div key={k}>
-              <div style={{ fontSize: 24, fontWeight: 700, color: c.muted }}>{k}</div>
-              <StoneCard style={{ padding: '16px 22px', fontSize: 29, lineHeight: 1.5, marginTop: 4, color: c.soft }}>{q}</StoneCard>
-            </div>
-          ))}
+        <Card style={{ padding: '30px 34px', borderTop: `10px solid ${c.cardinal}`, display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div style={{ fontSize: 30, fontWeight: 700, color: c.cardinal }}>✗ 太深，大家沒碰過</div>
+          <div>
+            <div style={{ fontSize: 24, fontWeight: 700, color: c.muted }}>沒人訓練過模型，很難有想法</div>
+            <StoneCard style={{ padding: '14px 22px', fontSize: 27, lineHeight: 1.5, marginTop: 4, color: c.soft }}>訓練模型時，資料配比要注意什麼？</StoneCard>
+          </div>
+          <div>
+            <div style={{ fontSize: 24, fontWeight: 700, color: c.lagunita }}>可以改成大家碰得到的角度</div>
+            <StoneCard style={{ padding: '14px 22px', fontSize: 27, lineHeight: 1.5, marginTop: 4 }}>如果公司要決定自己微調、還是直接用現成模型，你會看哪些條件？</StoneCard>
+          </div>
         </Card>
       </div>
       <div style={{ flex: 1 }} />
@@ -746,7 +772,7 @@ const Questions: Page = () => (
         每題附 2–3 個提示，<span style={{ color: c.pink }}>沒人開口時可以直接 cue 有相關經驗的人</span>
       </BlackCard>
     </Pad>
-    <Footer source="例子出自第一場（CS329Z 第 1 講）的討論題" />
+    <Footer source="工作、產業兩題出自第一場（CS329Z 第 1 講）的討論題" />
   </div>
 );
 Questions.transition = rise;
@@ -755,10 +781,10 @@ Questions.transition = rise;
 const Checklist: Page = () => {
   const items: [string, string][] = [
     ['選好模組和主要素材', '從模組地圖站挑；主要素材是 Stanford 或 CMU'],
-    ['提前公布閱讀範圍', '主要素材讀哪幾段；額外的論文、文章寫清楚頁數或段落'],
-    ['列出必講的重點', '照素材的大綱挑，每個重點都要講到'],
+    ['提前公布閱讀範圍', '主要素材讀哪幾段；要大家延伸討論的額外素材，寫清楚頁數或段落'],
+    ['列出必講的重點', '照模組地圖站標 ★ 的段落，每個都要講到'],
     ['排好一半講、一半聊', '每講完一段重點，接一頁討論'],
-    ['每段準備 1–2 題討論', '接剛講完的內容，問工作上遇過的事，附提示'],
+    ['每段準備 1–2 題討論', '接剛講完的內容，大家碰得到、不要太深，附提示'],
     ['確認下一場', '下一個模組、誰 host'],
   ];
   return (
@@ -808,34 +834,52 @@ const LearnerHow: Page = () => (
     <Styles />
     <Pad nav="學習者">
       <div className="cz-fadeUp">
-        <ThemeTag>教學 · 給學習者</ThemeTag>
+        <ThemeTag>教學 · 給學習者 1/2</ThemeTag>
         <Heading size={50}>讀書會前：到模組地圖站複製讀書 prompt，貼給 AI 一起讀</Heading>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '440px 1fr 1fr', gap: 22, marginTop: 22, flex: 1, minHeight: 0 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1220px', gap: 34, marginTop: 20, flex: 1, minHeight: 0, alignItems: 'start' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 28, paddingTop: 10 }}>
           <Step n={1} t="打開模組地圖站">agent-club-modules.vercel.app</Step>
-          <Step n={2} t="點這場的模組，按「讀書 prompt」">圖 1 橘框：模組那一列會展開，最上面就是按鈕</Step>
-          <Step n={3} t="按右下角「複製」">圖 2：prompt 裡已經寫好這個模組的投影片、導讀和段落頁碼</Step>
-          <Step n={4} t="貼到 Claude 或 ChatGPT">用能讀網頁的版本。AI 會先問你主要素材是 Stanford 還是 CMU，再一段一段帶你讀、問你問題</Step>
+          <Step n={2} t="點這場的模組，按「讀書 prompt」">橘框：模組那一列會展開，最上面就是按鈕</Step>
         </div>
-        {[
-          [tut1, '圖 1　點開模組，按「讀書 prompt」'],
-          [tut2, '圖 2　跳出 prompt，按「複製」'],
-        ].map(([src, cap]) => (
-          <div key={cap} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <img src={src} alt={cap} style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}`, borderRadius: 6 }} />
-            <div style={{ fontSize: 20, color: c.muted }}>{cap}</div>
-          </div>
-        ))}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <img src={tut1} alt="點開模組，按「讀書 prompt」" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}`, borderRadius: 6 }} />
+          <div style={{ fontSize: 20, color: c.muted }}>點開模組，按「讀書 prompt」</div>
+        </div>
       </div>
-      <BlackCard style={{ marginTop: 14 }}>
-        讀完請 AI 幫你整理：<span style={{ color: c.pink }}>每段一句重點，和 2 個想帶來讀書會討論的問題</span>
-      </BlackCard>
     </Pad>
     <Footer source="截圖：agent-club-modules.vercel.app（模組 02 工具呼叫），橘框為標示" />
   </div>
 );
 LearnerHow.transition = rise;
+
+const LearnerHow2: Page = () => (
+  <div style={pageFill}>
+    <Styles />
+    <Pad nav="學習者">
+      <div className="cz-fadeUp">
+        <ThemeTag>教學 · 給學習者 2/2</ThemeTag>
+        <Heading size={50}>讀書會前：到模組地圖站複製讀書 prompt，貼給 AI 一起讀</Heading>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1220px', gap: 34, marginTop: 20, flex: 1, minHeight: 0, alignItems: 'start' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 28, paddingTop: 10 }}>
+          <Step n={3} t="按右下角「複製」">prompt 裡已經寫好這個模組的投影片、導讀和段落頁碼</Step>
+          <Step n={4} t="貼到 Claude 或 ChatGPT">用能讀網頁的版本。AI 會先問你主要素材是 Stanford 還是 CMU，再一段一段帶你讀、問你問題</Step>
+          <StoneCard style={{ padding: '18px 22px', fontSize: 24, lineHeight: 1.55, borderLeft: `8px solid ${c.cardinal}` }}>
+            讀完請 AI 幫你整理：<b style={{ color: c.cardinal }}>每段一句重點，和 2 個想帶來讀書會討論的問題</b>
+          </StoneCard>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <img src={tut2} alt="跳出 prompt，按「複製」" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}`, borderRadius: 6 }} />
+          <div style={{ fontSize: 20, color: c.muted }}>跳出 prompt，按「複製」</div>
+        </div>
+      </div>
+    </Pad>
+    <Footer source="截圖：agent-club-modules.vercel.app（模組 02 工具呼叫），橘框為標示" />
+  </div>
+);
+LearnerHow2.transition = rise;
+
 
 // ── 教學：host ──
 const Term2 = ({ lines }: { lines: [string, string][] }) => (
@@ -855,7 +899,7 @@ const Term2 = ({ lines }: { lines: [string, string][] }) => (
 const HostHow: Page = () => (
   <div style={pageFill}>
     <Styles />
-    <Pad nav="host">
+    <Pad nav="做簡報">
       <div className="cz-fadeUp">
         <ThemeTag>教學 · 給 host</ThemeTag>
         <Heading size={50}>輪到你 host：下載讀書會 repo，用 Claude Code 照 skill 做簡報</Heading>
@@ -889,9 +933,9 @@ const HostHow: Page = () => (
 HostHow.transition = rise;
 
 export const meta: SlideMeta = {
-  title: 'Agent 讀書會 · 主持人指南',
+  title: 'Agent 讀書會 · 讀書會指南',
   theme: 'cs329z',
   createdAt: '2026-12-19T00:00:00.000Z',
 };
 
-export default [Cover, Materials, Ratio, Coverage, Flow, Questions, Checklist, LearnerHow, HostHow] satisfies Page[];
+export default [Cover, Materials, ForLearner, LearnerHow, LearnerHow2, ForHost, Ratio, Coverage, Flow, Questions, Checklist, HostHow] satisfies Page[];
