@@ -605,7 +605,7 @@ const Coverage: Page = () => (
     <Pad nav="比例">
       <div className="cz-fadeUp">
         <ThemeTag>原則一 · 系統性學習那一半</ThemeTag>
-        <Heading size={50}>不用每段都講，但影響大、到處用得到的概念要挑出來講透</Heading>
+        <Heading size={48}>不用每段都講，但影響大、到處用得到的概念要挑出來導讀＆討論</Heading>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '360px 1fr', gap: 24, alignItems: 'center', marginTop: 10 }}>
         <div style={{ display: 'flex', height: 44, borderRadius: 5, overflow: 'hidden', fontSize: 19, fontWeight: 700, color: '#fff' }}>
@@ -619,13 +619,23 @@ const Coverage: Page = () => (
       <div style={{ display: 'grid', gridTemplateColumns: '1160px 1fr', gap: 30, marginTop: 18, alignItems: 'start' }}>
         <img src={exM9} alt="模組地圖站：安全與監控模組" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}`, borderRadius: 6 }} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <Card style={{ padding: '22px 26px' }}>
-            <div style={{ fontSize: 22, color: c.muted, fontWeight: 600 }}>兩門課共 13 段</div>
-            <div style={{ fontSize: 64, fontWeight: 700, color: c.cardinal, lineHeight: 1.2 }}>挑 3 段 ★</div>
-            <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.5, marginTop: 4 }}>其他段落時間夠再講，或請大家自己讀</div>
+          <Card style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {[
+              ['影響大', '不懂它，後面的段落就看不懂，做 agent 時也容易選錯設計'],
+              ['到處用得到', '不管做哪種 agent、用哪個框架或模型都會碰到，過幾年也還成立'],
+            ].map(([k, d]) => (
+              <div key={k}>
+                <div style={{ fontSize: 24, fontWeight: 700, color: c.cardinal }}>{k}</div>
+                <div style={{ fontSize: 21, color: c.soft, lineHeight: 1.45 }}>{d}</div>
+              </div>
+            ))}
           </Card>
-          <StoneCard style={{ padding: '22px 26px', borderLeft: `8px solid ${c.cardinal}` }}>
-            <div style={{ fontSize: 24, fontWeight: 700, marginBottom: 10 }}>這 3 段的共通點</div>
+          <Card style={{ padding: '12px 24px', display: 'flex', alignItems: 'baseline', gap: 18 }}>
+            <span style={{ fontSize: 24, color: c.muted, fontWeight: 600, whiteSpace: 'nowrap' }}>兩門課 13 段 →</span>
+            <span style={{ fontSize: 44, fontWeight: 700, color: c.cardinal, whiteSpace: 'nowrap' }}>挑 3 段 ★</span>
+          </Card>
+          <StoneCard style={{ padding: '18px 24px', borderLeft: `8px solid ${c.cardinal}` }}>
+            <div style={{ fontSize: 24, fontWeight: 700, marginBottom: 6 }}>這 3 段為什麼打星</div>
             {[
               ['prompt injection', '攻擊從哪裡進來'],
               ['濫用、對齊失敗', 'agent 自己會出什麼事'],
@@ -636,7 +646,7 @@ const Coverage: Page = () => (
                 <span><b>{k}</b>：{d}</span>
               </div>
             ))}
-            <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.5, marginTop: 12 }}>任何 agent 上線前都要想過，換工具、換模型也不會過期</div>
+            <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.5, marginTop: 12 }}>任何 agent 上線前都要想過（影響大），換工具、換模型也不會過期（到處用得到）</div>
           </StoneCard>
         </div>
       </div>
