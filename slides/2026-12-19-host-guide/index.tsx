@@ -659,14 +659,14 @@ Coverage.transition = rise;
 // ── 一場怎麼排 ──
 const Flow: Page = () => {
   const segs: [string, number, string][] = [
-    ['開場', 10, c.black],
+    ['開場', 15, c.black],
     ['段落 1：講重點', 15, c.cardinal],
     ['討論', 15, c.lagunita],
     ['段落 2：講重點', 15, c.cardinal],
     ['討論', 15, c.lagunita],
-    ['段落 3：講重點', 10, c.cardinal],
-    ['討論', 10, c.lagunita],
-    ['Check out', 10, c.black],
+    ['段落 3：講重點', 15, c.cardinal],
+    ['討論', 15, c.lagunita],
+    ['Check out', 15, c.black],
   ];
   return (
     <div style={pageFill}>
@@ -678,7 +678,7 @@ const Flow: Page = () => {
         </div>
         <div className="cz-fadeUp" style={{ display: 'flex', height: 140, borderRadius: 8, overflow: 'hidden', marginTop: 44, animationDelay: '0.08s' }}>
           {segs.map(([t, w, bg], i) => (
-            <div key={i} style={{ width: `${w}%`, background: bg, color: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', borderLeft: i ? '3px solid #fff' : 'none', padding: '0 6px' }}>
+            <div key={i} style={{ width: `${(w / 120) * 100}%`, background: bg, color: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', borderLeft: i ? '3px solid #fff' : 'none', padding: '0 6px' }}>
               <div style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.3 }}>{t}</div>
               <div style={{ fontSize: 18, opacity: 0.85 }}>{w} 分</div>
             </div>
@@ -687,7 +687,7 @@ const Flow: Page = () => {
         <div style={{ display: 'flex', gap: 26, fontSize: 22, color: c.soft, marginTop: 12 }}>
           <span><b style={{ color: c.cardinal }}>■</b> 系統性學習</span>
           <span><b style={{ color: c.lagunita }}>■</b> 經驗交流</span>
-          <span>總長約 100 分鐘，參考用；段落數照素材調整</span>
+          <span>總長 2 小時，參考用；段落數照素材調整</span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 22, marginTop: 40 }}>
           {[
