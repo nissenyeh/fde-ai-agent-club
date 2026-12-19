@@ -3305,6 +3305,111 @@ const DQClub: Page = () => {
 };
 DQClub.transition = rise;
 
+// ── 模組地圖：之後一次讀一個主題，各配 CS329Z／CMU 11-768 的對應講次 ──────
+// CS329Z 講次照 cs329z.stanford.edu；CMU 照 cmu-agents.com/#/schedule（Fall 2026，2026-12-19 取），用日期標
+type Mod = { zh: string; cs: string[]; cmu: string[] };
+type ModGrp = { g: string; mods: Mod[] };
+const MODULES: ModGrp[][] = [
+  [
+    { g: '基礎', mods: [
+      { zh: 'Agent 入門與迴圈', cs: ['L01'], cmu: ['8/25 What Is an Agent?'] },
+      { zh: 'LLM 與 context 管理', cs: ['L02'], cmu: ['9/1 Context Management'] },
+    ] },
+    { g: '零件', mods: [
+      { zh: '工具呼叫', cs: ['L04'], cmu: ['8/27 Tool Use'] },
+      { zh: 'RAG：先查再答', cs: ['L03'], cmu: [] },
+      { zh: '記憶與技能', cs: ['L07'], cmu: ['9/3 Skills and Memory'] },
+      { zh: '規劃與任務拆解', cs: ['L06'], cmu: ['9/8 Planning'] },
+      { zh: '多代理人', cs: ['L08'], cmu: ['10/29 Multi-Agent'] },
+    ] },
+    { g: '框架', mods: [
+      { zh: '框架、harness 與編排', cs: ['L05'], cmu: ['10/8 OpenHands', '10/20 Orchestration'] },
+    ] },
+  ],
+  [
+    { g: '訓練', mods: [
+      { zh: 'Agent 需要的資料', cs: ['L11', 'L12'], cmu: ['9/17 SFT'] },
+      { zh: '微調與強化學習', cs: ['L09'], cmu: ['9/22 RL', '9/29 Adv. RL', '10/1 RL Systems'] },
+      { zh: '推論時搜尋、多試幾次', cs: [], cmu: ['11/12 Reranking', '11/17 Tree Search'] },
+    ] },
+    { g: '評估安全', mods: [
+      { zh: '評估與基準', cs: ['L10', 'L13', 'L15', 'L16'], cmu: ['11/19 Trust Your Agents'] },
+      { zh: '安全與監控', cs: ['L17'], cmu: ['10/6 Safety', '10/22 Observability'] },
+    ] },
+    { g: '應用', mods: [
+      { zh: '寫程式的 agent', cs: ['L18'], cmu: ['9/10 Coding', '11/24 Building a Coding Agent'] },
+      { zh: '操作電腦、網頁的 agent', cs: [], cmu: ['9/15 Computer Use'] },
+      { zh: '深度研究 agent', cs: [], cmu: ['9/24 Deep Research'] },
+      { zh: '人機協作、主動幫忙', cs: ['L19'], cmu: ['10/27 Future of Work', '11/10 Human-Agent'] },
+    ] },
+  ],
+];
+
+const SrcChip = ({ t, kind }: { t: string; kind: 'cs' | 'cmu' }) => (
+  <span style={{ fontSize: 16, fontWeight: 600, padding: '1px 8px', borderRadius: 4, whiteSpace: 'nowrap', background: kind === 'cs' ? '#F6E3E3' : '#E4F1F4', color: kind === 'cs' ? c.cardinal : c.lagunita, border: `1px solid ${kind === 'cs' ? '#E8B7B7' : '#A9D3DC'}` }}>{t}</span>
+);
+
+const ModuleMap: Page = () => {
+  let n = 0;
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="討論">
+        <div className="cz-fadeUp">
+          <ThemeTag>Modules · 之後怎麼讀</ThemeTag>
+          <Heading size={48}>之後一次讀一個主題：17 個模組，主要素材從 CS329Z 或 CMU 挑</Heading>
+        </div>
+        <div style={{ display: 'flex', gap: 22, alignItems: 'center', fontSize: 19, color: c.soft, marginTop: 8 }}>
+          <span><SrcChip t="L04" kind="cs" /> Stanford CS329Z 講次</span>
+          <span><SrcChip t="8/27 Tool Use" kind="cmu" /> CMU 11-768 AI Agents（日期＋講題）</span>
+          <span>「—」＝這門課沒有專講</span>
+        </div>
+        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 30, marginTop: 10, flex: 1, minHeight: 0, animationDelay: '0.08s' }}>
+          {MODULES.map((col, ci) => (
+            <div key={ci} style={{ display: 'flex', flexDirection: 'column', border: `1.5px solid ${c.line}` }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '108px 1fr 150px 1.1fr', background: c.head, fontWeight: 700, fontSize: 18, borderBottom: `2px solid ${c.line}` }}>
+                <div style={{ padding: '6px 10px' }}>類別</div>
+                <div style={{ padding: '6px 10px' }}>模組</div>
+                <div style={{ padding: '6px 10px', color: c.cardinal }}>CS329Z</div>
+                <div style={{ padding: '6px 10px', color: c.lagunita }}>CMU</div>
+              </div>
+              {col.map((g) => (
+                <div key={g.g} style={{ display: 'grid', gridTemplateColumns: '108px 1fr', borderTop: `1px solid ${c.line}` }}>
+                  <div style={{ padding: '6px 10px', fontSize: 20, fontWeight: 700, color: c.cardinal, borderRight: `1px solid ${c.line}`, display: 'flex', alignItems: 'center' }}>{g.g}</div>
+                  <div>
+                    {g.mods.map((m, i) => {
+                      n += 1;
+                      return (
+                        <div key={m.zh} style={{ display: 'grid', gridTemplateColumns: '1.05fr 140px 1.1fr', alignItems: 'center', borderTop: i ? `1px solid ${c.line}` : 'none', minHeight: 50 }}>
+                          <div style={{ padding: '4px 10px', fontSize: 21, fontWeight: 600, lineHeight: 1.25, display: 'flex', gap: 8, alignItems: 'center' }}>
+                            <span style={{ fontSize: 15, color: c.muted, width: 20 }}>{n}</span>
+                            {m.zh}
+                          </div>
+                          <div style={{ padding: '4px 10px', display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                            {m.cs.length ? m.cs.map((t) => <SrcChip key={t} t={t} kind="cs" />) : <span style={{ color: c.faint }}>—</span>}
+                          </div>
+                          <div style={{ padding: '4px 10px', display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                            {m.cmu.length ? m.cmu.map((t) => <SrcChip key={t} t={t} kind="cmu" />) : <span style={{ color: c.faint }}>—</span>}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div style={{ fontSize: 19, color: c.soft, marginTop: 8 }}>
+          每次由 host 選一個模組、定主要素材；其他補充（論文、文章、實作）要事先丟出來讓大家讀
+        </div>
+      </Pad>
+      <Footer source={<span>來源：cs329z.stanford.edu 課表 · cmu-agents.com/#/schedule（Fall 2026，2026/12/19 取）· 模組分法為讀書會整理</span>} />
+    </div>
+  );
+};
+ModuleMap.transition = rise;
+
 // 收尾前：接下來要一起決定的事
 const NextSteps: Page = () => {
   const steps: [string, string, string[]][] = [
@@ -3419,6 +3524,7 @@ export default [
   Safety,
   DQ4,
   DQClub,
+  ModuleMap,
   NextSteps,
   Close,
 ] satisfies Page[];
