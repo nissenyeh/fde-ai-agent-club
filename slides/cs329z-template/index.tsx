@@ -496,12 +496,11 @@ const HOSTS: [string, string][] = [
   ['李季陵 Jill Lee', memberJill],
 ];
 const MEMBERS: [string, string][] = [
+  ['廖泓舜 Sam', memberSam],
+  ['Oliver', memberOliver],
+  ['彥廷 Danny', memberDanny],
   ['Hannah', memberHannah],
   ['Kyle', memberKyle],
-  ['Oliver', memberOliver],
-  ['Zong', memberZong],
-  ['廖泓舜 Sam', memberSam],
-  ['彥廷 Danny', memberDanny],
 ];
 
 const Person = ({ name, src, size }: { name: string; src: string; size: number }) => (
@@ -863,8 +862,8 @@ const WarmUp: Page = () => (
       <div className="cz-fadeUp">
         <DqTag>討論 · 暖身</DqTag>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 44, marginTop: 60 }}>
-        {['你最近一次叫 AI 幫你「做一件事」而不只是「回答問題」，是什麼事？', '那次它卡在哪一步？'].map((q, i) => (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 44, marginTop: 60, flex: 1, justifyContent: 'center', paddingBottom: 60 }}>
+        {['你平時工作用什麼 AI？公司會開發什麼 AI 產品或工具嗎？'].map((q, i) => (
           <StoneCard key={q} style={{ padding: '56px 60px', borderLeft: `14px solid ${c.cardinal}`, display: 'flex', gap: 28, alignItems: 'center' }}>
             <Num n={i + 1} size={64} />
             <p style={{ fontSize: 56, fontWeight: 700, lineHeight: 1.3, margin: 0 }}>{q}</p>
