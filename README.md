@@ -18,11 +18,11 @@ Agent 讀書會一次讀一個主題（模組），素材來自 Stanford CS329Z�
 
 ## 每場簡報
 
-| 場次 | 主題 | 日期 | 簡報 |
-|---|---|---|---|
-| 01 | Agent 入門與迴圈（What Is an Agent） | ✅ 2026/12/19 | [開啟簡報](https://cs329z-club-slides.vercel.app/s/cs329z-template?p=1) |
+| 場次 | 主題 | 日期 | 簡報 | 課程大綱・素材 | 社群 |
+|---|---|---|---|---|---|
+| 01 | Agent 入門與迴圈（What Is an Agent） | ✅ 2026/12/19 | [開啟簡報](https://cs329z-club-slides.vercel.app/s/cs329z-template?p=1) | [模組 01](https://agent-club-modules.vercel.app/#m1) | [Notion](https://app.notion.com/p/FDE-x-Engineering-AI-Agent-4365440c5d698087a778ddf868a28fc8) |
 
-每多一場就加一列。第一場的簡報同時是範本，新場次從 `slides/cs329z-template/` 複製；所有簡報都在 https://cs329z-club-slides.vercel.app 。
+每多一場就加一列；「課程大綱・素材」連到模組地圖站的那個模組（`#m<編號>`），裡面有 CS329Z、CMU 的講次、經典論文和讀書 prompt。第一場的簡報同時是範本，新場次從 `slides/cs329z-template/` 複製；所有簡報都在 https://cs329z-club-slides.vercel.app 。
 
 ## 本機預覽簡報
 
