@@ -205,10 +205,10 @@ def make_prompt(title, q, csn, cmup, plist):
     if plist:
         L.append('■ 可以搭配讀的經典論文和文章（選讀）')
         for t, y, u, pos, kind in plist:
-            L.append(f'  - {t}（{y}）：{u}')
+            L.append(f'  - {"★" if starred("PAPER:" + t) else ""}{t}（{y}）：{u}')
     L.append('')
     if STARS.get(title):
-        L.append('標 ★ 的單元是必講重點，請一定要帶到；沒標的時間不夠可以略讀。')
+        L.append('標 ★ 的單元和論文是必講重點，請一定要帶到；沒標的時間不夠可以略讀。')
         L.append('')
     if both:
         L.append('【開始前】先問我：這次 host 指定的主要素材是 CS329Z 還是 CMU？我回答之後，只照那一份的單元順序帶讀；另一份只在跟主題直接相關時，拿來對照補充。')
@@ -261,7 +261,7 @@ for pi, (ph, sub, why, mods) in enumerate(PHASES, 1):
         right = ''.join(cmu_block(p) for p in cmup) or '<div class="none">CMU 沒有專講</div>'
         plist = PAPERS.get(title, [])
         pp = ''.join(
-            f'<div class="pp">{"<span class=\"lbl b\">Anthropic 文章</span>" if kind == "blog" else ""}<a href="{e(u)}">{e(t)}</a><span class="min">{y}</span><div class="pos">{e(pos)}</div></div>'
+            f'<div class="pp{" must" if starred("PAPER:" + t) else ""}">{STAR if starred("PAPER:" + t) else ""}{"<span class=\"lbl b\">Anthropic 文章</span>" if kind == "blog" else ""}<a href="{e(u)}">{e(t)}</a><span class="min">{y}</span><div class="pos">{e(pos)}</div></div>'
             for t, y, u, pos, kind in plist) or '<div class="none">這個主題還沒有公認的經典</div>'
         npap = len(plist)
         rows.append(

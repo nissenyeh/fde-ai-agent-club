@@ -56,7 +56,7 @@ host 從模組地圖站挑主要素材（CS329Z 或 CMU），其他補充（論�
 |---|---|---|
 | 開場 | 封面 → 今日目的 → 參與者（自我介紹）→ 課程地圖／素材介紹 → 今天讀什麼 → 暖身 | 暖身一題就好，從大家的工作出發 |
 | 講次介紹 | 原投影片封面＋講者＋這場大綱（`OUTLINE`） | 每段標「細讀／只讀結論」 |
-| 正文 | 每段一張 `OutlineDivider`，接內文頁 | 見第 1、2 節；host 挑出的必講段落（★）一定要講到 |
+| 正文 | 每段一張 `OutlineDivider`，接內文頁 | 見第 1、2 節；模組地圖站打 ★ 的段落和論文一定要放進簡報（清單在 `modules/stars.py`） |
 | 討論 | **每段結尾一頁** `DiscussSet`（1–2 題，各附 2–3 個提示） | 題目要接這段剛講完的內容，問工作上用得上的事 |
 | 收尾 | 讀書會回饋 → 接下來要決定的事 → 下次讀什麼 | |
 
@@ -85,6 +85,7 @@ host 從模組地圖站挑主要素材（CS329Z 或 CMU），其他補充（論�
 - **bohr wiki：** https://github.com/bohr109/cs329z-learning-notes （`lectures/` 導讀、`concepts/` 概念頁、`field-notes/` 實務案例）
 - **CMU 11-768：** https://www.cmu-agents.com/#/schedule （投影片、錄影、指定閱讀）
 - **經典論文：** 每個模組 1–3 篇，清單在 `modules/papers.py`（Semantic Scholar 引用數約 2,000 以上，另加 Anthropic 工程文章）
+- **打 ★ 的內容一定要放進去：** 模組地圖站標 ★ 的段落和論文是必講，清單在 `modules/stars.py`。不管主要素材選 Stanford 還是 CMU，兩邊打星的都要放進簡報；列標題時先對一遍，在對話裡寫出每個 ★ 放在第幾頁。
 - **讀書會社群（Notion）：** https://app.notion.com/p/FDE-x-Engineering-AI-Agent-4365440c5d698087a778ddf868a28fc8
 
 ## 5.5 主要素材是 CMU 時
