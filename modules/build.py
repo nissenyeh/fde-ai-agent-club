@@ -207,8 +207,9 @@ def make_prompt(title, q, csn, cmup, plist):
         for t, y, u, pos, kind in plist:
             L.append(f'  - {t}（{y}）：{u}')
     L.append('')
-    L.append('標 ★ 的單元是必講重點（兩門課都有講，或是必講重點的基礎），請一定要帶到；沒標的時間不夠可以略讀。')
-    L.append('')
+    if STARS.get(title):
+        L.append('標 ★ 的單元是必講重點，請一定要帶到；沒標的時間不夠可以略讀。')
+        L.append('')
     if both:
         L.append('【開始前】先問我：這次 host 指定的主要素材是 CS329Z 還是 CMU？我回答之後，只照那一份的單元順序帶讀；另一份只在跟主題直接相關時，拿來對照補充。')
         L.append('')

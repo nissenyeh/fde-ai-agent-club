@@ -645,7 +645,7 @@ const Coverage: Page = () => {
             <div style={{ width: '50%', background: c.lagunita, opacity: 0.3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>經驗交流</div>
           </div>
           <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5 }}>
-            以「LLM 與 context 管理」模組為例。<b style={{ color: c.cardinal }}>★</b>＝必講：兩門課都有講的段落，或是必講重點的基礎。模組地圖站每個模組都標好了
+            以「LLM 與 context 管理」模組為例。<b style={{ color: c.cardinal }}>★</b>＝必講，由 host 照素材大綱挑出工程師一定要懂的段落
           </div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: 24, marginTop: 12 }}>
@@ -782,7 +782,7 @@ const Checklist: Page = () => {
   const items: [string, string][] = [
     ['選好模組和主要素材', '從模組地圖站挑；主要素材是 Stanford 或 CMU'],
     ['提前公布閱讀範圍', '主要素材讀哪幾段；要大家延伸討論的額外素材，寫清楚頁數或段落'],
-    ['列出必講的重點', '照模組地圖站標 ★ 的段落，每個都要講到'],
+    ['列出必講的重點', '照素材的大綱挑，每個重點都要講到'],
     ['排好一半講、一半聊', '每講完一段重點，接一頁討論'],
     ['每段準備 1–2 題討論', '接剛講完的內容，大家碰得到、不要太深，附提示'],
     ['確認下一場', '下一個模組、誰 host'],
