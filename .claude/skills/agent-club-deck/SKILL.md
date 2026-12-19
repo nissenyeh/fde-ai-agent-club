@@ -1,10 +1,11 @@
 ---
-name: cs329z-deck
+name: agent-club-deck
 description: |
   「Agent 讀書會簡報」——做或改 Agent 讀書會的每場簡報。讀書會一次讀一個主題（模組），
   主要素材從 Stanford CS329Z 或 CMU 11-768 挑，模組清單在 https://agent-club-modules.vercel.app 。
   open-slide 網頁簡報，放在這個 repo 的 `slides/<日期>-<slug>/index.tsx`，從 `slides/cs329z-template/` 複製；
-  視覺照 CS329Z 課程網站（Cardinal 紅導覽列、白底、石色區塊、Source Sans Pro）。
+  素材是 Stanford CS329Z 和 CMU 11-768 兩門課；視覺沿用 CS329Z 課程網站的配色（Cardinal 紅導覽列、白底、石色區塊、Source Sans Pro），
+  但品牌一律寫「Agent 讀書會」，提到素材時兩門課都要寫，不要只寫 Stanford。
   觸發詞：「讀書會簡報」「Agent 讀書會簡報」「CS329Z 簡報」「做○○模組的簡報」「我要 host 下一場」
   「幫我加一頁」「這頁視覺化」「幫我出討論題」。
 ---
@@ -23,7 +24,7 @@ host 從模組地圖站挑主要素材（CS329Z 或 CMU），其他補充（論�
   改檔頭 `LECTURE`（講次、標題、中文短名、日期、投影片網址），改 `OUTLINE`（這場的段落大綱），
   再改頁面和檔尾 `export default [...]`。用不到的範本頁直接從 export 清單拿掉。
 - `npm install` → `npx open-slide build` → `dist/`；`npm run dev` 本機預覽。
-- **截圖檢查（每改一頁都要）：** `NODE_PATH=$(npm root -g) node .claude/skills/cs329z-deck/scripts/shot.cjs ./dist /tmp/x <slide-id> 1 2 3`（1920×1080）。
+- **截圖檢查（每改一頁都要）：** `NODE_PATH=$(npm root -g) node .claude/skills/agent-club-deck/scripts/shot.cjs ./dist /tmp/x <slide-id> 1 2 3`（1920×1080）。
   看三件事：字有沒有斷得很醜（標題最後一行只剩一兩個字就縮短）、頁尾上方是不是空一大片、有沒有超出頁面或被底部的卡片蓋住。
 - **課程投影片轉圖：** `pdftoppm -f N -l N -r 120 -jpeg -singlefile lecture.pdf assets/<名稱>`；只要圖表時用 Pillow 裁切。
 - **部署：** 用自己的 Vercel 帳號部署 `dist/`（`vercel.json` 要加 SPA rewrite：`{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}`），給網址帶頁碼：`…/s/<slide-id>?p=N`。
@@ -83,9 +84,20 @@ host 從模組地圖站挑主要素材（CS329Z 或 CMU），其他補充（論�
 - **CS329Z 投影片：** `https://web.stanford.edu/class/cs329z/slides/lectureNN.pdf`
 - **bohr wiki：** https://github.com/bohr109/cs329z-learning-notes （`lectures/` 導讀、`concepts/` 概念頁、`field-notes/` 實務案例）
 - **CMU 11-768：** https://www.cmu-agents.com/#/schedule （投影片、錄影、指定閱讀）
+- **經典論文：** 每個模組 1–3 篇，清單在 `modules/papers.py`（Semantic Scholar 引用數約 2,000 以上，另加 Anthropic 工程文章）
+- **讀書會社群（Notion）：** https://app.notion.com/p/FDE-x-Engineering-AI-Agent-4365440c5d698087a778ddf868a28fc8
+
+## 5.5 主要素材是 CMU 時
+
+- **CMU 沒有 bohr wiki 這種導讀。** 讀投影片和 CMU 指定閱讀；每講的段落和頁碼已經拆好在 `modules/cmu_units/<投影片檔名>.json`，每頁標題在 `modules/cmu_outline/`。
+- **投影片網址：** 在 `modules/cmu_schedule.json`（每講的 slides、recording、readings）。
+- **頁尾來源用 `CmuSrc`：** `<CmuSrc date="8/27" title="Tool Use" pdf="https://www.cmu-agents.com/slides/lecture-02-tool-use.pdf" p={14} />`；CS329Z 的用 `Src`。兩門課都引用時，兩個都放。
+- **檔頭 `LECTURE`：** 照主要素材填；CMU 的講次用日期（例如 `8/27`），投影片網址填 CMU 的 PDF。
+- **開場兩頁：** 「課程地圖」改放模組地圖（今天這個模組標紅），「今天讀什麼」列這場的主要素材、補充素材、建議先讀的經典論文（`modules/papers.py`）。
+- **品牌：** 導覽列、頁尾、封面寫「Agent 讀書會 · Stanford CS329Z × CMU 11-768」，不要只寫 Stanford。
 
 ## 6. 元件（都在範本 `index.tsx`）
 
 `NavBar`（頂端紅條）、`AgendaBar`、`OutlineDivider`（章節頁）、`ThemeTag`、`Heading`、`Card`、`StoneCard`、`BlackCard`、`Num`、
-`Quote`、`Term`、`Tag`、`DqTag`、`DiscussSet`（每段討論頁）、`Src`／`PaperSrc`（頁尾來源）、`Footer`、`Flow`、`Chip`。
+`Quote`、`Term`、`Tag`、`DqTag`、`DiscussSet`（每段討論頁）、`Src`（CS329Z 來源）／`CmuSrc`（CMU 來源）／`PaperSrc`（論文來源）、`Footer`、`Flow`、`Chip`。
 新頁照範本寫法：`const X: Page = () => …; X.transition = rise;`，再加進檔尾 `export default [...]`。

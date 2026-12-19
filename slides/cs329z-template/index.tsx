@@ -150,7 +150,7 @@ const NavBar = ({ active }: { active?: Nav }) => (
       zIndex: 3,
     }}
   >
-    <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: '0.02em' }}>CS329Z 讀書會</span>
+    <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: '0.02em' }}>Agent 讀書會</span>
     <span style={{ fontSize: 22, marginLeft: 22, opacity: 0.8 }}>
       第 {LECTURE.n} 講 · {LECTURE.zh}
     </span>
@@ -363,6 +363,17 @@ const Src = ({ p, extra }: { p?: number; extra?: string }) => (
   </span>
 );
 
+// CMU 11-768 的投影片來源：date＝「8/27」、title＝講題、pdf＝投影片網址
+const CmuSrc = ({ date, title, pdf, p, extra }: { date: string; title: string; pdf: string; p?: number; extra?: string }) => (
+  <span>
+    來源：CMU 11-768 {date}〈{title}〉投影片{p ? ` p${p}` : ''}
+    {extra ? ` · ${extra}` : ''} ·{' '}
+    <a href={p ? `${pdf}#page=${p}` : pdf} style={{ color: c.cardinal, textDecoration: 'underline' }}>
+      原始投影片
+    </a>
+  </span>
+);
+
 const Footer = ({ source, light = false }: { source?: React.ReactNode; light?: boolean }) => {
   const { current, total } = useSlidePageNumber();
   return (
@@ -384,7 +395,7 @@ const Footer = ({ source, light = false }: { source?: React.ReactNode; light?: b
       }}
     >
       <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-        {source ?? `CS329Z 讀書會 · Engineering AI Agents · Stanford Fall 2026`}
+        {source ?? `Agent 讀書會 · 素材：Stanford CS329Z × CMU 11-768`}
       </span>
       <span style={{ fontWeight: 600, letterSpacing: '0.08em', fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}>
         {String(current).padStart(2, '0')} / {String(total).padStart(2, '0')}
@@ -414,7 +425,7 @@ const BigWordmark = () => (
       pointerEvents: 'none',
     }}
   >
-    329Z
+    AGENT
   </div>
 );
 
@@ -469,7 +480,7 @@ const Cover: Page = () => (
     <BigWordmark />
     <div style={{ position: 'absolute', left: 140, top: 0, bottom: 0, width: 1400, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
       <div className="cz-fadeUp" style={{ fontSize: 30, fontWeight: 600, color: c.pink, letterSpacing: '0.04em' }}>
-        CS329Z 讀書會 · Engineering AI Agents · 第 {LECTURE.n} 講
+        Agent 讀書會 · Stanford CS329Z × CMU 11-768
       </div>
       <h1 className="cz-fadeUp" style={{ fontSize: 104, fontWeight: 700, lineHeight: 1.15, margin: '24px 0 0', animationDelay: '0.12s' }}>
         Agent 是什麼？
@@ -3458,13 +3469,13 @@ const Close: Page = () => (
         下次讀
       </div>
       <h1 className="cz-fadeUp" style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.2, margin: '20px 0 0', animationDelay: '0.1s' }}>
-        第 2 講：LLMs for Builders
+        下一個模組：工具呼叫
       </h1>
       <div className="cz-fadeUp" style={{ width: 120, height: 6, background: c.cardinalHi, margin: '36px 0 28px', animationDelay: '0.18s' }} />
       <div className="cz-fadeUp" style={{ fontSize: 30, lineHeight: 1.8, opacity: 0.92, animationDelay: '0.26s' }}>
-        預習：課綱地圖站的第 2 講讀書 prompt，丟給你的 AI 一起讀
+        預習：到模組地圖站打開「工具呼叫」，複製讀書 prompt 丟給你的 AI 一起讀
         <br />
-        cs329z-syllabus-nissenyehs-projects.vercel.app
+        agent-club-modules.vercel.app
       </div>
     </div>
     <Footer light />
@@ -3473,7 +3484,7 @@ const Close: Page = () => (
 Close.transition = rise;
 
 export const meta: SlideMeta = {
-  title: 'CS329Z 讀書會 · 範本（第 1 講示範）',
+  title: 'Agent 讀書會 · 範本（第 1 場：CS329Z 第 1 講）',
   theme: 'cs329z',
   createdAt: '2026-12-17T00:00:00.000Z',
 };
