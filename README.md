@@ -1,7 +1,22 @@
 # Agent 讀書會
 
-讀 Stanford **CS 329Z: Engineering AI Agents**（Fall 2026，https://cs329z.stanford.edu/）的讀書會，每場一份 open-slide 網頁簡報。
-做法照 Biz Sense 讀書會的簡報 repo（`edwithproduct/biz-sense`），素材是 Stanford CS329Z 和 CMU 11-768，視覺沿用 CS329Z 課程網站的 Cardinal 紅導覽列、白底、石色區塊、Source Sans Pro。
+Agent 讀書會一次讀一個主題（模組），素材來自 Stanford CS329Z、CMU 11-768 和經典論文。這個 repo 放每場的 open-slide 網頁簡報、做簡報用的 Claude skill，以及模組地圖網站。
+
+## 教材
+
+讀書會一次讀一個模組，主要素材從 Stanford 或 CMU 挑，再搭配經典論文：
+
+- **模組地圖站**（每個模組的 CS329Z、CMU 對應講次、經典論文、讀書 prompt）：https://agent-club-modules.vercel.app
+- **Stanford CS329Z《Engineering AI Agents》**：https://cs329z.stanford.edu ，投影片 `https://web.stanford.edu/class/cs329z/slides/lectureNN.pdf`
+  - bohr wiki（CS329Z 的社群導讀＋實務 field notes）：https://github.com/bohr109/cs329z-learning-notes
+- **CMU 11-768《AI Agents》**：https://www.cmu-agents.com/#/schedule （投影片、錄影、指定閱讀）
+- **經典論文**：每個模組 1–3 篇，Semantic Scholar 引用數約 2,000 以上，另加業界常引用的 Anthropic 工程文章，清單在 `modules/papers.py`
+
+## 社群
+
+- **Notion：FDE x Engineering AI Agent**：https://app.notion.com/p/FDE-x-Engineering-AI-Agent-4365440c5d698087a778ddf868a28fc8
+
+## 本機預覽簡報
 
 ```bash
 npm install
@@ -9,7 +24,7 @@ npm run dev            # 本機預覽
 npx open-slide build   # 輸出到 dist/
 ```
 
-## 預覽
+## 線上簡報
 
 https://cs329z-club-slides.vercel.app （Vercel，公開）
 範本：`/s/cs329z-template?p=1`
@@ -47,16 +62,4 @@ https://cs329z-club-slides.vercel.app （Vercel，公開）
 | 4 · 五個難題 | 37–41 | 五個難題 → 可靠度 → 安全 → 討論 |
 | 收尾 | 42–45 | 讀書會回饋 → 模組地圖 → 接下來要決定的事 → 下一個模組 |
 
-## 教材
-
-讀書會一次讀一個模組，主要素材從 Stanford 或 CMU 挑，再搭配經典論文：
-
-- **模組地圖站**（每個模組的 CS329Z、CMU 對應講次、經典論文、讀書 prompt）：https://agent-club-modules.vercel.app
-- **Stanford CS329Z《Engineering AI Agents》**：https://cs329z.stanford.edu ，投影片 `https://web.stanford.edu/class/cs329z/slides/lectureNN.pdf`
-  - bohr wiki（CS329Z 的社群導讀＋實務 field notes）：https://github.com/bohr109/cs329z-learning-notes
-- **CMU 11-768《AI Agents》**：https://www.cmu-agents.com/#/schedule （投影片、錄影、指定閱讀）
-- **經典論文**：每個模組 1–3 篇，Semantic Scholar 引用數約 2,000 以上，另加業界常引用的 Anthropic 工程文章，清單在 `modules/papers.py`
-
-## 社群
-
-- **Notion：FDE x Engineering AI Agent**：https://app.notion.com/p/FDE-x-Engineering-AI-Agent-4365440c5d698087a778ddf868a28fc8
+簡報視覺沿用 CS329Z 課程網站的 Cardinal 紅導覽列、白底、石色區塊、Source Sans Pro；做法參考 Biz Sense 讀書會的簡報 repo（`edwithproduct/biz-sense`）。
