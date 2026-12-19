@@ -88,7 +88,7 @@ host 從模組地圖站挑主要素材（CS329Z 或 CMU），其他補充（論�
 - **CMU 11-768：** https://www.cmu-agents.com/#/schedule （投影片、錄影、指定閱讀）
 - **經典論文：** 每個模組 1–3 篇，清單在 `modules/papers.py`（Semantic Scholar 引用數約 2,000 以上，另加 Anthropic 工程文章）
 - **打 ★ 的內容一定要放進去：** 模組地圖站標 ★ 的段落和論文是必講，清單在 `modules/stars.py`。不管主要素材選 Stanford 還是 CMU，兩邊打星的都要放進簡報；列標題時先對一遍，在對話裡寫出每個 ★ 放在第幾頁。
-- **讀書會社群（Notion）：** https://app.notion.com/p/FDE-x-Engineering-AI-Agent-4365440c5d698087a778ddf868a28fc8
+- **讀書會 Notion：** 有成員個資，只在成員之間分享；連結不要寫進 repo、簡報或模組地圖站（repo 是公開的）。
 
 ## 5.5 主要素材是 CMU 時
 

@@ -12,15 +12,11 @@ FDE & AI agent 讀書會一次讀一個主題（模組），素材來自 Stanfor
 - **CMU 11-768《AI Agents》**：https://www.cmu-agents.com/#/schedule （投影片、錄影、指定閱讀）
 - **經典論文**：每個模組 1–3 篇，Semantic Scholar 引用數約 2,000 以上，另加業界常引用的 Anthropic 工程文章，清單在 `modules/papers.py`
 
-## 社群
-
-- **Notion：FDE x Engineering AI Agent**：https://app.notion.com/p/FDE-x-Engineering-AI-Agent-4365440c5d698087a778ddf868a28fc8
-
 ## 每場簡報
 
-| 週 | 日期 | 主題（點標題開簡報） | 課程大綱・素材 | 社群 |
-|---|---|---|---|---|
-| 第 1 週 | 2026/12/19 ✅ | [01｜Agent 入門與迴圈（What Is an Agent）](https://cs329z-club-slides.vercel.app/s/cs329z-template?p=1) | [模組 01](https://agent-club-modules.vercel.app/#m1) | [Notion](https://app.notion.com/p/FDE-x-Engineering-AI-Agent-4365440c5d698087a778ddf868a28fc8) |
+| 週 | 日期 | 主題（點標題開簡報） | 課程大綱・素材 |
+|---|---|---|---|
+| 第 1 週 | 2026/12/19 ✅ | [01｜Agent 入門與迴圈（What Is an Agent）](https://cs329z-club-slides.vercel.app/s/cs329z-template?p=1) | [模組 01](https://agent-club-modules.vercel.app/#m1) |
 
 每多一場就加一列，標題連到那場的簡報；「課程大綱・素材」連到模組地圖站的那個模組（`#m<編號>`），裡面有 CS329Z、CMU 的講次、經典論文和讀書 prompt。第一場的簡報同時是範本，新場次從 `slides/cs329z-template/` 複製；所有簡報都在 https://cs329z-club-slides.vercel.app 。
 
