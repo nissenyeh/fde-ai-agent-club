@@ -130,7 +130,7 @@ const rise: SlideTransition = {
 // ── 共用元件 ───────────────────────────────────────────────
 
 // 頂端紅條，對應課程網站的 navbar；active 是這頁所在的段落
-const NAV = ['參與者', '課程地圖', '今天讀什麼', '暖身', '正文', '實務', '討論'] as const;
+const NAV = ['今日目的', '參與者', '課程地圖', '今天讀什麼', '暖身', '正文', '實務', '討論'] as const;
 type Nav = (typeof NAV)[number];
 
 const NavBar = ({ active }: { active?: Nav }) => (
@@ -488,6 +488,46 @@ const Cover: Page = () => (
 );
 Cover.transition = { ...rise, enter: { ...rise.enter, duration: 280, delay: 80 } };
 
+// ── 1a. 今日目的 ─────────────────────────────────────
+
+const Purpose: Page = () => {
+  const goals: [string, string, string[]][] = [
+    ['試試看', '這是一場實驗性質的讀書會', ['看怎樣學比較有效率', '決定未來要不要延續', '要不要換素材']],
+    ['聽聽大家', '理解大家的期待和需求', ['你想從這門課學到什麼', '工作上用得到哪一塊']],
+    ['收集回饋', '結束前一起檢討', ['教材、切分、必讀範圍', '讀書會的進行方式']],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="今日目的">
+        <div className="cz-fadeUp">
+          <ThemeTag>Today · 今日目的</ThemeTag>
+          <Heading>今天是一場實驗：先試讀第 1 講，再一起決定之後怎麼讀</Heading>
+        </div>
+        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 28, marginTop: 30, flex: 1, minHeight: 0, alignContent: 'center', paddingBottom: 30, animationDelay: '0.08s' }}>
+          {goals.map(([k, d, items], i) => (
+            <Card key={k} style={{ padding: '40px 38px', display: 'flex', flexDirection: 'column', gap: 18, minHeight: 520, borderTop: `10px solid ${c.cardinal}` }}>
+              <Num n={i + 1} size={60} />
+              <div style={{ fontSize: 52, fontWeight: 700, color: c.cardinal, marginTop: 4 }}>{k}</div>
+              <div style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.4 }}>{d}</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
+                {items.map((x) => (
+                  <div key={x} style={{ display: 'grid', gridTemplateColumns: '28px 1fr', fontSize: 31, lineHeight: 1.45, color: c.soft }}>
+                    <span style={{ color: c.cardinal, fontWeight: 700 }}>•</span>
+                    <span>{x}</span>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          ))}
+        </div>
+      </Pad>
+      <Footer />
+    </div>
+  );
+};
+Purpose.transition = rise;
+
 // ── 1b. 參與者：輪流自我介紹 ─────────────────────────────
 
 // 共同主持人另外一排，其他成員在下面
@@ -528,8 +568,8 @@ const Members: Page = () => (
         <div className="cz-fadeUp" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 40, animationDelay: '0.08s' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 44 }}>
             <div style={{ width: 150, flexShrink: 0 }}>
-              <Tag solid>共同主持</Tag>
-              <div style={{ fontSize: 20, color: c.muted, marginTop: 8 }}>Co-hosts</div>
+              <Tag solid>本次 Co-host</Tag>
+              <div style={{ fontSize: 20, color: c.muted, marginTop: 8 }}>帶這場讀書會</div>
             </div>
             {HOSTS.map(([name, src]) => (
               <Person key={name} name={name} src={src} size={176} />
@@ -3043,11 +3083,11 @@ const DQ0: Page = () => (
         [
           '它怎麼「觀察」：讀你的檔案、看網頁，還是看指令跑出來的結果？',
           '它能自己「行動」到哪一步：只給建議，還是會自己跑指令、改檔案？',
-          '套進第 9 頁的迴圈：它看到結果之後，會自己決定下一步嗎？',
+          '套進第 10 頁的迴圈：它看到結果之後，會自己決定下一步嗎？',
         ],
       ],
     ]}
-    source={<Src p={21} extra="agent 定義見第 9 頁" />}
+    source={<Src p={21} extra="agent 定義見第 10 頁" />}
   />
 );
 DQ0.transition = rise;
@@ -3058,7 +3098,7 @@ const DQ1: Page = () => (
     qs={[
       [
         '你工作上用的 AI 工具，停在三代的哪一代？你讓它自己動手到哪一步？',
-        ['只給建議、幫你寫但你按下去、還是自己跑指令看結果再改（第 20 頁）？', '哪一步你還不敢交給它？是怕它做錯，還是出錯了不好查？'],
+        ['只給建議、幫你寫但你按下去、還是自己跑指令看結果再改（第 21 頁）？', '哪一步你還不敢交給它？是怕它做錯，還是出錯了不好查？'],
       ],
     ]}
   />
@@ -3139,7 +3179,7 @@ const DQ2: Page = () => {
           </div>
         </StoneCard>
       </Pad>
-      <Footer source={<span>Harness＝包在模型外面、讓模型能當 agent 的那層程式（第 10 講 p42 的定義）· 零件見第 23–26 頁</span>} />
+      <Footer source={<span>Harness＝包在模型外面、讓模型能當 agent 的那層程式（第 10 講 p42 的定義）· 零件見第 24–27 頁</span>} />
     </div>
   );
 };
@@ -3222,7 +3262,7 @@ const DQ4: Page = () => {
           </div>
         </StoneCard>
       </Pad>
-      <Footer source={<Src p={61} extra="五個難題見第 37–39 頁；工作情境為讀書會整理" />} />
+      <Footer source={<Src p={61} extra="五個難題見第 38–40 頁；工作情境為讀書會整理" />} />
     </div>
   );
 };
@@ -3298,6 +3338,7 @@ export const meta: SlideMeta = {
 
 export default [
   Cover,
+  Purpose,
   Members,
   CourseMap,
   BohrWiki,
