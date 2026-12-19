@@ -3305,6 +3305,46 @@ const DQClub: Page = () => {
 };
 DQClub.transition = rise;
 
+// 收尾前：接下來要一起決定的事
+const NextSteps: Page = () => {
+  const steps: [string, string, string[]][] = [
+    ['選定教材和方向', '接下來讀什麼', ['Stanford CS329Z', 'CMU 的課', '經典論文']],
+    ['確認運作模式', '一場怎麼進行', ['導讀、討論、實作的比例', '線上還是線下']],
+    ['認領主題、輪流 host', '每場由不同人帶', ['大家挑自己有興趣的主題', '輪到的人準備導讀和討論題']],
+    ['確認時間和頻率', '多久一次、每次多久', ['固定星期幾、幾點', '每兩週還是每月一次']],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="討論">
+        <div className="cz-fadeUp">
+          <ThemeTag>Next · 接下來</ThemeTag>
+          <Heading>接下來要一起決定四件事</Heading>
+        </div>
+        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 22, marginTop: 30, flex: 1, minHeight: 0, alignContent: 'center', paddingBottom: 40, animationDelay: '0.08s' }}>
+          {steps.map(([k, d, items], i) => (
+            <Card key={k} style={{ padding: '32px 28px', display: 'flex', flexDirection: 'column', gap: 14, minHeight: 500, borderTop: `10px solid ${c.cardinal}` }}>
+              <Num n={i + 1} size={58} />
+              <div style={{ fontSize: 38, fontWeight: 700, color: c.cardinal, lineHeight: 1.25, marginTop: 6 }}>{k}</div>
+              <div style={{ fontSize: 28, fontWeight: 600, lineHeight: 1.4 }}>{d}</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 6 }}>
+                {items.map((x) => (
+                  <div key={x} style={{ display: 'grid', gridTemplateColumns: '26px 1fr', fontSize: 27, lineHeight: 1.45, color: c.soft }}>
+                    <span style={{ color: c.cardinal, fontWeight: 700 }}>•</span>
+                    <span>{x}</span>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          ))}
+        </div>
+      </Pad>
+      <Footer />
+    </div>
+  );
+};
+NextSteps.transition = rise;
+
 // ── 13. 收尾：下次讀什麼 ───────────────────────────────────
 
 const Close: Page = () => (
@@ -3379,5 +3419,6 @@ export default [
   Safety,
   DQ4,
   DQClub,
+  NextSteps,
   Close,
 ] satisfies Page[];
