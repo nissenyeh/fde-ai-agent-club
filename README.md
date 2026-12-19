@@ -16,6 +16,12 @@ Agent 讀書會一次讀一個主題（模組），素材來自 Stanford CS329Z�
 
 - **Notion：FDE x Engineering AI Agent**：https://app.notion.com/p/FDE-x-Engineering-AI-Agent-4365440c5d698087a778ddf868a28fc8
 
+## 每場簡報
+
+- [01｜Agent 入門與迴圈（What Is an Agent）](https://cs329z-club-slides.vercel.app/s/cs329z-template?p=1) ✅ 2026/12/19
+
+簡報網站：https://cs329z-club-slides.vercel.app （Vercel，公開）。第一場的簡報同時是範本，新場次從 `slides/cs329z-template/` 複製。
+
 ## 本機預覽簡報
 
 ```bash
@@ -23,11 +29,6 @@ npm install
 npm run dev            # 本機預覽
 npx open-slide build   # 輸出到 dist/
 ```
-
-## 線上簡報
-
-https://cs329z-club-slides.vercel.app （Vercel，公開）
-範本：`/s/cs329z-template?p=1`
 
 ## 給讀書會成員：用 Claude Code 做自己 host 的那場簡報
 
