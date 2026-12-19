@@ -602,17 +602,19 @@ const Coverage: Page = () => {
   const cs: [string, string, boolean][] = [
     ['機率與取樣', 'greedy、top-k/p、temperature', false],
     ['Transformer 與 attention', 'Q/K/V、causal mask、可平行訓練', true],
-    ['linear attention 與長 context', '速度與記憶體、長 context 弱點', true],
-    ['LLM 訓練的三個階段', '預訓練、midtraining、RLHF／RLVR', false],
+    ['linear attention 與長 context', '速度與記憶體、長 context 弱點', false],
+    ['LLM 訓練的三個階段', '預訓練、midtraining、RLHF／RLVR', true],
     ['推論：prefill 與 decode', 'KV cache、延遲指標、speculative decoding', true],
-    ['推論時多花算力換品質', 'CoT、推理模型、重複取樣', false],
+    ['推論時多花算力換品質', 'CoT、推理模型、重複取樣', true],
     ['agent 的 context 怎麼組', 'context rot、compaction', true],
   ];
   const cmu: [string, string, boolean][] = [
+    ['agent context 為何越來越長', 'prompt 組成比例、容量與效率', true],
     ['LLM inference 基礎', 'prefill 與 decode、TTFT、attention 回顧', true],
-    ['長 context 的模型架構', 'sliding window、linear attention', true],
+    ['長 context 的模型架構', 'sliding window、linear attention', false],
+    ['訓練長 context 模型', 'RoPE、位置內插、資料配比', true],
     ['Prompt 與 KV cache', 'KV caching、快取效益與價格', true],
-    ['Context compaction', '該保留什麼、觸發策略', true],
+    ['Context compaction', '該保留什麼、觸發策略', false],
   ];
   const Col = ({ title, sub, rows }: { title: string; sub: string; rows: [string, string, boolean][] }) => (
     <Card style={{ padding: '16px 24px', display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -637,7 +639,7 @@ const Coverage: Page = () => {
       <Pad nav="比例">
         <div className="cz-fadeUp">
           <ThemeTag>原則一 · 系統性學習那一半</ThemeTag>
-          <Heading size={50}>系統性學習要講哪些？照素材大綱，★ 的段落一定要講到</Heading>
+          <Heading size={50}>不用每段都講，但影響大、到處用得到的概念要挑出來講透</Heading>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '360px 1fr', gap: 24, alignItems: 'center', marginTop: 10 }}>
           <div style={{ display: 'flex', height: 44, borderRadius: 5, overflow: 'hidden', fontSize: 19, fontWeight: 700, color: '#fff' }}>
@@ -645,7 +647,7 @@ const Coverage: Page = () => {
             <div style={{ width: '50%', background: c.lagunita, opacity: 0.3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>經驗交流</div>
           </div>
           <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5 }}>
-            以「LLM 與 context 管理」模組為例。<b style={{ color: c.cardinal }}>★</b>＝必講，由 host 照素材大綱挑出工程師一定要懂的段落
+            例如：照素材大綱，模組地圖站標 <b style={{ color: c.cardinal }}>★</b> 的段落一定要講到。以「LLM 與 context 管理」模組為例
           </div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: 24, marginTop: 12 }}>
@@ -654,10 +656,10 @@ const Coverage: Page = () => {
         </div>
         <div style={{ flex: 1 }} />
         <BlackCard>
-          這個模組至少要講到：<span style={{ color: c.pink }}>Transformer 與 attention、長 context 架構、prefill 與 decode、KV cache、context 怎麼組和壓縮</span>
+          ★ 的共通點：<span style={{ color: c.pink }}>模型怎麼訓練、怎麼推論、context 怎麼組，後面每個模組都會用到</span>
         </BlackCard>
       </Pad>
-      <Footer source={<span>段落取自模組地圖站模組 03（{MODS.replace('https://', '')}/#m3）· ★ 為讀書會初版，host 可依成員背景調整</span>} />
+      <Footer source={<span>段落取自模組地圖站模組 03（{MODS.replace('https://', '')}/#m3）· ★ 由讀書會挑選，模組地圖站每個有標的模組都看得到</span>} />
     </div>
   );
 };
@@ -782,7 +784,7 @@ const Checklist: Page = () => {
   const items: [string, string][] = [
     ['選好模組和主要素材', '從模組地圖站挑；主要素材是 Stanford 或 CMU'],
     ['提前公布閱讀範圍', '主要素材讀哪幾段；要大家延伸討論的額外素材，寫清楚頁數或段落'],
-    ['列出必講的重點', '照素材的大綱挑，每個重點都要講到'],
+    ['列出必講的重點', '不用每段都講；模組地圖站標 ★ 的段落一定要講到'],
     ['排好一半講、一半聊', '每講完一段重點，接一頁討論'],
     ['每段準備 1–2 題討論', '接剛講完的內容，大家碰得到、不要太深，附提示'],
     ['確認下一場', '下一個模組、誰 host'],
