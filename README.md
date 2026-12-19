@@ -64,3 +64,8 @@ npx open-slide build   # 輸出到 dist/
 | 收尾 | 42–45 | 讀書會回饋 → 模組地圖 → 接下來要決定的事 → 下一個模組 |
 
 簡報視覺沿用 CS329Z 課程網站的 Cardinal 紅導覽列、白底、石色區塊、Source Sans Pro；做法參考 Biz Sense 讀書會的簡報 repo（`edwithproduct/biz-sense`）。
+
+## 貢獻者
+
+- **Co-host**：Nissen、李季陵 Jill Lee
+- **成員**：廖泓舜 Sam、Oliver、彥廷 Danny、Hannah、Kyle
