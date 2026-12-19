@@ -647,7 +647,7 @@ const Flow: Page = () => {
     ['討論', 15, c.lagunita],
     ['段落 3：講重點', 10, c.cardinal],
     ['討論', 10, c.lagunita],
-    ['收尾', 10, c.black],
+    ['Check out', 10, c.black],
   ];
   return (
     <div style={pageFill}>
@@ -655,7 +655,7 @@ const Flow: Page = () => {
       <Pad nav="一場怎麼排">
         <div className="cz-fadeUp">
           <ThemeTag>一場怎麼排</ThemeTag>
-          <Heading>每講完一段重點，就接一段討論</Heading>
+          <Heading>參考安排：每講完一段重點，就接一段討論</Heading>
         </div>
         <div className="cz-fadeUp" style={{ display: 'flex', height: 140, borderRadius: 8, overflow: 'hidden', marginTop: 44, animationDelay: '0.08s' }}>
           {segs.map(([t, w, bg], i) => (
@@ -668,15 +668,15 @@ const Flow: Page = () => {
         <div style={{ display: 'flex', gap: 26, fontSize: 22, color: c.soft, marginTop: 12 }}>
           <span><b style={{ color: c.cardinal }}>■</b> 系統性學習</span>
           <span><b style={{ color: c.lagunita }}>■</b> 經驗交流</span>
-          <span>總長約 100 分鐘，示意；段落數照素材調整</span>
+          <span>總長約 100 分鐘，參考用；段落數照素材調整</span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 22, marginTop: 40 }}>
           {[
             ['開場', ['今日目的、這場要讀什麼', '暖身題一題：從大家的工作出發', '這場大綱：分成幾段']],
             ['每一段', ['章節頁：這段在大綱的哪裡', '講重點：圖解、名詞解釋、原文', '討論頁：1–2 題，問剛講完的內容']],
-            ['收尾', ['這場的重點回顧', '讀書會回饋', '下一個模組、誰 host']],
+            ['收尾', ['這場的重點回顧', 'Check out：一人一句本日心得', '下一個模組、誰 host']],
           ].map(([k, items]) => (
-            <Card key={k as string} style={{ padding: '30px 30px', minHeight: 330, display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <Card key={k as string} style={{ padding: '26px 30px', minHeight: 280, display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div style={{ fontSize: 36, fontWeight: 700, color: c.cardinal }}>{k}</div>
               {(items as string[]).map((x) => (
                 <div key={x} style={{ display: 'grid', gridTemplateColumns: '26px 1fr', fontSize: 28, lineHeight: 1.5 }}>
@@ -687,6 +687,18 @@ const Flow: Page = () => {
             </Card>
           ))}
         </div>
+        <div style={{ flex: 1 }} />
+        <StoneCard style={{ padding: '18px 28px', borderLeft: `10px solid ${c.black}`, display: 'flex', alignItems: 'center', gap: 28 }}>
+          <div style={{ fontSize: 30, fontWeight: 700, whiteSpace: 'nowrap' }}>Check out</div>
+          <div style={{ fontSize: 25, color: c.soft }}>一人一句本日心得，可以用這兩個句型開頭：</div>
+          <div style={{ display: 'flex', gap: 14, marginLeft: 'auto' }}>
+            {[['I like ⋯⋯', '今天喜歡的'], ['I wish ⋯⋯', '希望下次可以'] ].map(([k, d]) => (
+              <span key={k} style={{ background: c.surface, border: `1.5px solid ${c.line}`, borderRadius: 6, padding: '8px 18px', fontSize: 25 }}>
+                <b style={{ color: c.cardinal }}>{k}</b> <span style={{ color: c.muted, fontSize: 21 }}>{d}</span>
+              </span>
+            ))}
+          </div>
+        </StoneCard>
       </Pad>
       <Footer source="第一場（CS329Z 第 1 講）的簡報就是這樣排的，可以直接複製來改" />
     </div>
