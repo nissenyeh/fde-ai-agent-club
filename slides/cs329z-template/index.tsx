@@ -3163,22 +3163,69 @@ const DQ3: Page = () => (
 );
 DQ3.transition = rise;
 
-const DQ4: Page = () => (
-  <DiscussSet
-    part="第 4 段 五個難題"
-    qs={[
-      [
-        '你的 agent 交出一個看起來對的答案，你要怎麼確認它的證據可靠、動作安全？',
-        ['看它的紀錄：查了什麼、用了哪些工具、看到什麼結果', '哪些動作你會要求它先問你？'],
-      ],
-      [
-        'agent 在展示時跑對了一次。要看到什麼，你才敢讓它上線？',
-        ['同一個任務跑很多次，結果一樣嗎？prompt 改一點，還做得好嗎？', '失敗的時候，你看得出來、救得回來嗎？'],
-      ],
-    ]}
-    source={<span>Q1 改寫自 bohr wiki 第 1 講〈Questions to carry forward〉· Q2 對應投影片 p62 可靠度三件事</span>}
-  />
-);
+// 第 4 段原本的兩題，先不用：
+// const DQ4_UNUSED = [
+//       [
+//         '你的 agent 交出一個看起來對的答案，你要怎麼確認它的證據可靠、動作安全？',
+//         ['看它的紀錄：查了什麼、用了哪些工具、看到什麼結果', '哪些動作你會要求它先問你？'],
+//       ],
+//       [
+//         'agent 在展示時跑對了一次。要看到什麼，你才敢讓它上線？',
+//         ['同一個任務跑很多次，結果一樣嗎？prompt 改一點，還做得好嗎？', '失敗的時候，你看得出來、救得回來嗎？'],
+//       ],
+//     ];
+
+const DQ4: Page = () => {
+  const items: [string, string, string[]][] = [
+    ['可靠度', 'Reliability', ['同一個任務，昨天跑對、今天跑錯', '20 步的自動化流程，中間錯一步，後面全跟著錯', '它說「完成了」，其實沒做完']],
+    ['訓練', 'Training', ['想讓模型學會公司的流程，卻沒有夠多「從頭做到尾、做對」的紀錄能拿來教', '最後多半只能改 prompt、加範例']],
+    ['長流程', 'Long-horizon', ['對話一長，就忘了一開始交代的要求', '跑了一小時的任務，後半段開始偏題', '同一個檔案反覆讀、反覆改']],
+    ['安全', 'Safety', ['agent 有權限刪檔、寄信、改正式資料庫', '讀到網頁或 email 裡藏的指令就照做', '把不該給的資料寫進回覆']],
+    ['評估', 'Evaluation', ['主管問「換成 AI 之後有沒有變好」，答不出來', '沒有固定測試題，靠人工點幾下', '換了模型或 prompt，不知道有沒有變差']],
+  ];
+  return (
+    <div style={pageFill}>
+      <Styles />
+      <Pad nav="討論">
+        <div className="cz-fadeUp">
+          <DqTag>討論 · 第 4 段 五個難題</DqTag>
+        </div>
+        <div style={{ fontSize: 24, color: c.soft, marginTop: 10 }}>五個難題在工作上通常長這樣（讀書會整理的常見情境）</div>
+        <div className="cz-fadeUp" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 16, marginTop: 18, animationDelay: '0.08s' }}>
+          {items.map(([zh, en, cases], i) => (
+            <Card key={zh} style={{ padding: '22px 20px', display: 'flex', flexDirection: 'column', gap: 12, minHeight: 500, borderTop: `8px solid ${c.cardinal}` }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <Num n={i + 1} size={36} />
+                <span style={{ fontSize: 34, fontWeight: 700, color: c.cardinal }}>{zh}</span>
+              </div>
+              <div style={{ fontSize: 18, color: c.muted, fontWeight: 600 }}>{en}</div>
+              {cases.map((x) => (
+                <div key={x} style={{ display: 'grid', gridTemplateColumns: '16px 1fr', fontSize: 24, lineHeight: 1.45 }}>
+                  <span style={{ color: c.cardinal, fontWeight: 700 }}>•</span>
+                  <span>{x}</span>
+                </div>
+              ))}
+            </Card>
+          ))}
+        </div>
+        <div style={{ flex: 1 }} />
+        <StoneCard style={{ padding: '22px 32px', borderLeft: `14px solid ${c.cardinal}` }}>
+          <div style={{ display: 'flex', gap: 20, alignItems: 'flex-start' }}>
+            <Num n={1} size={52} />
+            <div style={{ flex: 1 }}>
+              <p style={{ fontSize: 38, fontWeight: 700, lineHeight: 1.3, margin: 0 }}>這五個難題，你工作上最常遇到哪一個？當時怎麼處理？</p>
+              <div style={{ display: 'grid', gridTemplateColumns: '32px 1fr', fontSize: 24, lineHeight: 1.45, color: c.soft, marginTop: 8 }}>
+                <span style={{ color: c.cardinal, fontWeight: 700 }}>→</span>
+                <span>改 prompt、加檢查、讓人先確認，還是乾脆不讓 AI 做這件事？</span>
+              </div>
+            </div>
+          </div>
+        </StoneCard>
+      </Pad>
+      <Footer source={<Src p={61} extra="五個難題見第 37–39 頁；工作情境為讀書會整理" />} />
+    </div>
+  );
+};
 DQ4.transition = rise;
 
 // 收尾前：讀書會本身的回饋
