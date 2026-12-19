@@ -1,0 +1,43 @@
+p1: Reinforcement Learning Systems Apurva Gandhi 11-768: AI Agents 
+p2: RL Systems: Overview 2 
+p3: What operations must an LLM RL Framework support? env.verify   env.state / env.step   + agent harness Policy Gradient   𝜃 += σ𝑡 R 𝜏 − 𝑏 ℎ𝑡             𝛻𝜃 log 𝜋𝜃 𝑎𝑡 |ℎ𝑡 
+p4: Why not just hand-roll custom implementation in vanilla PyTorch? Policy Gradient    𝜃 += σ𝑡 R 𝜏 − 𝑏 ℎ𝑡         𝛻𝜃 log 𝜋𝜃 𝑎𝑡 |ℎ𝑡 
+p5: RL Frameworks are composed of two fundamentally different workloads! Policy Gradient   𝜃 += σ𝑡 R 𝜏 − 𝑏 ℎ𝑡               𝛻𝜃 log 𝜋𝜃 𝑎𝑡 |ℎ𝑡 
+p6: RL Frameworks are composed of two fundamentally different workloads! “sample”                           “forward_backward” Inference Engine     Trainer Engine 
+p7: Interaction Between Train and Inference Engines “sample”                             “forward_backward” Rollout/trajectory data weight sync 
+p8: Breaking down a training step INFERENCE + ENV           ENVIRONMENT                   TRAINER                       TRAINER             SYNC 1 · sample                2 · verify                    3 · forward                   4 · backward       5 Sample trajectories       Rewards from verifiers,       Forward pass in the           Backward pass to    Upda 
+p9: Inference Optimizations: KV Caching KV CACHE · ONE ENTRY PER PAST TO KEN HOW BIG IS IT? K,V    K,V    K,V    K,V    K,V     K,V   new     Llama-3-8B in bf16: 
+p10: Inference Optimizations: Prefix Caching rollout 1, step 1 Task Prompt A rollout 2, step 1 
+p11: Inference Optimizations: Continuous Batching STATIC BATCHING                                        CONTINUOUS BATCHING A                            idle                     A                       E              H B                                                      B 
+p12: Inference Optimizations: Speculative Decoding A cheap drafter guesses k tokens; the policy checks all k in one parallel pass. Rejection sampling keeps the policy's exact distribution. proposes k = 4 
+p13: Trainer Optimizations: Activation Checkpointing Keep only each layer's input in the forward pass; recompute the layer's internals when the backward pass reaches it. STANDARD                             L1                   L2                     L3                    L4      
+p14: Trainer Optimizations: Prefix Sharing RL batches repeat prefixes: the prompt across a GRPO group, the history across turns. Compute each once, forward and backward. (Counter-part to prefix caching in inference) DENS E · PRO MPT REPEATED                                                  SHARED · PROMPT ONCE 
+p15: Parallelisms — NVIDIA NeMo Framework User Guide Optimizations: Parallelism Context Parallelism GPU 0                            GPU 1 
+p16: Train-Inference Interactions: Weight Sync Full Weight Sync: • Full broadcast to every inference rank. • 1T parameter model → ~2TB sync 
+p17: Train–Inference Interactions: Rollout Routing Replay (R3) Problem Tiny numerical differences can select 
+p18: Agentic RL: The Sharp Bits 18 
+p19: Sequence Extension Harness A                                             Harness B Append to the existing history                        Compact every two observations Turn 1   T    A₁   O₁                                 Turn 1     T     A₁     O₁ 
+p20: Sequence Extension: Training Batch One trajectory advantage Â, broadcast to every action token Harness A: one concatenated datapoint Token span       Task      A₁           O₁        A₂        O₂          A₃       O₃          A₄  
+p21: Chat Template Quirks Popular chat templates may not satisfy the sequence extension property. E.g., Qwen 3 / Qwen 3.5’s default chat template removes reasoning 
+p22: Chat Template Quirks E.g., Qwen 3 / Qwen 3.5’s default chat template removes reasoning from past history. Agent RL training frameworks often ship with their own custom chat 
+p23: Token-In, Token-out (TITO) In what format should we store and transport rollout/trajectory data from the inference engines to the trainer engines? 1. String 
+p24: Token-In, Token-out (TITO) In what format should we store and transport rollout/trajectory data from the inference engines to the trainer engines? • Small, inconsistent transformations in string space can lead to 
+p25: Async RL Overlap inference and weight updates. Reduces GPU idle due to very long rollouts. Requires staleness/off-policy corrections. Sync RL                                 Async RL 
+p26: In-flight Weight Updates Inference frameworks have evolved to accommodate RL 
+p27: Complex Harnesses (Sub-agents, Context compaction, etc.) 27 Recursive Agent Optimization (RAO), 2026 ; Recursive Language Models (RLM), 2025 
+p28: System Design Choices 28 
+p29: Harness Agnostic Design • Many popular agent harnesses: Codex, Claude Code, OpenHands, Pi, Hermes, Prime Agent, etc. • How to support all? 
+p30: Single Program Multiple Data (SPMD) One Python program runs on every GPU rank (simplified example pseudocode below) rank = dist.get_rank() train = dist.new_group([0, 1, 2, 3])                                         All ranks 
+p31: Everything-as-a-service w/ Single Controller Illustrative service boundaries and API examples. Env / Reward Service Open Reward Standard (ORS) 
+p32: Everything-as-a-service w/ Single Controller Illustrative service boundaries and API examples. Separation of concerns (decoupling): Env / Reward Service 
+p33: Everything-as-a-service w/ Single Controller Hosted Service (e.g., OpenReward) Illustrative service boundaries and API examples. or 
+p34: Elastic Scale Up Orchestrator / Controller Inference Service 
+p35: Elastic Scale Up Orchestrator / Controller Inference 
+p36: Multi-cluster / Heterogeneous Compute Orchestrator / Controller Inference 
+p37: Example: AstraFlow (Haizhong Zheng et. al, 2026) 37 
+p38: Multi-policy Training Microservice architecture makes it easy to train multiple different models simulataneously (e.g., for multi-agent rollouts with heterogenous policies) 38 
+p39: Online RL (Training after Deployment) Online RL in production at Cursor: • Cursor Tab • Composer (new model checkpoint from real user interaction every 5 hours)                     39 
+p40: Multi-Tenant, Multi-LoRA Training • 8 concurrent runs beat 8 serial runs in throughput (but with e2e time per run). 
+p41: Tinker • Pioneered multi-tenant, multi-LoRA RL training and the decoupled training service design. • Clean API design: 
+p42: Thank you, Questions? Next Class: Sandboxing and Credential Management 42 
+p43: Some Useful Metrics to Track/Debug Metric                            What it tells you                                Warning sign Flat for many steps, or rising while held-out evals fall (reward Reward / pass@1                   Is the policy improving on the training tasks? 

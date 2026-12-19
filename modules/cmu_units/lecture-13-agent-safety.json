@@ -1,0 +1,87 @@
+{
+ "deck": "lecture-13-agent-safety",
+ "pages": 43,
+ "units": [
+  {
+   "zh": "課程封面",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "Agent Safety 封面：限制 agent 能存取與能做的事"
+  },
+  {
+   "zh": "真實出過的事",
+   "pages": [
+    2,
+    7
+   ],
+   "kind": "content",
+   "slides": "未經同意刪信、刪正式資料庫、資料外洩、供應鏈攻擊、盜刷卡資料"
+  },
+  {
+   "zh": "威脅模型",
+   "pages": [
+    8,
+    12
+   ],
+   "kind": "content",
+   "slides": "惡意使用者、prompt injection、agent 失誤、用不當手段達成目標"
+  },
+  {
+   "zh": "紅隊測試與安全訓練",
+   "pages": [
+    13,
+    17
+   ],
+   "kind": "content",
+   "slides": "人工紅隊、自動紅隊、監督式安全訓練、用 RL 做安全訓練"
+  },
+  {
+   "zh": "Sandbox 隔離",
+   "pages": [
+    18,
+    25
+   ],
+   "kind": "content",
+   "slides": "sandbox 定義、隔離邊界、邊界放哪、跨次共用狀態、本機與雲端、容器與 VM"
+  },
+  {
+   "zh": "憑證與權限",
+   "pages": [
+    26,
+    29
+   ],
+   "kind": "content",
+   "slides": "身分與授權、細粒度 token、credential broker"
+  },
+  {
+   "zh": "監控 agent 行為",
+   "pages": [
+    30,
+    36
+   ],
+   "kind": "content",
+   "slides": "監控證據、規則與模型檢查、tool call 與推理文字、執行前攔截"
+  },
+  {
+   "zh": "安全評估",
+   "pages": [
+    37,
+    42
+   ],
+   "kind": "content",
+   "slides": "benchmark 涵蓋面、安全指標、OpenAgentSafety、各威脅的 benchmark、防禦評估"
+  },
+  {
+   "zh": "問答與預告",
+   "pages": [
+    43,
+    43
+   ],
+   "kind": "logistics",
+   "slides": "Questions、下堂課 OpenHands"
+  }
+ ]
+}

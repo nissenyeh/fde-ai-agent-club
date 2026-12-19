@@ -1,0 +1,100 @@
+p1: Search and Planning JY Koh 11-768: AI Agents Fall 2026 
+p2: BUILDING ON THE PRIOR LECTURE Sampling and reﬁning → Structured Search LAST LECTURE                 SEARCH                   TODAY Full attempts              Partial solutions       Structured search 
+p3: OVERVIEW Search, simulation, and delegation 1        Search and learning   A stronger planner becomes training data 2        Search for LLMs       Trees, graphs, and serialized exploration 
+p4: Search and Learning 
+p5: HISTORICAL CONTEXT A brief history of search in AI 1950s–60s Heuristics guide lookahead 
+p6: 01 / SEARCH AND LEARNING Depth-ﬁrst search (DFS) Follow a branch as far as you can, then backtrack. STACK 
+p7: 01 / SEARCH AND LEARNING Breadth-ﬁrst search (BFS) Visit one level before moving to the next. QUEUE 
+p8: 01 / SEARCH AND LEARNING Monte Carlo tree search Root Nodes are states.                    Choose a branch 
+p9: 01 / SEARCH AND LEARNING Monte Carlo tree search Root Choose a branch 
+p10: 01 / SEARCH AND LEARNING Monte Carlo tree search Root Choose a branch 
+p11: 01 / SEARCH AND LEARNING Monte Carlo tree search Root Choose a branch 
+p12: 01 / SEARCH AND LEARNING Monte Carlo tree search Root Choose a branch 
+p13: 01 / SEARCH AND LEARNING Expert Iteration GUIDE                           COLLECT Improved 
+p14: 01 / SEARCH AND LEARNING AlphaGo Zero: policy, search, self-play SILVER ET AL. / FIGURE 1A Search at each move. Record the visit counts and the ﬁnal game result. 
+p15: 01 / SEARCH AND LEARNING Why this loop works well in games Component                     Board games                  Challenge for language models State                      Compact board conﬁguration   History and hidden information 
+p16: Search over Language 
+p17: 02 / SEARCH OVER LANGUAGE Tree of Thoughts: branch over partial solutions ILLUSTRATIVE GAME OF 24 Use 1, 3, 4, 6 exactly once to make 24 
+p18: 02 / SEARCH OVER LANGUAGE Tree of Thoughts: branch over partial solutions ILLUSTRATIVE GAME OF 24 Use 1, 3, 4, 6 exactly once to make 24 
+p19: 02 / SEARCH OVER LANGUAGE Tree of Thoughts: branch over partial solutions ILLUSTRATIVE GAME OF 24 Use 1, 3, 4, 6 exactly once to make 24 
+p20: 02 / SEARCH OVER LANGUAGE Tree of Thoughts: return the ﬁnal answer ILLUSTRATIVE GAME OF 24 Use 1, 3, 4, 6 exactly once to make 24 
+p21: 02 / SEARCH OVER LANGUAGE Tree of Thoughts: explicit search control PAPER FIGURE FRONTIER 
+p22: 02 / SEARCH OVER LANGUAGE ToT: search raises Game of 24 success GPT-4 · 100 hard Game of 24 problems · original Table 2 SUCCESS RATE (%) ↑ 
+p23: 02 / SEARCH OVER LANGUAGE Graph of Thoughts: dependent computations, aggregation ILLUSTRATIVE SORTING EXAMPLE Sort         Sort 
+p24: 02 / SEARCH OVER LANGUAGE Graph of Thoughts: dependent computations, aggregation ILLUSTRATIVE SORTING EXAMPLE Sort                             Sort 
+p25: 02 / SEARCH OVER LANGUAGE Graph of Thoughts: dependent computations, aggregation ILLUSTRATIVE SORTING EXAMPLE Sort                             Sort 
+p26: 02 / SEARCH OVER LANGUAGE GoT on 128-number sorting ChatGPT-3.5 · 100 inputs per method Median sorting error (ToT = 100) 
+p27: 02 / SEARCH OVER LANGUAGE Stream of Search: explore a branch WORKED COUNTDOWN TRACE / PART 1 OF 3 Current State: 24:[4, 6, 7, 8], Operations: [] 
+p28: 02 / SEARCH OVER LANGUAGE Stream of Search: generate a backtrack WORKED COUNTDOWN TRACE / PART 2 OF 3 Exploring Operation: 24+15=39, Resulting Numbers: [39] 
+p29: 02 / SEARCH OVER LANGUAGE Stream of Search: ﬁnd a solution WORKED COUNTDOWN TRACE / PART 3 OF 3 Moving to Node #0,0 
+p30: 02 / SEARCH OVER LANGUAGE SoS: train on every next token SYNTHETIC DATA                               FULL TARGET SEQUENCE                 CAUSAL LANGUAGE MODEL 500,000 traces                                   Explore, fail, return                   250M GPT-Neo 
+p31: 02 / SEARCH OVER LANGUAGE SoS: policy improvement after trace training Pretrained SoS policy STaR / EXPERT ITERATION                                        APA / REWARD OPTIMIZATION 
+p32: 02 / SEARCH OVER LANGUAGE SoS: search-trace training improves accuracy Game of 24 · seen targets, new inputs · 10,000 test problems ACCURACY (%) ↑ 
+p33: Search Within Environments 
+p34: 03 / ENVIRONMENT-GROUNDED SEARCH DeepSeek-Prover searches over Lean proof states TRUNCATE AND RESUME / FIGURE 2           WHEN LEAN FINDS AN ERROR Generate a proof continuation 
+p35: 03 / ENVIRONMENT-GROUNDED SEARCH LATS: reasoning, acting, and planning PAPER FIGURE Each expansion can acquire and condition on environment outcomes 
+p36: 03 / ENVIRONMENT-GROUNDED SEARCH Tree search on realistic web tasks PAPER FIGURE Best-ﬁrst search explores actual environment states 
+p37: 03 / ENVIRONMENT-GROUNDED SEARCH A search branch executes real actions ILLUSTRATIVE WEB TASK Find a refundable room for the conference dates 
+p38: 03 / ENVIRONMENT-GROUNDED SEARCH A search branch executes real actions ILLUSTRATIVE WEB TASK Find a refundable room for the conference dates 
+p39: 03 / ENVIRONMENT-GROUNDED SEARCH A search branch executes real actions ILLUSTRATIVE WEB TASK Find a refundable room for the conference dates 
+p40: 03 / ENVIRONMENT-GROUNDED SEARCH Observed transitions help. Resets remain expensive. SUCCESS RATE (%) · 5-STEP AGENTS Reset and replay add latency 
+p41: 03 / ENVIRONMENT-GROUNDED SEARCH Search by acting changes the environment STATE CHANGES                                       LATENCY                   BACKTRACKING Act on the world                                                Wait                 Recover state 
+p42: 03 / ENVIRONMENT-GROUNDED SEARCH Backtracking after a state-changing action BEFORE                                     SUBMIT ORDER            BROWSER BACK Checkout form                                    Order conﬁrmed           Checkout form 
+p43: World Models 
+p44: 04 / WORLD MODELS Veriﬁers and world models VERIFIER                                                    WORLD MODEL Observed                                           State + proposed 
+p45: 04 / WORLD MODELS World Models: learning inside a dream WHAT IS A WORLD MODEL?                                      VIZDOOM / LEARNED SIMULATOR Predicts how the environment 
+p46: 04 / WORLD MODELS RAP: the language model predicts state changes PAPER FIGURE Separate proposing an action from predicting its consequence 
+p47: 04 / WORLD MODELS WebDreamer: imagine before acting Find the cheapest 512 GB disk in Data Storage Observed storefront 
+p48: 04 / WORLD MODELS WebDreamer: imagine before acting Find the cheapest 512 GB disk in Data Storage Observed storefront 
+p49: 04 / WORLD MODELS WebDreamer: imagine before acting Find the cheapest 512 GB disk in Data Storage Observed storefront 
+p50: 04 / WORLD MODELS Longer imagined horizons can reduce success PAPER FIGURE An imagined next 
+p51: 04 / WORLD MODELS Code World Model (CWM) A 32B open-weights language model trained to predict how code and actions change computational state. 
+p52: 04 / WORLD MODELS CWM: predicting Python execution traces FIGURE 3 / PYTHON EXECUTION TRACE PYTHON STATEMENT               PREDICTED NEXT FRAME INCLUDES 
+p53: 04 / WORLD MODELS Executable code can become the simulator def transition(state, action):                                    LLM writes / revises code next_state = apply(state, action) 
+p54: 04 / WORLD MODELS World model choices Representation                                            Examples                                Main risk Natural-language                                          RAP, WebDreamer                         Plausible bu 
+p55: Decomposition and Parallelism 
+p56: 05 / DECOMPOSITION Candidate attempts and complementary subtasks PRIOR: CANDIDATE ATTEMPTS               TODAY: TASK DEPENDENCIES Same complete task                  Complementary work 
+p57: 05 / RECURSIVE DECOMPOSITION RLM: treat the prompt as external data Persistent REPL Root language                              Code 
+p58: 05 / RECURSIVE DECOMPOSITION RLM: treat the prompt as external data Persistent REPL Root language                Code 
+p59: 05 / RECURSIVE DECOMPOSITION RLM benchmark results GPT-5 root model · RLM subcalls use GPT-5-mini BrowseComp-Plus                                                      OOLONG-Pairs 
+p60: 05 / RECURSIVE DECOMPOSITION When are RLMs useful? Code can scan a corpus and bring only the relevant passages Read selectively 
+p61: 05 / RECURSIVE DECOMPOSITION RAO learns when and how to delegate Shared policy Agent instance                                 Agent instance 
+p62: 05 / RECURSIVE DECOMPOSITION RAO: Learned recursive execution PAPER FIGURE SHARED POLICY 
+p63: 05 / RECURSIVE DECOMPOSITION RAO: Benchmark results Trained single agent                    RAO with delegation TextCraft-Synth                                                 Oolong-Real                               Deep 
+p64: 05 / RECURSIVE DECOMPOSITION When does learned delegation help? Wall-clock time in seconds on tasks both methods solved Hard TextCraft-Synth                                                               DeepDive 
+p65: 05 / PLANNER AND DEPENDENCY GRAPHS LLMCompiler: schedule a dependency graph PAPER FIGURE Dispatch a task when its required inputs are available 
+p66: 05 / PLANNER AND DEPENDENCY GRAPHS A planner exposes which work can run together Read request          Dependencies describe required inputs Compare ﬂights                  Compare hotels               Check weather 
+p67: 05 / PLANNER AND DEPENDENCY GRAPHS A planner exposes which work can run together Read request          Three ready subtasks run independently Compare ﬂights                  Compare hotels              Check weather 
+p68: 05 / PLANNER AND DEPENDENCY GRAPHS A planner exposes which work can run together Read request          Combine results, then revise the plan Compare ﬂights                  Compare hotels                Check weather 
+p69: 05 / PLANNER AND DEPENDENCY GRAPHS MACU: a manager maintains a mutable task DAG PAPER FIGURE Planning, execution, and replanning continue as evidence arrives 
+p70: 05 / PLANNER AND DEPENDENCY GRAPHS MACU: quality and latency depend on the workload Single agent            MACU Success rate (%) ↑                                          Median elapsed time (min) ↓ 
+p71: 05 / PLANNER AND DEPENDENCY GRAPHS CAID: isolated workspaces support integration Central manager Engineer A                                 Engineer B 
+p72: 05 / PLANNER AND DEPENDENCY GRAPHS CAID: delegation includes branch-and-merge PAPER FIGURE Worktrees isolate edits. Integration must preserve behavior. 
+p73: 05 / PLANNER AND DEPENDENCY GRAPHS MACU and CAID integrate diﬀerent kinds of state MACU                                    CAID Worker state                         A partially observed computer           A repository in a git worktree 
+p74: 05 / DECOMPOSITION Parallelism is bounded by critical path (Amdahl's Law) SYNTHETIC TASK DURATIONS Serial                         A 4 min            B 3 min         C 2 min 
+p75: Summary 
+p76: SUMMARY / 01 Search and learning SEARCH / EXPLORE THE TREE                                LEARNING / FEED SEARCH BACK Board state                         Root visit distribution            Policy head 
+p77: SUMMARY / 02 Why the AlphaZero transfer is diﬃcult GO: REVISIT STABLE MOVES                                      LANGUAGE: GENERATE NEW THOUGHTS Prompt 
+p78: SUMMARY / 03 Search within environments ACT / OBSERVE WHAT CHANGES                           BACKTRACK / CHECK WHAT PERSISTS Submit                  Back 
+p79: SUMMARY / 04 World models for search SIMULATE / COMPARE POSSIBLE OUTCOMES                      ACT / CHECK AGAINST THE REAL WORLD Current state 
+p80: SUMMARY / 05 Decomposition and parallelism DELEGATE / PASS ONLY THE NEEDED CONTEXT               SCHEDULE / JOIN DEPENDENT RESULTS Plan 
+p81: Thanks! 
+p82: Appendix 
+p83: BACKUP / SEARCH OVER LANGUAGE ToT: parse an evaluator response VALUE PROMPT                               ILLUSTRATIVE LM RESPONSE               PARSER LOOKUP label        weight 
+p84: BACKUP / SEARCH OVER LANGUAGE ToT: combine three evaluations Illustrative samples for the same candidate state Evaluation 1                                      Evaluation 2                Evaluation 3 
+p85: BACKUP / SEARCH OVER LANGUAGE GoT: merge the content of two thoughts Illustrative sorting example; oﬃcial 32-number graph uses ten merge samples SELECTED SUBLISTS                                LLM MERGE PROMPT (ABRIDGED)          ONE NEW CANDIDATE 
+p86: BACKUP / SEARCH OVER LANGUAGE GoT: score each merged list afresh For sorting, code compares input x with output y. Lower error is better. Digit counts: extra or missing occurrences                                         Adjacent descents, not all  
+p87: BACKUP / SEARCH OVER LANGUAGE Graph of Thoughts: aggregation and reﬁnement PAPER FIGURE Aggregation permits information to ﬂow across reasoning branches 
+p88: BACKUP / SEARCH OVER LANGUAGE Learning search dynamics: SoS and Searchformer PAPER FIGURE SEARCH TRACES 
+p89: BACKUP / WORLD MODELS WebDreamer: simulation and action selection PAPER FIGURE PROPOSE 
+p90: BACKUP / RECURSIVE DECOMPOSITION RLM: context decomposition changes the computation PAPER FIGURE EXTERNAL CONTEXT 
+p91: BACKUP / APPENDIX / REFERENCES References: search and policy learning Expert Iteration                        Tree of Thoughts Anthony, Tian & Barber · NeurIPS 2017   Yao et al. · NeurIPS 2023 
+p92: BACKUP / APPENDIX / REFERENCES References: grounded search and world models Language Agent Tree Search              Reasoning via Planning (RAP) Zhou et al. · ICML 2024                 Hao et al. · EMNLP 2023 
+p93: BACKUP / APPENDIX / REFERENCES References: decomposition and coordination Recursive Language Models             LLMCompiler Zhang, Kraska & Khattab · v3,2026     Kim et al. · ICML 2024 
+p94: BACKUP / APPENDIX / EVIDENCE Appendix: MACU results across four benchmarks All workers: Qwen3.6-27B Single agent                 MACU / Qwen manager             MACU / Opus manager 
+p95: BACKUP / APPENDIX / EVIDENCE Appendix: more CAID engineers increase cost PAPER FIGURE Additional workers require eﬀective assignments and integration 
+p96: BACKUP / SEARCH AND LEARNING ReST-MCTS*: search becomes training data PAPER FIGURE SEARCH 
+p97: APPENDIX / SEARCH AND LEARNING AlphaGo Zero self-play and training PAPER FIGURE SEARCH 
+p98: APPENDIX / SEARCH AND LEARNING MCTS selection with PUCT Selection Expansion 
+p99: APPENDIX / SEARCH AND LEARNING AlphaZero policy and value losses Current network                                  Self-play with MCTS                 Train the network states, visit targets, 
+p100: APPENDIX / SEARCH OVER LANGUAGE GoT sorting and set-intersection results ChatGPT-3.5 · 100 inputs per conﬁguration · task-speciﬁc graphs 128-NUMBER SORTING                                           32-ELEMENT SET INTERSECTION 

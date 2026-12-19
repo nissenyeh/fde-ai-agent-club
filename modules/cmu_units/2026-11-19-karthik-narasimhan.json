@@ -1,0 +1,78 @@
+{
+ "deck": "2026-11-19-karthik-narasimhan",
+ "pages": 25,
+ "units": [
+  {
+   "zh": "講題與開場",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "How to Trust Your AI Agents 講題"
+  },
+  {
+   "zh": "生成便宜、驗證昂貴",
+   "pages": [
+    2,
+    3
+   ],
+   "kind": "content",
+   "slides": "現場投票：逐行審查或 YOLO、ground truth 的成本"
+  },
+  {
+   "zh": "評估如何塑造這個領域",
+   "pages": [
+    4,
+    7
+   ],
+   "kind": "content",
+   "slides": "demo 時代、SHRDLU、人工標註、SQuAD、benchmark 飽和"
+  },
+  {
+   "zh": "benchmark 驗證階梯",
+   "pages": [
+    8,
+    14
+   ],
+   "kind": "content",
+   "slides": "WebShop、SWE-bench、τ-bench、驗證階梯"
+  },
+  {
+   "zh": "驗證問題與兩大支柱",
+   "pages": [
+    15,
+    16
+   ],
+   "kind": "content",
+   "slides": "錯誤細微難察覺、難易驗證之分、可靠性與信任"
+  },
+  {
+   "zh": "支柱一：可靠性",
+   "pages": [
+    17,
+    20
+   ],
+   "kind": "content",
+   "slides": "living benchmark、可靠性指標、大規模模擬、整條軌跡"
+  },
+  {
+   "zh": "支柱二：信任",
+   "pages": [
+    21,
+    24
+   ],
+   "kind": "content",
+   "slides": "人與軟體如何被信任、附上證據、指出重點、賺取自主權"
+  },
+  {
+   "zh": "總結回顧",
+   "pages": [
+    25,
+    25
+   ],
+   "kind": "logistics",
+   "slides": "評估從人工檢查走向自動化"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "deck": "2026-11-17-jy-koh",
+ "pages": 100,
+ "units": [
+  {
+   "zh": "講題與講者",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "Search and Planning 講題"
+  },
+  {
+   "zh": "搜尋與學習：AlphaGo",
+   "pages": [
+    2,
+    15
+   ],
+   "kind": "content",
+   "slides": "本講大綱、搜尋簡史、DFS、BFS、MCTS、AlphaGo Zero"
+  },
+  {
+   "zh": "在語言上搜尋",
+   "pages": [
+    16,
+    32
+   ],
+   "kind": "content",
+   "slides": "Tree of Thoughts、GoT、Stream of Search"
+  },
+  {
+   "zh": "在環境中搜尋",
+   "pages": [
+    33,
+    42
+   ],
+   "kind": "content",
+   "slides": "DeepSeek-Prover、LATS、網頁 tree search、回溯"
+  },
+  {
+   "zh": "World models",
+   "pages": [
+    43,
+    54
+   ],
+   "kind": "content",
+   "slides": "verifier 與 world model、RAP、WebDreamer"
+  },
+  {
+   "zh": "遞迴拆解：RLM 與 RAO",
+   "pages": [
+    55,
+    64
+   ],
+   "kind": "content",
+   "slides": "互補子任務、Recursive Language Models、RAO 委派"
+  },
+  {
+   "zh": "Planner 與依賴圖",
+   "pages": [
+    65,
+    74
+   ],
+   "kind": "content",
+   "slides": "LLMCompiler、MACU、CAID、Amdahl's Law"
+  },
+  {
+   "zh": "總結：搜尋的五個面向",
+   "pages": [
+    75,
+    80
+   ],
+   "kind": "content",
+   "slides": "搜尋與學習、環境搜尋、world model、拆解與平行"
+  },
+  {
+   "zh": "結語與致謝",
+   "pages": [
+    81,
+    81
+   ],
+   "kind": "logistics",
+   "slides": "Thanks"
+  },
+  {
+   "zh": "附錄：補充細節與文獻",
+   "pages": [
+    82,
+    100
+   ],
+   "kind": "logistics",
+   "slides": "ToT 評估器、GoT 合併、Searchformer、文獻、PUCT"
+  }
+ ]
+}

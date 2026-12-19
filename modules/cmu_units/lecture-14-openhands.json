@@ -1,0 +1,69 @@
+{
+ "deck": "lecture-14-openhands",
+ "pages": 44,
+ "units": [
+  {
+   "zh": "課程封面",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "OpenHands Frameworks 封面、2026-10-08"
+  },
+  {
+   "zh": "coding agent 的歷史",
+   "pages": [
+    2,
+    11
+   ],
+   "kind": "content",
+   "slides": "Agent Canvas 示範、code completion、SWE-bench、Devin、OpenDevin、SWE-agent、部署"
+  },
+  {
+   "zh": "OpenHands Agent SDK",
+   "pages": [
+    12,
+    20
+   ],
+   "kind": "content",
+   "slides": "model 與 tools、Conversation、自訂工具、持久化、condenser、Docker、動作確認"
+  },
+  {
+   "zh": "單 agent 還是多 agent",
+   "pages": [
+    21,
+    28
+   ],
+   "kind": "content",
+   "slides": "專職角色、單 agent baseline、通用工具、Skills、MCP、OpenHands-Versa、平行分工"
+  },
+  {
+   "zh": "在哪跑、用什麼介面",
+   "pages": [
+    29,
+    36
+   ],
+   "kind": "content",
+   "slides": "本機與雲端、IDE、自訂 GUI、人力與監督研究、CLI、整合既有工作管道"
+  },
+  {
+   "zh": "軟體開發自動化",
+   "pages": [
+    37,
+    43
+   ],
+   "kind": "content",
+   "slides": "自動化儀表板、單次執行、issue 分流與 PR review、software factory、SkillRefiner"
+  },
+  {
+   "zh": "問答與預告",
+   "pages": [
+    44,
+    44
+   ],
+   "kind": "logistics",
+   "slides": "Questions、下堂課 LangGraph"
+  }
+ ]
+}

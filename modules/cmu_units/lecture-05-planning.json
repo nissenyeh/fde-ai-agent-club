@@ -1,0 +1,96 @@
+{
+ "deck": "lecture-05-planning",
+ "pages": 48,
+ "units": [
+  {
+   "zh": "課程開場",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "講題封面：agent 如何決定要做什麼，外加多 agent"
+  },
+  {
+   "zh": "為什麼 agent 需要計畫",
+   "pages": [
+    2,
+    6
+   ],
+   "kind": "content",
+   "slides": "長任務中的 reactive agent、任務結構、Plan Mode、plan 的定義"
+  },
+  {
+   "zh": "行動前先拆解",
+   "pages": [
+    7,
+    10
+   ],
+   "kind": "content",
+   "slides": "CoT 也是計畫、Least-to-Most、Decomposed Prompting 模組化拆解"
+  },
+  {
+   "zh": "會動到世界的計畫",
+   "pages": [
+    11,
+    16
+   ],
+   "kind": "content",
+   "slides": "推理 vs 行動、古典 planning、計畫的表示法、Code as Policies、重規劃"
+  },
+  {
+   "zh": "模組化：planner 與 executor",
+   "pages": [
+    17,
+    21
+   ],
+   "kind": "content",
+   "slides": "四種壓力、GPU 採購例、Agent S、Plan-and-Act、固定角色多 agent 的侷限"
+  },
+  {
+   "zh": "回饋：想、看、做的取捨",
+   "pages": [
+    22,
+    27
+   ],
+   "kind": "content",
+   "slides": "SayCan、環境回饋重規劃、thinking vs acting、overthinking、信心校準"
+  },
+  {
+   "zh": "長任務與人的控制",
+   "pages": [
+    28,
+    34
+   ],
+   "kind": "content",
+   "slides": "Vending-Bench、執行長度、遞迴拆解、計畫當安全邊界、Plan Mode、全域限制"
+  },
+  {
+   "zh": "多 agent 電腦操作",
+   "pages": [
+    35,
+    44
+   ],
+   "kind": "content",
+   "slides": "Odysseys 找 ACL 醫師、MACU 經理與工人、平行化、修改任務圖"
+  },
+  {
+   "zh": "設計清單與開放問題",
+   "pages": [
+    45,
+    47
+   ],
+   "kind": "content",
+   "slides": "加計畫結構前的檢查清單、驗證與校準等開放問題"
+  },
+  {
+   "zh": "提問與下堂預告",
+   "pages": [
+    48,
+    48
+   ],
+   "kind": "logistics",
+   "slides": "提問與下堂課預告：coding agents"
+  }
+ ]
+}

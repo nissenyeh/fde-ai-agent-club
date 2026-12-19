@@ -1,0 +1,78 @@
+{
+ "deck": "lecture-11-rl-advanced",
+ "pages": 58,
+ "units": [
+  {
+   "zh": "課程封面",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "Advanced RL Algorithms for Agents 封面、講者 Graham Neubig"
+  },
+  {
+   "zh": "從修 bug 任務看 RL 迴圈",
+   "pages": [
+    2,
+    6
+   ],
+   "kind": "content",
+   "slides": "RL 課程地圖、修 bug 任務、成功軌跡、訓練迴圈、REINFORCE"
+  },
+  {
+   "zh": "Credit assignment 與 critic",
+   "pages": [
+    7,
+    17
+   ],
+   "kind": "content",
+   "slides": "同任務比較、單步 reward、reward-to-go、value function、critic、GAE、PRM"
+  },
+  {
+   "zh": "非同步 RL 與過期資料",
+   "pages": [
+    18,
+    27
+   ],
+   "kind": "content",
+   "slides": "同步等待、async 重疊、舊 policy rollout、importance sampling、ratio 累積"
+  },
+  {
+   "zh": "限制更新幅度",
+   "pages": [
+    28,
+    35
+   ],
+   "kind": "content",
+   "slides": "clipping、PPO、CISPO、reference KL、entropy bonus、常見演算法比較"
+  },
+  {
+   "zh": "任務挑選與 reward 可靠度",
+   "pages": [
+    36,
+    47
+   ],
+   "kind": "content",
+   "slides": "全組同分、verifier 假陰性、假陽性與 reward hacking、DAPO、輔助 reward、探索崩潰"
+  },
+  {
+   "zh": "向 teacher 學：蒸餾",
+   "pages": [
+    48,
+    55
+   ],
+   "kind": "content",
+   "slides": "curriculum、蒸餾、on-policy 蒸餾、dense 目標、self-distillation、RL 重點回顧"
+  },
+  {
+   "zh": "問答與符號表",
+   "pages": [
+    56,
+    58
+   ],
+   "kind": "logistics",
+   "slides": "Questions、下堂課 RL Systems、附錄：符號表"
+  }
+ ]
+}

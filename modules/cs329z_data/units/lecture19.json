@@ -1,0 +1,10 @@
+{"lecture": 19, "pages": 59, "units": [
+ {"zh": "公告與今日大綱", "pages": [1, 3], "kind": "logistics", "slides": "期末報告時間、Braden Hancock 演講、六段大綱與學習目標", "wiki": null},
+ {"zh": "proactive agent 是什麼", "pages": [4, 13], "kind": "content", "slides": "OpenClaw、為何是現在、reactive 與 proactive 對照、1970s 至 1990s 前身", "wiki": {"heading": "Part 1: Why proactive agents now? (PDF pages 4-13)", "anchor": "part-1-why-proactive-agents-now-pdf-pages-4-13", "file": "lectures/19-proactive-agents.md"}},
+ {"zh": "感知：always-on 迴圈", "pages": [14, 20], "kind": "content", "slides": "觸發、記憶、權限等元件、OpenClaw 架構、Anthropic always-on agent", "wiki": {"heading": "Part 2: Perceive - the always-on loop (PDF pages 15-20)", "anchor": "part-2-perceive---the-always-on-loop-pdf-pages-15-20", "file": "lectures/19-proactive-agents.md"}},
+ {"zh": "建模使用者：GUM 與 GUMBO", "pages": [21, 29], "kind": "content", "slides": "三種 always-on 設計、GUM 推出使用者命題、GUMBO 何時建議與評估", "wiki": {"heading": "Part 3: Model - learning the user (PDF pages 22-29)", "anchor": "part-3-model---learning-the-user-pdf-pages-22-29", "file": "lectures/19-proactive-agents.md"}},
+ {"zh": "預測下一步：NAP 與 LongNAP", "pages": [30, 38], "kind": "content", "slides": "Next Action Prediction 定義、NAPsack 大規模標註、LongNAP 檢索長脈絡", "wiki": {"heading": "Part 4: Predict - the next action (PDF pages 31-38)", "anchor": "part-4-predict---the-next-action-pdf-pages-31-38", "file": "lectures/19-proactive-agents.md"}},
+ {"zh": "何時出手、如何評分：Coco", "pages": [39, 50], "kind": "content", "slides": "時機與界線、ProactiveBench、時機與內容分開評分、Coco 雙 agent 架構", "wiki": {"heading": "Part 5: Act - when to help and how to judge it (PDF pages 40-50)", "anchor": "part-5-act---when-to-help-and-how-to-judge-it-pdf-pages-40-50", "file": "lectures/19-proactive-agents.md"}},
+ {"zh": "隱私、本機運算與開放問題", "pages": [51, 58], "kind": "content", "slides": "情境隱私問題與緩解、DGX Spark 本機推論與訓練、總結、開放問題", "wiki": {"heading": "Part 6: Privacy and open questions (PDF pages 52-58)", "anchor": "part-6-privacy-and-open-questions-pdf-pages-52-58", "file": "lectures/19-proactive-agents.md"}},
+ {"zh": "結語", "pages": [59, 59], "kind": "logistics", "slides": "恭喜完成 CS329Z", "wiki": null}
+]}

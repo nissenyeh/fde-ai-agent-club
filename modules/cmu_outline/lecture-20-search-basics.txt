@@ -1,0 +1,31 @@
+p1: Search over Trajectories Lecture 20 · November 12, 2026 Daniel Fried 11-768: AI Agents 
+p2: Repeated sampling Generate independent trajectories in parallel from the same starting page. Run 1 …   Stop 
+p3: Sampling methods PT (xt ∣ x<t ) = softmax(zt /T ) ​          ​            ​                 ​ Sample the next token from the model’s distribution 
+p4: Parallel attempts Each attempt starts from the same task and samples independently. Breadth   Round 0 A0 
+p5: Coverage and pass@k Pass@k: at least one of k attempts succeeds. How likely is a success? Assuming probability of success p: 
+p6: Idealized coverage Pass@k as a function of p and k: Correct answer, p     25.0%        100% 75% 
+p7: Improving coverage Sample more candidates! Increase the sampling temperature (less applicable for reasoning models) [Codex] 
+p8: But choosing a candidate can be hard Codex · HumanEval                                                                        Large Language Monke Coverage Output vote Best-of-N Score + vote A correct answer may be present                                                          Practical selection c 
+p9: Selecting an answer 9 
+p10: Verification signals Ground-truth checks                        Predicted correctness For math: a proof checker              For code: passes predicted test cases 
+p11: Use a reward model SWE-Gym trains an outcome verifier on complete OpenHands runs. 
+p12: Best-of-N Candidate A                   Score: 0.3 Candidate B        →          Score: 0.8       →   Return B Candidate C                   Score: 0.5 
+p13: Self-consistency Different reasoning paths can lead to the same final answer. Reasoning A                                                Reasoning B                                         42                                                         17                                             42 
+p14: Consensus over execution results Task: sum the even numbers up to and including n = 12 . Candidate A                                                 Candidate B              Candidate C evens = range(2, n + 1, 2)                                  evens = range(2, n, 2)   m = n // 2 
+p15: Imperfect verification Verifier / reward model errors limit the gains from repeated sampling. Correct answer, p                   25.0%         100% 75% 
+p16: Iterative refinement 16 
+p17: Refinement Refinement uses feedback to revise candidate solutions. Must be done sequentially, but can refine multiple candidates in parallel Breadth   Round 0                 Round 1              Round 2 
+p18: Remembering feedback on trajectories evaluator: compute          reflection: attempt           →          or predict reward →   generate feedback 
+p19: Types of feedback Basically parallel the verification signals we saw earlier: Ground-truth checks                                                                        Predicted correctne For math: proof-checker errors                                                              For code: predicte 
+p20: Limits of refinement Without oracle correctness labels: Some incorrect answers become correct 
+p21: Combining exploration and refinement Parallel-Distill-Refine: generate a summary of multiple candidates ("distill"); condition on this summary in later attempts. Breadth             Round 0                                    Round 1                                Round 2 
+p22: Putting it together for agents 22 
+p23: Summarization Agents trajectories are long. Use an LLM to generate a structured summary of each trajectory: "key_discoveries": [ 
+p24: Recursive selection Recursive Tournament Voting compares rollout summaries in small groups. Have an LLM-as-a-judge select from multiple summaries The judge may be noisy; aggregate multiple decisions 
+p25: Selection and reuse As in PDR, have rollouts condition on selected summaries. Also use selection at the end. 100 SWE-bench tasks; mean rollout success before final selection. Multiple summaries help; using RTV to select them helps further in this ablation. 
+p26: Harness optimization 26 
+p27: Agent harnesses Recall: a harness is the code that controls how we use a model. Part of a harness for text classification via few shot examples. examples_section = self._format_examples_section(seed=seed)                  Editable 
+p28: Harness search Given fixed model weights, optimize the harness around it to maximize task reward. Store all past experiences in a file system. Use a coding agent to edit the harness. Proposer agent: reads prior code, scores, and traces; edits the harness. 
+p29: Joint weight and harness optimization WHALE: joint model training and harness search via alternating optimization Kim et al. · WHALE (2026), Figure 1(a–b), §§3–4 ↗                             29 
+p30: Where would you spend more compute? Breadth   Round 0                Round 1                  Round 2 Prior work + feedback A0                      A1                       A2 
+p31: Thank you, Questions? Next class: Advanced search 31 

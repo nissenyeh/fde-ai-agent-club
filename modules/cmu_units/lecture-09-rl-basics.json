@@ -1,0 +1,87 @@
+{
+ "deck": "lecture-09-rl-basics",
+ "pages": 46,
+ "units": [
+  {
+   "zh": "課程封面",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "RL Foundations for Agents 封面、講者 Daniel Fried"
+  },
+  {
+   "zh": "SFT 不夠的三個問題",
+   "pages": [
+    2,
+    7
+   ],
+   "kind": "content",
+   "slides": "猜數字範例、SFT 目標、任務錯配、資料錯配、exposure bias、RL 概念"
+  },
+  {
+   "zh": "互動就是軌跡",
+   "pages": [
+    8,
+    13
+   ],
+   "kind": "content",
+   "slides": "agent 與環境迴圈、軌跡與每步 reward、軌跡機率、期望 reward 目標"
+  },
+  {
+   "zh": "Expert iteration：ReST",
+   "pages": [
+    14,
+    16
+   ],
+   "kind": "content",
+   "slides": "ReST 取樣再用成功軌跡做 SFT、高 reward 軌跡的 SFT loss"
+  },
+  {
+   "zh": "Policy gradient 與 REINFORCE",
+   "pages": [
+    17,
+    24
+   ],
+   "kind": "content",
+   "slides": "不可微分問題、policy gradient 推導、軌跡 log 機率、mask 加權 SFT loss"
+  },
+  {
+   "zh": "Baseline 與 advantage",
+   "pages": [
+    25,
+    35
+   ],
+   "kind": "content",
+   "slides": "相對 reward、advantage、baseline 不偏、雙臂拉霸例子、變異數、reward-to-go"
+  },
+  {
+   "zh": "GRPO：組內相對比較",
+   "pages": [
+    36,
+    42
+   ],
+   "kind": "content",
+   "slides": "group-relative advantage、GRPO 更新、DrGRPO、全組同分沒梯度、GRPO 與 PPO"
+  },
+  {
+   "zh": "方法比較與重點",
+   "pages": [
+    43,
+    45
+   ],
+   "kind": "content",
+   "slides": "各方法權重比較、RL 如何解決三個問題"
+  },
+  {
+   "zh": "問答與預告",
+   "pages": [
+    46,
+    46
+   ],
+   "kind": "logistics",
+   "slides": "Questions、下堂課：async RL、off-policy、importance weighting"
+  }
+ ]
+}

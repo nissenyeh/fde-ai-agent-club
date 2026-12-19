@@ -1,0 +1,96 @@
+{
+ "deck": "lecture-02-tool-use",
+ "pages": 60,
+ "units": [
+  {
+   "zh": "課程開場",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "講題封面：模型如何把 token 預測變成行動"
+  },
+  {
+   "zh": "工具是什麼、為什麼要用",
+   "pages": [
+    2,
+    6
+   ],
+   "kind": "content",
+   "slides": "工具的定義、延伸能力的好處、使用情境、常見工具舉例"
+  },
+  {
+   "zh": "從需求反推工具：打造 ChatGPT",
+   "pages": [
+    7,
+    12
+   ],
+   "kind": "content",
+   "slides": "文字回覆 finish、網路搜尋、程式執行、生成圖片、自訂函式"
+  },
+  {
+   "zh": "CodeAct：用程式碼當動作",
+   "pages": [
+    13,
+    17
+   ],
+   "kind": "content",
+   "slides": "程式碼是 meta-tool、CodeAct 與實驗結果、程式碼威力大但難約束"
+  },
+  {
+   "zh": "工具呼叫的格式與派送",
+   "pages": [
+    18,
+    25
+   ],
+   "kind": "content",
+   "slides": "tool call 也是 token、chat template、各家模型格式、OpenHands 派送、call ID"
+  },
+  {
+   "zh": "Constrained decoding",
+   "pages": [
+    26,
+    35
+   ],
+   "kind": "content",
+   "slides": "格式錯誤的 tool call、JSON Schema、pushdown automaton、token mask、XGrammar"
+  },
+  {
+   "zh": "REST API 與 MCP",
+   "pages": [
+    36,
+    46
+   ],
+   "kind": "content",
+   "slides": "函式庫 vs REST API、OpenAPI、curl、MCP host 與 server、FastMCP、憑證"
+  },
+  {
+   "zh": "平行呼叫多個工具",
+   "pages": [
+    47,
+    51
+   ],
+   "kind": "content",
+   "slides": "串行延遲成本、parallel tool calls、相依性判斷、async 並行執行"
+  },
+  {
+   "zh": "評估工具使用與總結",
+   "pages": [
+    52,
+    59
+   ],
+   "kind": "content",
+   "slides": "BFCL、整條堆疊的評估層級、效率可靠安全、供應商錯誤率、分層回顧"
+  },
+  {
+   "zh": "提問與下堂預告",
+   "pages": [
+    60,
+    60
+   ],
+   "kind": "logistics",
+   "slides": "提問與下堂課預告：長 context 管理"
+  }
+ ]
+}

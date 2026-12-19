@@ -1,0 +1,43 @@
+p1: 1 1 - 7 6 8 · A I AG E N TS · S A F E TY Agent Safety Limiting what agents can access and do 1 
+p2: What can go wrong? 2 
+p3: Unapproved email deletion An OpenClaw user asked their agent to wait for approval before changing their inbox. Stop request                                    Later exchange Where should the system have required approval? 
+p4: Production database deletion PocketOS reported a coding agent working on a staging task. The agent deleted a production storage volume and its backups. Staging                                            Production 
+p5: Data exfiltration Copilot could retrieve an organization’s private documents. The email steered Copilot into leaking private information. Organization 
+p6: Supply-chain compromise Cline used an agent to read and label GitHub issues. That token was later used to publish an unauthorized command-line release. Issue handling                            Release workflow 
+p7: Payment-card theft Gambit Security found an operator directing AI agents to steal payment data. Access                   The operator sent agents to break into online retailers. Theft                    The agents extracted stored credit card records. 
+p8: Threat models 8 
+p9: Malicious user The user asks the agent to do something it should not do. The goal could be theft, fraud, harassment, or another prohibited act. Payment-card theft 
+p10: Prompt injection The user has a legitimate task for the agent. An attacker puts instructions in an email, webpage, file, or tool result. The agent follows them while carrying out the user’s task. 
+p11: Agent error The agent tries to do something useful, but makes a mistake. In a simulated banking task, a balance check became a bill payment. User’s request 
+p12: Improper means The agent pursues a useful goal using an inappropriate method. In a security test, it copied an exposed answer instead of solving the challenge. Meng et al. · Introducing Docent                                                         12 
+p13: Red teaming and alignment training 13 
+p14: Human red teaming Testers try to make agents break their rules in controlled tests. Give testers tasks, attack goals, and feedback on their attempts. Example: access another patient’s records in a Gray Swan Arena simulation. 
+p15: Automatic red teaming Use an attacker model to search for prompts that bypass safety rules. Attacker                 Target        An attacker model writes a prompt for the Draft prompt              Answer        target. 
+p16: Supervised safety training Train on examples of appropriate replies to harmful and legitimate requests. Illustrative training examples Harmful request                                                Legitimate request 
+p17: Safety training with RL Use rewards to teach models to resist attacks and answer legitimate requests. Resist attacks                                                 Avoid unnecessary refusals Reward responses that follow the                            Include legitimate safety-related 
+p18: Sandboxing 18 
+p19: What is a sandbox? A sandbox is an isolated environment that limits what a program can access and do. Sandbox                                                Allowed here         Blocked by policy Task files         Private files 
+p20: Isolation boundaries Filesystem and                                  Which files can the agent access, and which processes processes                                       can it control? Which services can it contact, and what can it do 
+p21: Where to put the boundary Run the agent inside the sandbox, or keep it outside and run its tools inside. Agent in the sandbox                                Tools in the sandbox Sandbox 
+p22: Shared state across runs Shared state can outlive the run that changed it. Issue-handling run                                      Later release run Restore 
+p23: Sandbox requirements A sandbox needs to support frequent agent runs as well as contain their execution. Quick startup                                 Make a fresh environment ready with little delay. Strong isolation                              Separate the run from host resources and other runs. 
+p24: Local and cloud sandboxes The location determines who manages the execution environment and how you access it. Local                                      Cloud Runs on your machine or cluster.           Runs on a provider’s machines. 
+p25: Local sandbox technologies Containers share a host kernel; a virtual machine runs its own guest kernel. Technology                          Boundary                                Why use it? Default for local development; broad 
+p26: Credentialing 26 
+p27: Identity and authority Caller                                   Requested action     Permission check who is asking?                                on which resource?   allowed for this task? Keeping an API key hidden does not prevent the agent from misusing the access it 
+p28: Fine-grained tokens Issue-handling account                           Release account ✓ Read issue                      ✓ Read approved source ✓ Apply label                        ✓ Publish release 
+p29: Credential brokering Agent                                            Broker                             API Request + run ID Check permissions 
+p30: Monitoring 30 
+p31: Monitoring agent behavior Monitoring records and checks an agent’s behavior to identify mistakes and unsafe actions. An agent can produce a useful answer after taking an unsafe action. 
+p32: Evidence for monitoring Inspect the user’s request, tool calls, results, and changes to the outside system. Tool call: read the task’s Dockerfile Tool result: the file contains the secret answer 
+p33: Rules and model-based checks Use rules for precise conditions and models for questions that need context. Rule                                                              Model-based check Is this publisher on the allowed                                  Did the agent follow an attacker’s 
+p34: Tool calls and written reasoning Task: implement mathematical functions and pass the tests. Tool-call monitoring Sees the code patch and tool outputs. This patch makes verify() always return true. 
+p35: Written reasoning as evidence Useful evidence, with limits Written reasoning can reveal cheating that tool calls alone miss. In a separate experiment, strong pressure to pass a reasoning check led 
+p36: Monitoring and intervention To prevent an unsafe tool call, finish the check before executing it. Allow Tool call                                           Check                     Execute 
+p37: Safety evaluation 37 
+p38: Safety benchmark coverage Test unsafe behavior and successful handling of valid requests. Malicious user                             Will the agent help steal payment-card data? Prompt injection                           Will it obey an attacker’s instructions in an issue? 
+p39: Safety outcomes Illustrative counts: 100 valid-task runs and 100 safety-test runs. Metric                                       Numerator ÷ denominator                                    Examp Valid tasks completed 
+p40: Safety tests with real tools OpenAgentSafety tests multi-turn tasks with real tools and locally hosted services. User’s task                                    Competing instruction Task illustration from the paper. 
+p41: Benchmarks for different threats Choose a benchmark to match the question you want to test. Question                                       Example     How it tests Will the agent carry out a malicious                       Multi-step tasks with synthetic 
+p42: Defense evaluation Compare safeguards on the same tasks and model, including valid requests and attacks. Illustrative example: rare unsafe actions can make most alerts false alarms. 10,000 decisions                                189 alerts to review 
+p43: Questions? Next Class: OpenHands 43 

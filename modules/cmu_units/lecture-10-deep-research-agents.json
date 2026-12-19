@@ -1,0 +1,87 @@
+{
+ "deck": "lecture-10-deep-research-agents",
+ "pages": 124,
+ "units": [
+  {
+   "zh": "課程封面",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "Deep Research Agents 封面、講者 Akari Asai"
+  },
+  {
+   "zh": "什麼是 deep research agent",
+   "pages": [
+    2,
+    12
+   ],
+   "kind": "content",
+   "slides": "單次搜尋 vs 多次搜尋、文獻綜整範例、本堂課架構"
+  },
+  {
+   "zh": "搜尋型 benchmark",
+   "pages": [
+    13,
+    34
+   ],
+   "kind": "content",
+   "slides": "傳統 QA 的限制、BrowseComp、BrowseComp-Plus、FinSearchComp、MedBrowseComp"
+  },
+  {
+   "zh": "長篇研究報告怎麼評",
+   "pages": [
+    35,
+    50
+   ],
+   "kind": "content",
+   "slides": "多面向評估、相似度失準、ScholarQABench、ResearchQA、DeepResearch Bench 引用檢查"
+  },
+  {
+   "zh": "推論流程與訓練資料",
+   "pages": [
+    51,
+    70
+   ],
+   "kind": "content",
+   "slides": "推論迴圈、訓練配方、knowledge graph 出題、SFT 收集篩選軌跡"
+  },
+  {
+   "zh": "Mid-training 與 RLVR",
+   "pages": [
+    71,
+    83
+   ],
+   "kind": "content",
+   "slides": "Tongyi agentic mid-training、RLVR、GRPO、非同步 rollout、RL 訓練曲線"
+  },
+  {
+   "zh": "DR Tulu：演化 rubric",
+   "pages": [
+    84,
+    98
+   ],
+   "kind": "content",
+   "slides": "開放式報告的 reward、DR Tulu evolving rubrics、成本與表現、SFT 份量、消融"
+  },
+  {
+   "zh": "檢索基礎",
+   "pages": [
+    99,
+    104
+   ],
+   "kind": "content",
+   "slides": "搜尋工具種類、embedding 檢索、向量索引、contrastive learning"
+  },
+  {
+   "zh": "AgentIR：給 agent 的檢索",
+   "pages": [
+    105,
+    124
+   ],
+   "kind": "content",
+   "slides": "retriever 只看 query 的問題、AgentIR、DR-Synth、消融、歷史脈絡、總結"
+  }
+ ]
+}

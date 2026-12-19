@@ -1,0 +1,112 @@
+{
+ "ZH": {
+  "1": [
+   "導論：什麼是 agent 系統？",
+   "agent 的歷史與解剖（模型核心、推理、記憶、工具、環境）、複合 AI 系統、workflow 與 agent 的差別，以及可靠性、訓練、安全、評估四大挑戰"
+  ],
+  "2": [
+   "給建構者的 LLM",
+   "解碼策略、Transformer 注意力與上下文長度、從預訓練到後訓練、推論與測試時擴展、結構化輸出、context engineering"
+  ],
+  "3": [
+   "檢索增強生成（RAG）",
+   "索引（切塊、contextual retrieval、RAPTOR、HNSW）、BM25／DPR／混合檢索、重排序與 ColBERT、agentic RAG、常見失敗；期末專題說明"
+  ],
+  "4": [
+   "工具使用與函式呼叫",
+   "Toolformer、用 Gorilla／ToolLLM 擴到上千個 API、從 REST 到 function calling 到 MCP、用 BFCL／ToolBench／τ-bench 評估"
+  ],
+  "5": [
+   "框架與編排",
+   "資料、系統、評估三支柱；DSPy 與 LangGraph 現場示範；開源 harness（mini-SWE-agent、OpenHands、Pi）、Temporal 持久編排、可觀測性"
+  ],
+  "6": [
+   "Agent 設計模式與鷹架",
+   "五種 workflow 模式、ReAct／Reflexion／CodeAct／ReWOO、上下文管理（事件紀錄、壓縮、遮蔽觀察、隔離）；Pi harness 案例"
+  ],
+  "7": [
+   "Agent 記憶架構",
+   "四種記憶（工作、情節、語意、程序）；技能庫、MemGPT 分層、反思整合、記憶維護；記憶基準，以及遺忘、隱私、過度個人化"
+  ],
+  "8": [
+   "多 agent 系統",
+   "何時用單一或多個 agent；編排模式（orchestrator、swarm、混合）、交接／留言板／A2A 協定、任務帳本與 worktree 隔離；多 agent 為何失敗"
+  ],
+  "9": [
+   "最佳化",
+   "上下文最佳化（MIPROv2、OPRO、TextGrad、GEPA）、權重最佳化（SFT、PPO／GRPO、on-policy 蒸餾）、agent 當最佳化器；該調 prompt 還是調權重"
+  ],
+  "10": [
+   "客座：Terminal-Bench",
+   "Laude Institute 的 Ryan Marten、Alex Shaw（Terminal-Bench 共同作者），談怎麼評測 agent 在終端機完成真實任務"
+  ],
+  "11": [
+   "Agent 需要什麼資料？",
+   "執行軌跡、示範與回饋；最佳化用和評估用資料的差別、資料飛輪、合成資料、從人機互動收集資料"
+  ],
+  "12": [
+   "資料篩選與品質",
+   "找最有資訊量的資料、篩選策略、小而精的基準、標註、品質評估、從 agent 軌跡建資料集"
+  ],
+  "13": [
+   "評估基礎與基準設計",
+   "評估為何難、四元組框架（請求、環境、停止條件、評分器）、好基準的條件、貼近真實的鷹架、可靠性面向"
+  ],
+  "14": [
+   "爐邊對談：Andrew Ng",
+   "Diyi Yang 主持，與 DeepLearning.AI 創辦人 Andrew Ng 對談"
+  ],
+  "15": [
+   "LLM 當評審與評估基礎設施",
+   "三種評分器、評審 prompt 設計、已知偏誤、成對與單點評分、pass@k 與 pass^k、harness 設計、Anthropic 八步路線圖"
+  ],
+  "16": [
+   "客座：SWE-bench",
+   "Anthropic 的 Carlos Jimenez、Alexander Wettig（SWE-bench 作者），談程式能力評估的演變與未來"
+  ],
+  "17": [
+   "Agent 安全與護欄",
+   "工具權限的隱私風險、prompt injection（含間接注入）、紅隊演練、沙盒與權限模型、輸出護欄、責任歸屬、人在迴圈"
+  ],
+  "18": [
+   "程式開發 agent",
+   "SWE-agent、Claude Code、OpenHands 的架構；鷹架就是設計決策；SWE-bench 與四元組框架的實務；軟體開發的未來"
+  ],
+  "19": [
+   "主動式 agent",
+   "從被動到主動的個人 agent：通用使用者模型（GUM）、下一步動作預測、開源主動 agent、隱私與信任、何時主動何時等待"
+  ]
+ },
+ "WZ": {
+  "1": "agent 迴圈、ReAct、記憶、工具、複合系統，以及課程預告的挑戰",
+  "2": "語言模型基礎：架構、訓練、解碼、推論，以及跟 agent 的關係",
+  "3": "RAG 流程：索引、檢索、排序、agentic 搜尋與常見失敗",
+  "4": "工具學習、選擇、介面、MCP 與工具使用的評估",
+  "5": "DSPy、LangGraph、harness、持久執行、遙測與評估",
+  "6": "workflow 與 agent、推理與行動模式、上下文管理，以及 Pi",
+  "7": "為什麼需要記憶、記憶類型與架構、評估，以及保存、信任、隱私、適當使用的難題",
+  "8": "架構、編排、溝通、A2A、任務帳本、G-Memory、工作區隔離、協作模式、失敗分類，以及用 agent 群寫編譯器的案例",
+  "9": "什麼時候值得最佳化、few-shot 與反思式 prompt 搜尋、SFT、PPO／GRPO、on-policy 蒸餾、讓 agent 跑實驗，以及怎麼選和搭配",
+  "10": "演繹與歸納式開發、評估當唯一依據、Terminal-Bench 任務範例、任務資料夾格式、寫指令與驗證器、環境設計、防 reward hacking、執行基礎設施、版本管理",
+  "11": "執行軌跡、示範、挖掘與合成資料、可驗證任務、模擬使用者與環境、reward hacking、背題、對 harness 過擬合、訓練動態",
+  "12": "任務效度與難度、軌跡篩選、標註過的失敗、精選與規模、恢復行為、資料多樣性，以及一份篩選清單",
+  "13": "基準基礎、任務／環境／驗證器設計、評估流程、案例、基準品質與生命週期、可重現、不確定性、成本與誠實回報",
+  "15": "驗證與評分器類型、文字／偏好／動作評審、位置與長度偏誤、AutoMetrics、用人工校準、pass@k 與 pass^k、小樣本估計",
+  "17": "威脅建模、agent 意外、注入與濫用、內部威脅、共謀、適應性攻擊、架構防禦、CaMeL、執行期監控、可擴展監督、人的主導權",
+  "18": "終端機 coding agent、程式合成、HumanEval、InterCode、SWE-bench、SWE-agent 的介面設計，以及更新的基準",
+  "19": "混合主動、常駐觀察、GUM 與 GUMBO、用 NAPsack／LongNAP 預測下一步、主動介入的評估、本機觀察的隱私界線"
+ },
+ "CZ": {
+  "01a": "agent 的歷史",
+  "01b": "Reflexion、多 agent 辯論與協調",
+  "01c": "誰決定步驟：Agentless、SWE-agent、AlphaCode 2",
+  "01d": "惡意彈窗與動作驗證",
+  "01e": "PrivacyLens：agent 分享了不該分享的",
+  "01f": "Mom Test、問法與模型討好",
+  "02a": "從輸入 token 到下一個 token（實例）",
+  "02b": "推論與訓練手算一遍",
+  "03a": "對檢索段落做邊際化",
+  "03b": "索引",
+  "04a": "τ²-Bench 與雙方控制"
+ }
+}

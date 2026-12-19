@@ -1,0 +1,25 @@
+p1: How to Trust Your AI Agents Evaluation when generation is cheap ? 
+p2: A quick poll                                                            Review every line                                          YOLO Who reads everything an agent                              Who has merged or sent agent 
+p3: Generation is cheap. Verification is expensive. Every era of AI has depended on the source (who) and expense (time, money) of obtaining ground truth. 
+p4: Part 1 · How evaluation shaped the field                    Ground truth: the presenter’s say-so The demo era Success = impressive demo. SHRDLU, ELIZA, expert systems. Each worked 
+p5: Part 1 · How evaluation shaped the field                                              Rung 1 · Human labels The task era STEP 1                          STEP 2                       STEP 3                      STEP 4 Define a                        Pay humans                   Train a model               Report 
+p6: Part 1 · How evaluation shaped the field                                 Rung 1 · Human labels Bigger datasets SQuAD 2016 
+p7: Part 1 · How evaluation shaped the field                                            Rung 1 · Human labels Saturation Years from release to human-level performance MNIST 
+p8: Part 2 · Agent benchmarks                                                                    Rung 2 · Enviro From labels to environments Predict                                                         Act action 
+p9: Part 2 · Agent benchmarks                                                                            Rung 2 � WebShop (2022) 1M+              ~12K real products    instructions written by people 
+p10: Part 2 · Agent benchmarks                                                                               Rung  SWE-bench (2023) Principle                               Left open 2,000+ 2% → 90%+                                              Real tasks, checked by running 
+p11: Part 2 · Agent benchmarks                                                                              Rung 4 τ-bench (2024) Metric                                               Principle                                           Lesso pass^k: the agent solves the same                    Simulate the user, then check the                   Capab 
+p12: Part 2 · Agent benchmarks The verification ladder RUNG 5 RUNG 4 
+p13: Part 2 · Agent benchmarks                                                                        Rung 4 · Si Current landscape Professional work                     Coding and terminal GDPval      Finance Agent             SWE-bench Pro 
+p14: Part 2 · Agent benchmarks                                                                                     Time horizons Length of task an agent finishes half the time (log scale) 4–7 months 
+p15: Part 3 · What’s next The verification problem Errors are subtle and nuanced 1   Hard for a person to spot 
+p16: Part 3 · What’s next Two pillars Easy to verify                     Hard to verify PILLAR 1 
+p17: Pillar 1 · Reliability Evaluation as a continuous process 1. Deploy                                   2. Log every run   Living benchmarks New tasks added all the time, like SWE-bench-Live 
+p18: Pillar 1 · Reliability Reliability as a metric Both score the same on a single try, Agent A                  Agent B 
+p19: Pillar 1 · Reliability Testing at scale 1,000s or millions of simulated runs per agent 
+p20: Pillar 1 · Reliability Scoring the whole trajectory 1. Read the         2. Look up the          3. Skip the ID     4. Cancel the     5. Refund to a           6. T request                order                   check              order            new card            user it 
+p21: Pillar 2 · Trust How we already trust  People            Software                  Agents Track record       Tests                               ? 
+p22: Pillar 2 · Trust Show your work Output only                           Output plus evidence Here is the patch. 
+p23: Pillar 2 · Trust Where to look The agent points the reviewer to the few lines that need a 
+p24: Pillar 2 · Trust Earned autonomy Agents get more freedom on a type of task as their track record on it                A good agent also knows w grows, the way driving automation is described in levels. 
+p25: Evaluation in AI has steadily                     RUNG 5 moved from careful human                          Reliability checking to automation.                           measured at scale Evidence with the 

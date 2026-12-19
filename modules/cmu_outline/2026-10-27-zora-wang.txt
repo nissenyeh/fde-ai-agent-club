@@ -1,0 +1,62 @@
+p1: AI Agents for Human Work Zora Wang Carnegie Mellon University 
+p2: More People Using AI Agents for Work “How AI is transforming work at Anthropic.” 2025. 
+p3: Agent Automation Doubles Every 7 Months METR. "Measuring AI Ability to Complete Long Software Tasks." 2025 
+p4: Producing Both Technical and Societal Challenges 
+p5: The Reality Check: What Agents Can or Cannot Do? AI Agents Performing Well on Benchmarks 
+p6: The Reality Check: What Agents Can or Cannot Do? AI Agents Smooth in Computer-Use Activities GPT6 Astra. https://openai.com/index/gpt-6-astra/ 
+p7: The Reality Check: What Agents Can or Cannot Do? Agents Struggle with Real-World Tasks Remote Labor Index: Measuring AI Automation of Remote Work. 2025 
+p8: The Reality Check: What Agents Can or Cannot Do? Misaligned Agent Development with Human Work Only takes 5% of human employment 
+p9: The Reality Check: What Agents Can or Cannot Do? Agents Fail to Collaborate with Humans CollabSkill   AutoAgent Rank          Rank 
+p10: The Reality Check: What Agents Can or Cannot Do? Agents Struggle to Fit Human Workflows NANDA, MIT. "State of AI in Business 2025." 2025 
+p11: People Use AI Agents for a Small Portion of Work “How AI is transforming work at Anthropic.” 2025. 
+p12: Fair Automation Measure? Desired Success Rate? METR. "Measuring AI Ability to Complete Long Software Tasks." 2025 
+p13: The Society Reacts in Different Ways 
+p14: The Reality Check: Both Promises and Issues in Agents ● How did we make agents capable for work? ○ Tasks, environments, and evaluation ○ What we still need to work on 
+p15: How Did We Make Agents Capable? 
+p16: Main Components: Environment, Task, Evaluation Task ✓ Document states the importance of privacy 
+p17: Main Components: Environment, Task, Evaluation Task ✓ Document states the importance of privacy 
+p18: The O*NET Database for U.S. Occupations Each job is a collection of tasks 
+p19: Tasks: Expert Annotation for U.S. Jobs Hire industry professionals Average 14 years of 
+p20: Tasks: Expert Annotation for Remote Labor Markets O*NET has limitations Remote labor markets: long tail work 
+p21: Tasks: Automating Tasks that Align with Human Will ●      Human want to do: polish a position piece ●      Human don’t want to do: clean large volume of data Yuetai Li, et al., "JobBench: Aligning Agent Work with Human Will". 2026 
+p22: Task: Automatic Collection of Human Activities 22.5K traces ● 12K windows ● 5K mac 
+p23: Tasks: Agent-Powered Synthesis (for Training) Web Browsing: Agent exploring the web environments to create and solve tasks Murty, Shikhar, et al. "Bagel: Bootstrapping agents by guiding exploration with language." 2024 NNetNav: Unsupervised Learning of Browser Agents Through Environment Interaction in the Wild 
+p24: Many Benchmarks Lack Construct Validity Definition (Construct Validity). The degree to which a benchmark score provides evidence for making claims about the target phenomenon. Bean et al., "Measuring What Matters: Construct Validity in Large Language Model Benchmarks". 2025 
+p25: Most Benchmarks Don’t Measure What Matters Only takes 5% of human employment Over-centralized to 
+p26: Main Components: Environment, Task, Evaluation Task ✓ Document states the importance of privacy 
+p27: Environment: Manually Deploy Open-Source Software Open-source versions of target software, for reproducibility Xu et al., "TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks". 2024 
+p28: Automatically Deploy Open-Source Software GDP-grounded software selection Automatic download with coding agents Aggarwal et al., "Gym-Anything: Turn Any Software into an Agent Environment". 2026 
+p29: Loading Data into Environment Approaches                                  Desired Properties ●   Scrape real data (TAC, WebArena)        ●   Realistic: match real-world human worker activities 
+p30: File-Centric Environments Construct data files in the codebase/directory With necessary library packaging Merrill et al., "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces". 202 
+p31: Environment: Issues in Limited-Sourced Software 
+p32: Environment: Issues in Limited Access to Realistic Data 
+p33: Main Components: Environment, Task, Evaluation Task ✓ Document states the importance of privacy 
+p34: Evaluation: The Spectrum of Human Work Verifiable                              Fuzzy Solving          Data Interior 
+p35: Evaluation: Execution for “Verifiable” Tasks John Yang, et al.. "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?" 2023 
+p36: Evaluation: For Open-Ended Human Work Verifiable                                     Fuzzy Solving         Data Interior 
+p37: Execution Doesn’t Work for Open-Ended Tasks Limited to rule-based checks, impossible for advance semantic measures Frank Xu, et al.. "TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks". 2024 
+p38: LLM-as-a-Judge with Rubrics Human-expert annotated rubrics (actual list much longer than this) Tejal Patwardhan, et al. “GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks. 
+p39: Using LLMs to Generate Rubrics Requires Careful prompting, better multi-faceted 
+p40: Evolving Rubrics Powered by LMs (mostly for training) Generate harder rubrics by contrasting agent rollouts Continually providing new learning signals for agents Rulin Shao, et al. “DR Tulu: Reinforcement Learning with Evolving Rubrics for Deep Research.” 2025 
+p41: Evolving Rubrics from Human Interaction Signals Transforming human-agent interaction signals into gradable rubrics Zora Wang, et al. “Efficient Test-Time Adaptation through Human-AI Interaction.” 2026 
+p42: Eval Challenge: LLM-as-a-Judge Scales but is Biased Many other issues: ● Random 
+p43: Eval Challenge: Hard to Come Up with Perfect Rubrics Still model and user specific Zora Wang, et al., "Efficient Test-Time Adaptation through Human-Agent Interaction". 2026 
+p44: Benchmark-Based Evaluation: Reliability, Drift and Cost ● Evaluation is expensive and a moving target "Why SWE-bench Verified no longer measures frontier coding capabilities". 2026 
+p45: Benchmark-Based Evaluation: Reliability, Drift and Cost ● Evaluation is expensive and a moving target ● Static benchmark 
+p46: Capable Agents Are Not Enough for Human Work 
+p47: Human-Agent Interaction Under Various Modes Yijia Shao, et al. "Future of Work with AI Agents: Auditing Automation and Augmentation Potential across the U 
+p48: Collaboration & Interaction with Humans Allowing user control and steering at task execution time Faria Huq, et al. "CowPilot: A Framework for Autonomous and Human-Agent Collaborative Web Navigation." 2025 
+p49: Automatically Identify & Adapt to User Interaction Mode Train agents to be aware of ●      user interaction 
+p50: Agents Can Be Very Inefficient Huge redundancy in agentic systems ●     Esp. multi-agents "On the Navier–Stokes Millennium Prize Problem." OpenAI. 2026 
+p51: Privacy, Safety, Security, and More 
+p52: Static Benchmarking May Not Work for Agent Safety ●     Many safety issues need to be empirically found over 2x more safety 
+p53: Agents Are Automating Away Humans’ Joy at Work Ranjit, et al. "Are We Automating the Joy Out of Work? Designing AI to Augment Work, Not Meaning." 2026 
+p54: Future of Work with AI Agents 
+p55: AI Continue to Impact Labor Market ~80% of the U.S. workforce could have at least 10% of their work tasks affected Most affected tasks: writing and programming. Higher-income jobs (e.g., translators, tax consultants, and web designers) 
+p56: Somehow AI is Take Away Humans’ Jobs 
+p57: Automation Is Not All About Replacement Many imperfect places in human work Human expressed automation desire in 46% of occupational tasks 
+p58: Human Work is Not a Fixed, Finite Set Daron Acemoglu and Pascual Restrepo. "Automation and New Tasks: How Technology Displaces and Reinstates". Jour 
+p59: Human Work Will Change ●   Some tasks will be automated, related skills will de-value ●   Humans need to be adaptive 
+p60: Human Work Will Change, and Early-Career Workers May Be Less Fortunate ●      Some tasks will be automated, related skills will de-value 
+p61: Human Work is Part of Training and Learning 
+p62: AI Agents for Human Work ● The reality check: what agents cannot do ● How we made agents capable at work 

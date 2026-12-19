@@ -1,0 +1,94 @@
+p1: Computer Use Agents JY Koh 11-768: AI Agents 15 Sep 2026 
+p2: 01 / COMPUTER USE AGENTS Computer Use Agents (CUAs) CUAs observe rendered GUIs, execute actions, and checks what changed. BROWSER                     DESKTOP                     MOBILE 
+p3: 01 / COMPUTER USE AGENTS Observe, Reason, Act USER TASK input 
+p4: 01 / COMPUTER USE AGENTS Observe, Reason, Act “BUY A BLUE MUG” input 
+p5: 01 / COMPUTER USE AGENTS Observe, Reason, Act “BUY A BLUE MUG” input 
+p6: 01 / COMPUTER USE AGENTS Observe, Reason, Act “BUY A BLUE MUG” input 
+p7: 01 / COMPUTER USE AGENTS Observe, Reason, Act “BUY A BLUE MUG” input 
+p8: 01 / COMPUTER USE AGENTS Observe, Reason, Act STEP 1                                           STEP 2                                            STEP 3 ◀ ○   studio.shop / mugs                         ◀ ○   studio.shop / blue-mug                      ◀ 
+p9: 01 / COMPUTER USE AGENTS A Brief History of CUAs: Toy Environments Learning to use greatly simpliﬁed toy web 
+p10: 01 / COMPUTER USE AGENTS A Brief History of CUAs: Toy Environments Shopping with real products and 
+p11: 01 / COMPUTER USE AGENTS A Brief History of CUAs: Realistic Environments From toy tasks to realistic 
+p12: 01 / COMPUTER USE AGENTS A Brief History of CUAs: Realistic Environments Full (realistic) desktop workﬂows 
+p13: 01 / COMPUTER USE AGENTS A Brief History of CUAs: Realistic Envs and Data MYPCBENCH Realistic apps with 
+p14: 01 / COMPUTER USE AGENTS A Brief History of CUAs: Realistic Envs and Data CUA-WORLD Real software, 
+p15: 01 / COMPUTER USE AGENTS A Brief History of CUAs: Real World Use GPT-6 ASTRA Very capable and fast, 
+p16: Benchmarks & Evaluation 
+p17: 02 / BENCHMARKS What should count as success? The same task can be evaluated in multiple diﬀerent ways. ACTION                             OUTCOME                            PROCESS 
+p18: 02 / BENCHMARKS Benchmarks From predicting one action to completing extended workﬂows. 02A                                            02B 
+p19: 02A / STATIC EVALUATIONS Static evals: Was this action correct? TASK:             Add a blue mug under $20 to the cart. Do not purchase. SCREENSHOT                                 REFERENCE RULE                                      STEP SCORE 
+p20: 02A / STATIC EVALUATIONS ScreenSpot-Pro: Grounding in professional UIs BENCHMARK STATS 1,581 
+p21: 02A / STATIC EVALUATIONS ScreenSpot-Pro: Grounding in professional UIs TASK:            Construct a UV sphere mesh. SCREENSHOT / BLENDER                                GROUND TRUTH 
+p22: 02A / STATIC EVALUATIONS Mind2Web: Oﬄine generalization across the web BENCHMARK STATS 2,350 
+p23: 02A / STATIC EVALUATIONS Mind2Web: Oﬄine generalization across the web TASK:            Rent a car in Brooklyn–Central, NY, for April 9–15. RECORDED SCREENSHOT / UNITED                                          GROUND-TRUTH ACTION 
+p24: 02 / BENCHMARKS Benchmarks From predicting one action to completing extended workﬂows. 02A                                            02B 
+p25: 02B / END-TO-END EVALUATIONS (WEB) Programmatic state: Test the resulting world TASK:              Add a blue mug under $20 to the cart. Do not purchase. FINAL APP STATE                               EXECUTABLE CHECKS                               TASK REWARD 
+p26: 02B / END-TO-END EVALUATIONS (WEB) WebArena: Reproducible sites, executable goals BENCHMARK STATS 812 
+p27: 02B / END-TO-END EVALUATIONS (WEB) WebArena: Reproducible sites, executable goals TASK:            Create an empty repository named awesome_llm_reading. OFFICIAL DEMO / CREATED PROJECT                                          PROGRAMMATIC VERIFIER 
+p28: 02B / END-TO-END EVALUATIONS (WEB) VisualWebArena: Vision is part of the task BENCHMARK STATS 910 
+p29: 02B / END-TO-END EVALUATIONS (WEB) LLM / VLM judging: Evaluate the evidence TASK:              Add a blue mug under $20 to the cart. Do not purchase. OBSERVED EVIDENCE                             LLM / VLM + RUBRIC                               JUDGMENT 
+p30: 02B / END-TO-END EVALUATIONS (WEB) WebVoyager: Live web, open-ended outcomes BENCHMARK STATS 643 
+p31: 02B / END-TO-END EVALUATIONS (WEB) WebVoyager: Live web, open-ended outcomes TASK:            Find the most-starred GitHub project for climate-change data visualization. PUBLISHED TRACE / GITHUB SEARCH                                                  VLM JUDGE INPUTS 
+p32: 02B / END-TO-END EVALUATIONS (WEB) Online-Mind2Web: Live sites expose benchmark drift BENCHMARK STATS 300 
+p33: 02B / END-TO-END EVALUATIONS (WEB) Human review: Resolve ambiguous outcomes TASK:              Add a blue mug under $20 to the cart. Do not purchase. REVIEW EVIDENCE                                            INDEPENDENT REVIEW           ADJUDICATION 
+p34: 02 / BENCHMARKS Benchmarks From predicting one action to completing extended workﬂows. 02A                                            02B 
+p35: 02C / END-TO-END EVALUATIONS (DESKTOP, MOBILE) OSWorld: Real desktops, custom end-state checks BENCHMARK STATS 369 
+p36: 02C / END-TO-END EVALUATIONS (DESKTOP, MOBILE) OSWorld: Real desktops, custom end-state checks TASK:             Update the bookkeeping sheet using the receipts in the provided folder. PAPER EXAMPLE / UPDATED WORKBOOK                                                 REFERENCE FILE + RULES 
+p37: 02C / END-TO-END EVALUATIONS (DESKTOP, MOBILE) WindowsAgentArena: Windows at cloud scale BENCHMARK STATS 154 
+p38: 02 / BENCHMARKS Benchmarks From predicting one action to completing extended workﬂows. 02A                                            02B 
+p39: 02D / LONG HORIZON COMPUTER USE Hybrid / trajectory: Check outcome and process TASK:            Add a blue mug under $20 to the cart. Do not purchase. ACTION TRACE                                           TWO KINDS OF CHECK    FINAL VERDICT 
+p40: 02D / LONG HORIZON COMPUTER USE Odysseys: Long-horizon tasks on the live web BENCHMARK STATS 200 
+p41: 02D / LONG HORIZON COMPUTER USE Odysseys: Score progress across the whole trip TASK:             Plan a Palm Springs wedding trip, compare airports, and build an itinerary. Flights                          Drive window                          Hotel if needed                Car rent 
+p42: 02D / LONG HORIZON COMPUTER USE OSWorld 2.0: Hours-long workﬂows BENCHMARK STATS 108 
+p43: 02D / LONG HORIZON COMPUTER USE OSWorld 2.0: A ﬁle can exist and still be wrong TASK:             Build a FreeCAD support bracket and export a STEP model matching the drawing. REFERENCE DRAWING / STEP 27                                            EXPORTED MODEL / STEP 251 
+p44: 02D / LONG HORIZON COMPUTER USE OSWorld 2.0: Modeling a part in SolveSpace TASK:            Recreate a mechanical part from the reference video’s dimensions and steps, then save it as Koh, Sep 2026 · What’s the Point of Computer Use Agents? · GPT-6 Astra demo (30×)                         
+p45: 02D / LONG HORIZON COMPUTER USE CUA-World-Long: One hard task per software BENCHMARK STATS 200 
+p46: Modeling 
+p47: 03 / MODELING A VLM predicts actions from visual history CONTEXT AT STEP 0 “Buy a blue 
+p48: 03 / MODELING A VLM predicts actions from visual history CONTEXT AT STEP 0 “Buy a blue 
+p49: 03 / MODELING A VLM predicts actions from visual history APPEND ACTION 0 TO THE TRAJECTORY “Buy a blue 
+p50: 03 / MODELING A VLM predicts actions from visual history CONTEXT AT STEP 1 studio.shop / blue-mug 
+p51: 03 / MODELING A VLM predicts actions from visual history CONTEXT AT STEP 1 studio.shop / blue-mug 
+p52: 03 / MODELING A VLM predicts actions from visual history APPEND ACTION 1 TO THE TRAJECTORY studio.shop / blue-mug 
+p53: 03 / MODELING A VLM predicts actions from visual history CONTEXT AT STEP t studio.shop / cart 
+p54: 03 / MODELING A VLM predicts actions from visual history CONTEXT AT STEP t studio.shop / cart 
+p55: 03 / MODELING A VLM predicts actions from visual history CONTEXT AT STEP t studio.shop / cart 
+p56: 03 / MODELING A VLM predicts actions from interleaved tokens TOKENIZED CONTEXT AT STEP t INSTRUCTION                                      TURN 0                                                        
+p57: 03 / MODELING Frontier CUAs: Similar observations, diﬀerent actions MODEL                                   ACTION INTERFACE                                            OUTPUT FOR Python / PyAutoGUI                                          pyautogui.click(x, y) 
+p58: Training 
+p59: 04 / TRAINING Training Stages Pre-training                                                           Post-training (SFT)               Post- UI ELEMENTS                           ACTIONS                              HUMAN DEMOS           SYNTHETIC DAT 
+p60: 04 / TRAINING Pre-training: UI elements and actions UI ELEMENTS / GROUNDING                                       ACTION PREDICTION CLICK 
+p61: 04 / TRAINING Post-training (SFT): Imitate useful trajectories HUMAN DATA                                                                      SYNTHETIC DATA AxTree 
+p62: 04 / TRAINING Demonstration data: More scale, richer trajectories Human and synthetic traces now cover longer, more diverse workﬂows. 2023                      2023                       2024                    2024          2024          2025  
+p63: 04 / TRAINING Post-training (RL): Learn from scored rollouts Goal: Find a blue mug, check delivery, and add it to the cart. POLICY ACTION 0                                       POLICY ACTION 1                                        P 
+p64: 04 / TRAINING RL Training TASK:                        Add one blue mug under $20 to the cart; do not check out. ◀ ○   studio.shop / mugs                                          ◀ ○   studio.shop / blue-mug         
+p65: 04 / TRAINING We need simulated environments for RL TASK:              Book an airport ride for my upcoming Jamaica ﬂight. REAL MONEY 
+p66: 04 / TRAINING CUA-Gym: Build reusable, resettable mock applications 94 MOCK WEB APPS / PLAN → IMPLEMENT → TEST Inject initial state                      Inspect ﬁnal state               Reset each session 
+p67: 04 / TRAINING CUA-Gym: Co-generate tasks, states, and rewards ~32K VERIFIED TUPLES / 110 ENVIRONMENTS Generate the world and its reward independently—then test that they agree. 
+p68: 04 / TRAINING CUA-Gym: How much training data? 94 MOCK WEB APPS + 16 DESKTOP APPS 110 
+p69: 04 / TRAINING CUA-Gym: Veriﬁed rollouts improve the policy 3,578 SFT DEMOS → GSPO ON 10,858 VERIFIED TUPLES OSWorld Performance: 62.2 → 72.6% 
+p70: 04 / TRAINING Gym-Anything: Create and audit real software setups SELECT SOFTWARE / CREATE ↔ AUDIT 200                                                  3                       10K+ 
+p71: 04 / TRAINING Gym-Anything: Scale tasks, then verify trajectories PROPOSE + AMPLIFY                       CHECKLIST-BASED VERIFICATION Execute seed tasks                      Privileged evidence + weighted checklist 
+p72: 04 / TRAINING Gym-Anything: Environments across real software REAL INSTALLED SOFTWARE / LINUX · WINDOWS · ANDROID 200 
+p73: 04 / TRAINING Gym-Anything: Distill successful trajectories KIMI-K2.5 TEACHER → QWEN3-VL-2B-THINKING STUDENT ~2,000 
+p74: 04 / TRAINING Training Stages Pre-training                                                           Post-training (SFT)                     UI ELEMENTS                           ACTIONS                              HUMAN DEMOS           SYNTHETIC DAT 
+p75: 05 / SUMMARY Summary 1 CUAs operate directly on the GUI 
+p76: What’s remaining? 
+p77: 05 / WHAT’S REMAINING Speed + Cost FASTER CUAS REQUIRE BOTH SYSTEMS AND MODEL IMPROVEMENTS Long contexts are expensive 
+p78: 05 / WHAT’S REMAINING Personalization: Adapt to the user GUM: INFER THE USER’S CONTEXT                                            MYPCBENCH: A PERSONAL DIGITAL LIFE Personal context changes                                         Memory must be revisable            User cont 
+p79: 05 / WHAT’S REMAINING Infrastructure + UX CODEX: BACKGROUND COMPUTER USE Don’t block the user 
+p80: 05 / WHAT’S REMAINING Multi-Agent Systems MACU: PLAN → PARALLELIZE → REPLAN Divide work by dependencies 
+p81: Thanks! 
+p82: APPENDIX / REFERENCE Appendix: Benchmarks WEB + STATIC EVALUATION                                                                          DESKTOP, MOBI MiniWoB / MiniWoB++                                                                              OSWorld / Ver 
+p83: APPENDIX / REFERENCE Appendix: Modeling / Training MODELS + GROUNDING                                                                             DATA + TRAINING OS-Atlas                                                                                       OpenCUA / Agent 
+p84: APPENDIX / REFERENCE Appendix: Systems AGENT LOOPS + ORCHESTRATION                                                                            FRAMEWO ReAct                                                                                                  Browser 
+p85: APPENDIX / REFERENCE Appendix: Products OPENAI + ANTHROPIC                                                                                     OTHER P Codex Computer Use (OpenAI blog)                                                                       Grok Bo 
+p86: 02A / STATIC EVALUATIONS Android in the Wild: Scale without end-state checks BENCHMARK STATS 715K 
+p87: 02A / STATIC EVALUATIONS AndroidControl: Diverse apps, paired instructions BENCHMARK STATS 15,283 
+p88: 02A / STATIC EVALUATIONS AgentNetBench: An oﬄine desktop proxy BENCHMARK STATS 100 
+p89: 02C / END-TO-END EVALUATIONS (DESKTOP, MOBILE) WorkArena: Enterprise tasks with validators BENCHMARK STATS 33 
+p90: 02C / END-TO-END EVALUATIONS (DESKTOP, MOBILE) WorkArena++: Compositional enterprise workﬂows BENCHMARK STATS 682 
+p91: 02C / END-TO-END EVALUATIONS (DESKTOP, MOBILE) AndroidWorld: Parameterized mobile state BENCHMARK STATS 116 
+p92: 02C / END-TO-END EVALUATIONS (DESKTOP, MOBILE) MobileWorld: Cross-app, user, and MCP tasks BENCHMARK STATS 201 
+p93: 02D / LONG HORIZON COMPUTER USE MyPCBench: One person's cross-app digital life BENCHMARK STATS 184 
+p94: 02D / LONG HORIZON COMPUTER USE WeaveBench: Hybrid GUI + CLI trajectories BENCHMARK STATS 114 

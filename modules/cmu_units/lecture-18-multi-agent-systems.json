@@ -1,0 +1,78 @@
+{
+ "deck": "lecture-18-multi-agent-systems",
+ "pages": 44,
+ "units": [
+  {
+   "zh": "講題與講者",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "Multi-agent Systems 講題"
+  },
+  {
+   "zh": "多 agent 與角色分工",
+   "pages": [
+    2,
+    7
+   ],
+   "kind": "content",
+   "slides": "多 agent 定義、三個用途、角色分工、ChatDev、實作"
+  },
+  {
+   "zh": "辯論與 subagent 委派",
+   "pages": [
+    8,
+    15
+   ],
+   "kind": "content",
+   "slides": "預設角色的限制、多 agent 辯論、subagent、MACU"
+  },
+  {
+   "zh": "非同步協調與 swarm",
+   "pages": [
+    16,
+    25
+   ],
+   "kind": "content",
+   "slides": "CAID、Blackboard、DeLM、GitSwarm、群體溝通"
+  },
+  {
+   "zh": "與人互動：使用者模擬器",
+   "pages": [
+    26,
+    32
+   ],
+   "kind": "content",
+   "slides": "SWEET-RL、使用者模擬器、PPP、simulator collapse"
+  },
+  {
+   "zh": "湧現溝通與模擬社會",
+   "pages": [
+    33,
+    37
+   ],
+   "kind": "content",
+   "slides": "GlossoGen、目錄名溝通、Magentic Marketplace、小鎮"
+  },
+  {
+   "zh": "訓練與評估環境",
+   "pages": [
+    38,
+    43
+   ],
+   "kind": "content",
+   "slides": "表達不確定性、資訊尋找遊戲與校準、用辯論建立信任"
+  },
+  {
+   "zh": "總結回顧",
+   "pages": [
+    44,
+    44
+   ],
+   "kind": "logistics",
+   "slides": "多 agent 系統三個用途回顧"
+  }
+ ]
+}

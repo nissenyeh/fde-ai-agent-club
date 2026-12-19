@@ -1,0 +1,7 @@
+{"lecture": 3, "pages": 63, "units": [
+ {"zh": "公告與期末專題選題", "pages": [1, 8], "kind": "logistics", "slides": "候補與旁聽、本講大綱、專題選題、範例題目、組隊與成功建議", "wiki": null},
+ {"zh": "為什麼要 RAG：retriever 加 generator", "pages": [9, 21], "kind": "content", "slides": "LLM 的知識缺口、retriever-reader 架構、原始 RAG、DPR 加 BART、RAG 變體", "wiki": {"heading": "Part 1: Why RAG and how the pipeline works (slides 9-22)", "anchor": "part-1-why-rag-and-how-the-pipeline-works-slides-9-22", "file": "lectures/03-rag-and-agents.md"}},
+ {"zh": "索引：chunking 與向量搜尋", "pages": [22, 38], "kind": "content", "slides": "embedding 種類、chunking、contextual retrieval、late chunking、RAPTOR、GraphRAG、HNSW", "wiki": {"heading": "Part 2: Indexing - what can the retriever search? (PDF pages 23-38)", "anchor": "part-2-indexing---what-can-the-retriever-search-pdf-pages-23-38", "file": "lectures/03-rag-and-agents.md"}},
+ {"zh": "檢索、排序與評估指標", "pages": [39, 54], "kind": "content", "slides": "BM25、DPR、Hit@k／MRR／nDCG、hybrid search、reranking、ColBERT、快慢 retriever", "wiki": {"heading": "Part 3: Retrieval, ranking, and measurement (PDF pages 40-54)", "anchor": "part-3-retrieval-ranking-and-measurement-pdf-pages-40-54", "file": "lectures/03-rag-and-agents.md"}},
+ {"zh": "agentic RAG 與 RAG 的失敗點", "pages": [55, 63], "kind": "content", "slides": "把檢索放進 agent 迴圈、Self-RAG、CRAG、Search-R1、RAG 三類失敗", "wiki": {"heading": "Part 4: Agentic RAG - retrieval inside the loop (PDF pages 56-61)", "anchor": "part-4-agentic-rag---retrieval-inside-the-loop-pdf-pages-56-61", "file": "lectures/03-rag-and-agents.md"}}
+]}

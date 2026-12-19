@@ -1,0 +1,96 @@
+{
+ "deck": "lecture-06-coding-agents",
+ "pages": 82,
+ "units": [
+  {
+   "zh": "課程開場",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "講題封面：從程式碼補全到軟體工程"
+  },
+  {
+   "zh": "訓練會寫程式的模型",
+   "pages": [
+    2,
+    18
+   ],
+   "kind": "content",
+   "slides": "三要素、pre-training 資料與 tokenizer、StarCoder、mid-training、FIM infilling"
+  },
+  {
+   "zh": "評估程式碼與從測試學習",
+   "pages": [
+    19,
+    30
+   ],
+   "kind": "content",
+   "slides": "BLEU、CodeBLEU、執行測試、HumanEval、pass@k、從測試結果做 RL"
+  },
+  {
+   "zh": "Agentic coding：定位、修改、驗證",
+   "pages": [
+    31,
+    37
+   ],
+   "kind": "content",
+   "slides": "單步到多步、localize–edit–verify 迴圈實例、Agentless 固定流程"
+  },
+  {
+   "zh": "coding agent 的工具組",
+   "pages": [
+    38,
+    45
+   ],
+   "kind": "content",
+   "slides": "只用 shell、sed 編輯、整檔與搜尋取代、diff 格式、找程式碼、依賴圖"
+  },
+  {
+   "zh": "評估與訓練 coding agent",
+   "pages": [
+    46,
+    54
+   ],
+   "kind": "content",
+   "slides": "SWE-bench、可執行訓練任務、多步 RL、SWE-Gym、SWE-smith、多 harness"
+  },
+  {
+   "zh": "前端開發",
+   "pages": [
+    55,
+    59
+   ],
+   "kind": "content",
+   "slides": "瀏覽器驗證、browser agent vs Playwright、前端修復、視覺 issue 評估"
+  },
+  {
+   "zh": "更廣的軟體開發任務",
+   "pages": [
+    60,
+    72
+   ],
+   "kind": "content",
+   "slides": "開發者時間分配、定位、建 app、Commit0、維護、測試、CI 修復、Hybrid-Gym"
+  },
+  {
+   "zh": "預測程式行為與總結",
+   "pages": [
+    73,
+    81
+   ],
+   "kind": "content",
+   "slides": "預測執行結果、何時有幫助、CWM、Code World Models、開放問題、設計總結"
+  },
+  {
+   "zh": "提問與下堂預告",
+   "pages": [
+    82,
+    82
+   ],
+   "kind": "logistics",
+   "slides": "提問與下堂課預告：GUI agents"
+  }
+ ]
+}

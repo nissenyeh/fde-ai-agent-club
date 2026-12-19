@@ -1,0 +1,87 @@
+{
+ "deck": "lecture-04-memory-and-skills",
+ "pages": 46,
+ "units": [
+  {
+   "zh": "課程開場",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "講題封面：agent 怎麼不用每次從頭來"
+  },
+  {
+   "zh": "記憶與 skill 的基本分類",
+   "pages": [
+    2,
+    6
+   ],
+   "kind": "content",
+   "slides": "共通任務結構、更新 agent 的位置、episode／fact／skill、記憶 vs skill"
+  },
+  {
+   "zh": "人寫的 skill：SKILL.md",
+   "pages": [
+    7,
+    11
+   ],
+   "kind": "content",
+   "slides": "skill 是什麼、python-review 範例、progressive disclosure 的索引與載入"
+  },
+  {
+   "zh": "人寫 skill 的效果與來源",
+   "pages": [
+    12,
+    15
+   ],
+   "kind": "content",
+   "slides": "SkillsBench 成績與限制、skill 套件來源、OpenHands code-review 案例"
+  },
+  {
+   "zh": "記憶：事實、教訓與經驗",
+   "pages": [
+    16,
+    20
+   ],
+   "kind": "content",
+   "slides": "MemGPT 外部記憶、Mem0 衝突處理、Reflexion、ExpeL 等相似軌跡"
+  },
+  {
+   "zh": "自動歸納文字 skill",
+   "pages": [
+    21,
+    28
+   ],
+   "kind": "content",
+   "slides": "skill 是任務片段、Voyager 等前作、線上歸納、生命週期、AWM"
+  },
+  {
+   "zh": "程式碼 skill 與泛化",
+   "pages": [
+    29,
+    36
+   ],
+   "kind": "content",
+   "slides": "文字 vs 程式碼 skill、ASI 可測試與省步數、跨網站泛化、PolySkill"
+  },
+  {
+   "zh": "skill 的生命週期與取捨",
+   "pages": [
+    37,
+    45
+   ],
+   "kind": "content",
+   "slides": "從失敗學、ReasoningBank、judge 準確度、過度檢索、整併、SAGE、誰決定"
+  },
+  {
+   "zh": "提問與下堂預告",
+   "pages": [
+    46,
+    46
+   ],
+   "kind": "logistics",
+   "slides": "提問與下堂課預告：Planning"
+  }
+ ]
+}

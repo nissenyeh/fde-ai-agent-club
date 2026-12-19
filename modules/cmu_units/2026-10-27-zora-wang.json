@@ -1,0 +1,87 @@
+{
+ "deck": "2026-10-27-zora-wang",
+ "pages": 62,
+ "units": [
+  {
+   "zh": "講題與講者",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "AI Agents for Human Work 講題"
+  },
+  {
+   "zh": "現實檢驗：agent 能與不能",
+   "pages": [
+    2,
+    14
+   ],
+   "kind": "content",
+   "slides": "職場採用、METR、Remote Labor Index、協作落差、大綱"
+  },
+  {
+   "zh": "任務：工作怎麼變成任務",
+   "pages": [
+    15,
+    25
+   ],
+   "kind": "content",
+   "slides": "三元件、O*NET、專家標註、JobBench、OpenCUA、效度"
+  },
+  {
+   "zh": "環境：軟體與資料",
+   "pages": [
+    26,
+    32
+   ],
+   "kind": "content",
+   "slides": "TheAgentCompany、Gym-Anything、載入資料、資料受限"
+  },
+  {
+   "zh": "評估：從可驗證到開放式",
+   "pages": [
+    33,
+    45
+   ],
+   "kind": "content",
+   "slides": "SWE-bench、GDPval、演化 rubric、judge 偏誤"
+  },
+  {
+   "zh": "能力之外：與人協作",
+   "pages": [
+    46,
+    50
+   ],
+   "kind": "content",
+   "slides": "人機互動模式、CowPilot、辨識互動模式、agent 低效率"
+  },
+  {
+   "zh": "隱私、安全與工作樂趣",
+   "pages": [
+    51,
+    53
+   ],
+   "kind": "content",
+   "slides": "靜態 benchmark 測不出安全問題、自動化奪走工作樂趣"
+  },
+  {
+   "zh": "agent 與工作的未來",
+   "pages": [
+    54,
+    61
+   ],
+   "kind": "content",
+   "slides": "勞動市場影響、自動化非取代、新任務、新進者處境"
+  },
+  {
+   "zh": "總結回顧",
+   "pages": [
+    62,
+    62
+   ],
+   "kind": "logistics",
+   "slides": "本講三段重點回顧"
+  }
+ ]
+}

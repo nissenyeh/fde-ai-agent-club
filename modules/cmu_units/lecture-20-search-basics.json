@@ -1,0 +1,69 @@
+{
+ "deck": "lecture-20-search-basics",
+ "pages": 31,
+ "units": [
+  {
+   "zh": "講題與講者",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "Search over Trajectories 講題"
+  },
+  {
+   "zh": "重複取樣與 pass@k",
+   "pages": [
+    2,
+    8
+   ],
+   "kind": "content",
+   "slides": "平行取樣、溫度、coverage、pass@k、挑選候選的困難"
+  },
+  {
+   "zh": "選出答案：驗證與投票",
+   "pages": [
+    9,
+    15
+   ],
+   "kind": "content",
+   "slides": "reward model、Best-of-N、Self-consistency"
+  },
+  {
+   "zh": "迭代修正",
+   "pages": [
+    16,
+    21
+   ],
+   "kind": "content",
+   "slides": "refinement、軌跡回饋、回饋類型、極限、PDR"
+  },
+  {
+   "zh": "整合到 agent 上",
+   "pages": [
+    22,
+    25
+   ],
+   "kind": "content",
+   "slides": "軌跡摘要、Recursive Tournament Voting、摘要重用"
+  },
+  {
+   "zh": "Harness 最佳化",
+   "pages": [
+    26,
+    30
+   ],
+   "kind": "content",
+   "slides": "agent harness、harness search、WHALE、運算花在哪"
+  },
+  {
+   "zh": "結語與下講預告",
+   "pages": [
+    31,
+    31
+   ],
+   "kind": "logistics",
+   "slides": "Questions、下一講 Advanced search"
+  }
+ ]
+}

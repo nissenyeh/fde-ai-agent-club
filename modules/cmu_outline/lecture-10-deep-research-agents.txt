@@ -1,0 +1,124 @@
+p1: Deep Research Agents Tasks, Benchmarks, and Methods Akari Asai Language Technologies Institute 
+p2: 01 What are Deep Research Agents? 
+p3: 01 / DEEP RESEARCH AGENTS A simple question needs just one search What is Akari Asai’s office number at CMU? 3 
+p4: 01 / DEEP RESEARCH AGENTS A simple question needs just one search What is Akari Asai’s office number at CMU? Search 
+p5: 01 / DEEP RESEARCH AGENTS A simple question needs just one search What is Akari Asai’s office number at CMU?                          LM        GHC 5507 Search 
+p6: 01 / DEEP RESEARCH AGENTS Complex research needs many searches Can AI agents synthesize scientific literature as well as human experts? Asai et al. (2024) 
+p7: 01 / DEEP RESEARCH AGENTS Complex research needs many searches Can AI agents synthesize scientific literature as well as human experts? Asai et al. (2024) 
+p8: 01 / DEEP RESEARCH AGENTS Complex research needs many searches Can AI agents synthesize scientific literature as well as human experts? Plan 
+p9: 01 / DEEP RESEARCH AGENTS Complex research needs many searches Can AI agents synthesize scientific literature as well as human experts? Search 
+p10: 01 / DEEP RESEARCH AGENTS Complex research needs many searches Can AI agents synthesize scientific literature as well as human experts? Reflect 
+p11: 01 / DEEP RESEARCH AGENTS Complex research needs many searches Can AI agents synthesize scientific literature as well as human experts? FINAL ANSWER 
+p12: 01 / DEEP RESEARCH AGENTS Today’s lecture Evaluation Benchmarks, rubrics, and citation support 
+p13: 02 Benchmarks & Evaluation 
+p14: 02 / BENCHMARKS Limitations of Classical QA Benchmarks QUESTION who wrote the score for the force awakens 
+p15: 02 / BENCHMARKS Limitations of Classical QA Benchmarks QUESTION who wrote the score for the force awakens                             !   Simple lookup 
+p16: 02 / BENCHMARKS Limitations of Classical QA Benchmarks QUESTION who wrote the score for the force awakens                             !   Simple lookup 
+p17: 02 / BENCHMARKS Limitations of Classical QA Benchmarks QUESTION who wrote the score for the force awakens                             !   Simple lookup 
+p18: 02 / BENCHMARKS Limitations of Classical QA Benchmarks QUESTION who wrote the score for the force awakens                             !   Simple lookup 
+p19: 02 / BENCHMARKS From QA to deep research benchmarks 1 / SEARCH COMPLEXITY                2 / DOMAIN EXPERTISE Simple lookup                        General domain 
+p20: 02 / BENCHMARKS From QA to deep research benchmarks 1 / SEARCH COMPLEXITY                2 / DOMAIN EXPERTISE Simple lookup                        General domain 
+p21: 02 / BENCHMARKS BrowseComp: building many‑search questions 1,266 human‑written questions CREATE THE QUESTION 
+p22: 02 / BENCHMARKS BrowseComp: a question built from clues ORIGINAL QUESTION / CLUES IN READING ORDER Please identify the fictional character who 
+p23: 02 / BENCHMARKS BrowseComp: a question built from clues ORIGINAL QUESTION / CLUES IN READING ORDER Please identify the fictional character who 
+p24: 02 / BENCHMARKS BrowseComp: results Accuracy / reference match (%) GPT‑4o          0.6 
+p25: 02 / BENCHMARKS BrowseComp: results Accuracy / reference match (%) GPT‑4o          0.6 
+p26: 02 / BENCHMARKS More room to search improves accuracy Tongyi DeepResearch on BrowseComp 50.0        Accuracy 
+p27: 02 / BENCHMARKS BrowseComp‑Plus makes the corpus fixed Collect and verify the evidence, then freeze the document collection. BROWSECOMP PAIR                              1 / GATHER EVIDENCE                                2 / HUMAN VERI 
+p28: 02 / BENCHMARKS BrowseComp‑Plus makes the corpus fixed Collect and verify the evidence, then freeze the document collection. BROWSECOMP PAIR                              1 / GATHER EVIDENCE                                2 / HUMAN VERI 
+p29: 02 / BENCHMARKS From QA to deep research benchmarks 1 / SEARCH COMPLEXITY                  2 / DOMAIN EXPERTISE BrowseComp / BrowseComp‑Plus           General domain 
+p30: 02 / BENCHMARKS From QA to deep research benchmarks 1 / SEARCH COMPLEXITY                  2 / DOMAIN EXPERTISE BrowseComp / BrowseComp‑Plus           General domain 
+p31: 02 / BENCHMARKS FinSearchComp: expert‑written questions Focus: complex historical investigation 1 / EXPERTS WRITE                                  2 / ESTABLISH ANSWERS                             3 / INDEP 
+p32: 02 / BENCHMARKS Search benchmarks with domain expertise Domain knowledge + multi‑step evidence gathering MedBrowseComp                           Medicine: link trials, drugs, and regulatory facts. 
+p33: 02 / BENCHMARKS From QA to deep research benchmarks 1 / SEARCH COMPLEXITY                  2 / DOMAIN EXPERTISE BrowseComp / BrowseComp‑Plus           MedBrowseComp 
+p34: 02 / BENCHMARKS From QA to deep research benchmarks 1 / SEARCH COMPLEXITY                  2 / DOMAIN EXPERTISE BrowseComp / BrowseComp‑Plus           MedBrowseComp 
+p35: 02 / BENCHMARKS Research needs multi‑dimensional evaluation Evaluate accuracy, coverage, qualifications, and evidence support. Can AI agents synthesize scientific literature as well as human experts? 
+p36: 02 / BENCHMARKS Research needs multi‑dimensional evaluation Evaluate accuracy, coverage, qualifications, and evidence support. Can AI agents synthesize scientific literature as well as human experts? 
+p37: 02 / BENCHMARKS Research needs multi‑dimensional evaluation Evaluate accuracy, coverage, qualifications, and evidence support. Can AI agents synthesize scientific literature as well as human experts? 
+p38: 02 / BENCHMARKS Similarity metrics can misrank answers Does a higher similarity score select the answer experts prefer? Preference accuracy (%) 
+p39: 02 / BENCHMARKS ScholarQABench: evaluate with expert rubrics Check each rubric item against the answer, then combine the scores. QUESTION 
+p40: 02 / BENCHMARKS ScholarQABench: evaluate with expert rubrics Check each rubric item against the answer, then combine the scores. QUESTION 
+p41: 02 / BENCHMARKS ScholarQABench: evaluate with expert rubrics Check each rubric item against the answer, then combine the scores. QUESTION 
+p42: 02 / BENCHMARKS Do rubric judgments agree with experts? Compare judgments on the same rubric items. Agreement (%) 
+p43: ng Scholarly Question Answering at Scale 02 / BENCHMARKS urvey-Mined Questions and Rubrics ResearchQA: generate rubrics from surveys 
+p44: 02 / BENCHMARKS Generated rubrics can encode the wrong target Evaluate the rubric itself, before using it to evaluate an answer. RESEARCHQA / EXPERT AUDIT                                          WHAT CAN GO WRONG? 
+p45: 02 / BENCHMARKS From QA to deep research benchmarks 1 / SEARCH COMPLEXITY                  2 / DOMAIN EXPERTISE BrowseComp / BrowseComp‑Plus           MedBrowseComp 
+p46: 02 / BENCHMARKS From QA to deep research benchmarks 1 / SEARCH COMPLEXITY                  2 / DOMAIN EXPERTISE BrowseComp / BrowseComp‑Plus           MedBrowseComp 
+p47: 02 / BENCHMARKS DeepResearch Bench: check the citations FACT checks whether the cited page supports each claim. 1 / EXTRACT CLAIM + URL 
+p48: 02 / BENCHMARKS DeepResearch Bench: check the citations FACT checks whether the cited page supports each claim. 1 / EXTRACT CLAIM + URL                                2 / READ THE CITED PAGE       3 / JUDGE SUPPORT 
+p49: 02 / BENCHMARKS DeepResearch Bench: check the citations FACT checks whether the cited page supports each claim. 1 / EXTRACT CLAIM + URL                                2 / READ THE CITED PAGE                   3 / JUDGE SUP 
+p50: 02 / BENCHMARKS From QA to deep research benchmarks 1 / SEARCH COMPLEXITY                  2 / DOMAIN EXPERTISE BrowseComp / BrowseComp‑Plus           MedBrowseComp 
+p51: 03 Agent Modeling 
+p52: 03 / AGENT MODELING Deep research agent inference CONTEXT SO FAR USER / QUESTION 
+p53: 03 / AGENT MODELING Deep research agent inference CONTEXT SO FAR USER / QUESTION       AGENT / REASONING 
+p54: 03 / AGENT MODELING Deep research agent inference CONTEXT SO FAR USER / QUESTION      AGENT / REASONING    AGENT / TOOL CALL 
+p55: 03 / AGENT MODELING Deep research agent inference CONTEXT SO FAR USER / QUESTION      AGENT / REASONING    AGENT / TOOL CALL      TOOL / OUTPUT 
+p56: 03 / AGENT MODELING Deep research agent inference CONTEXT SO FAR USER / QUESTION       AGENT / REASONING    AGENT / TOOL CALL      TOOL / OUTPUT 
+p57: 03 / AGENT MODELING Deep research agent inference CONTEXT SO FAR USER / QUESTION        AGENT / REASONING    AGENT / TOOL CALL      TOOL / OUTPUT     AGENT / REASONING 
+p58: 03 / AGENT MODELING A training recipe for deep research Learn from teacher demonstrations, then from your own attempts. Mid‑training 
+p59: 03 / AGENT MODELING A training recipe for deep research Learn from teacher demonstrations, then from your own attempts. Mid‑training                               Supervised fine‑tuning 
+p60: 03 / AGENT MODELING A training recipe for deep research Learn from teacher demonstrations, then from your own attempts. Mid‑training                               Supervised fine‑tuning    Reinforcement learning 
+p61: 03 / AGENT MODELING Knowledge graphs: entities and relationships A node is an entity; a labeled arrow is a relationship. Carnegie Mellon 
+p62: 03 / AGENT MODELING Knowledge graphs: entities and relationships A node is an entity; a labeled arrow is a relationship. 1975 Turing 
+p63: 03 / AGENT MODELING Data creation: sample a knowledge graph Start with sourced facts; sample a connected subgraph to create a question. 1975 Turing 
+p64: 03 / AGENT MODELING Data creation: sample a knowledge graph Start with sourced facts; sample a connected subgraph to create a question. 1975 Turing 
+p65: 03 / AGENT MODELING Data creation: turn facts into a question Hide the target name and turn its relations into clues. FACTS THE ANSWER MUST SATISFY 
+p66: 03 / AGENT MODELING Data creation: turn facts into a question Hide the target name and turn its relations into clues. FACTS THE ANSWER MUST SATISFY 
+p67: 03 / AGENT MODELING Data creation: turn facts into a question Hide the target name and turn its relations into clues. FACTS THE ANSWER MUST SATISFY 
+p68: 03 / AGENT MODELING SFT: collect, filter, then imitate trajectories Questions + known answers 
+p69: 03 / AGENT MODELING SFT: collect, filter, then imitate trajectories Questions + known answers 
+p70: 03 / AGENT MODELING SFT: collect, filter, then imitate trajectories Questions + known answers 
+p71: 03 / AGENT MODELING Agentic mid‑training Tongyi uses continual pretraining to prepare the base model for agent workflows. Agent trajectories 
+p72: 03 / AGENT MODELING Agentic mid‑training Tongyi uses continual pretraining to prepare the base model for agent workflows. Agent trajectories 
+p73: 03 / AGENT MODELING Mid‑training improves the starting point for SFT Same downstream SFT‑B data; different base‑model initialization. Pass@1 (%) 
+p74: 03 / AGENT MODELING RLVR: learning from answer correctness Search trajectories y1                y2                y3 
+p75: 03 / AGENT MODELING RLVR: learning from answer correctness Verify the final answer Known answer 
+p76: 03 / AGENT MODELING RLVR: learning from answer correctness Verify the final answer Known answer 
+p77: 03 / AGENT MODELING GRPO: learn from better attempts One question x; sample a group of attempts y1, . . . , yG Herbert Simon                                     Allen Newell                                     Allen Newel 
+p78: 03 / AGENT MODELING GRPO: learn from better attempts One question x; sample a group of attempts y1, . . . , yG Herbert Simon                                     Allen Newell                                     Allen Newel 
+p79: 03 / AGENT MODELING GRPO: learn from better attempts One question x; sample a group of attempts y1, . . . , yG Herbert Simon                                     Allen Newell                                     Allen Newel 
+p80: 03 / AGENT MODELING Asynchronous rollouts: finish, score, then train Score completed trajectories; assemble a batch for the policy update. Rollout A              LM     Tool         LM      Tool   Answer 
+p81: 03 / AGENT MODELING Asynchronous rollouts: finish, score, then train Score completed trajectories; assemble a batch for the policy update. Rollout A              LM     Tool         LM      Tool   Answer         Reward 
+p82: 03 / AGENT MODELING Asynchronous rollouts: finish, score, then train Score completed trajectories; assemble a batch for the policy update. Rollout A              LM     Tool         LM      Tool   Answer         Reward 
+p83: 03 / AGENT MODELING Tongyi: RL improves with training Training reward increases while policy entropy stays relatively stable. Original 
+p84: 03 / AGENT MODELING Open‑ended reports need richer training signals What should the reward measure? VERIFIABLE SHORT ANSWER                                                      OPEN‑ENDED SYNTHESIS 
+p85: 03 / AGENT MODELING Open‑ended reports need richer training signals What should the reward measure? VERIFIABLE SHORT ANSWER                                                      OPEN‑ENDED SYNTHESIS 
+p86: 03 / AGENT MODELING DR Tulu: evolving rubrics for RL Search trajectories y1                 y2                 y3 
+p87: 03 / AGENT MODELING DR Tulu: evolving rubrics for RL Judge against the rubrics Evolving criteria ck 
+p88: 03 / AGENT MODELING DR Tulu: evolving rubrics for RL Judge against the rubrics Evolving criteria ck 
+p89: 03 / AGENT MODELING DR Tulu: evolving rubrics for RL Judge against the rubrics Evolving criteria ck 
+p90: 1 | DR Tulu: Training Deep Research Agents 03 / AGENT MODELING Rubrics Evolve as the Agent Discovers How the rubrics evolve during trainingBetter Answers 
+p91: 1 | DR Tulu: Training Deep Research Agents 03 / AGENT MODELING Rubrics Evolve as the Agent Discovers How the rubrics evolve during trainingBetter Answers 
+p92: 1 | DR Tulu: Training Deep Research Agents 03 / AGENT MODELING Rubrics Evolve as the Agent Discovers How the rubrics evolve during trainingBetter Answers 
+p93: 1 | DR Tulu: Training Deep Research Agents 03 / AGENT MODELING Rubrics Evolve as the Agent Discovers How the rubrics evolve during trainingBetter Answers 
+p94: 03 / AGENT MODELING DR Tulu:  cost andAgents research  performance 1 | DR Tulu: Training Deep Research Agents 
+p95: rain models with varying sizes of SFT data (5%, 10%, 100%; 0% indicates the Qwen3-8B + dr 03 / AGENT MODELING SFT subsets,    long-form data only (LF only) and short-form data only (SF only). DR Tulu: SFT as an RL warm start 
+p96: 03 / AGENT MODELING DR Tulu: evolving rubrics improve RL training No RL                        Random rewards 60 
+p97: 03 / AGENT MODELING DR Tulu: evolving rubrics improve RL training No RL                        Random rewards                      Initial rubrics only 60 
+p98: 03 / AGENT MODELING DR Tulu: evolving rubrics improve RL training No RL                        Random rewards                      Initial rubrics only                    Evolv 60 
+p99: 04 Retrieval for Deep Research 
+p100: 04 / RETRIEVAL Search tools for deep research Search Local search                                                               Black‑box APIs 
+p101: 04 / RETRIEVAL Embedding retrieval finds nearby documents First, encode the document collection and build a vector index. [1] Newell and Simon:                                                                    Vector index 
+p102: 04 / RETRIEVAL Embedding retrieval finds nearby documents Who shared the Turing Award with Simon?                                                                        encoder Eq 
+p103: 04 / RETRIEVAL Train embeddings to rank useful evidence higher Contrastive learning compares a relevant passage with negative passages. Newell and Simon: 
+p104: 04 / RETRIEVAL Train embeddings to rank useful evidence higher Contrastive learning compares a relevant passage with negative passages. Newell and Simon: 
+p105: 04 / RETRIEVAL The retriever often sees only the query Agent Original task 
+p106: 04 / RETRIEVAL AgentIR: retrieval with reasoning and a query Agent 1 / RETRIEVER INPUT 
+p107: 04 / RETRIEVAL Intermediate searches need local labels Standard retriever training                                          Deep research trajectory Global question 
+p108: 2 | AgentIR: Retrieval for Deep Research Agents 04 / RETRIEVAL DR-Synth Trains Retrievers on Agent-Generated DR‑Synth: labels for intermediate searches   Information Needs 
+p109: 2 | AgentIR: Retrieval for Deep Research Agents 04 / RETRIEVAL DR-Synth Trains Retrievers on Agent-Generated DR‑Synth: labels for intermediate searches   Information Needs 
+p110: 2 | AgentIR: Retrieval for Deep Research Agents 04 / RETRIEVAL DR-Synth Trains Retrievers on Agent-Generated DR‑Synth: labels for intermediate searches   Information Needs 
+p111: 2 | AgentIR: Retrieval for Deep Research Agents 04 / RETRIEVAL DR-Synth Trains Retrievers on Agent-Generated DR‑Synth: labels for intermediate searches   Information Needs 
+p112: 04 / RETRIEVAL AgentIR:  higher  accuracy     with   fewer  searches 2 | AgentIR: Retrieval for Deep Research Agents AgentIR Finds More Evidence with Fewer Searches 
+p113: 04 / RETRIEVAL AgentIR:  higher  accuracy     with   fewer  searches 2 | AgentIR: Retrieval for Deep Research Agents AgentIR Finds More Evidence with Fewer Searches 
+p114: 04 / RETRIEVAL AgentIR:  higher  accuracy     with   fewer  searches 2 | AgentIR: Retrieval for Deep Research Agents AgentIR Finds More Evidence with Fewer Searches 
+p115: 04 / RETRIEVAL AgentIR ablation: inputs and training Which helps: reasoning‑aware input, DR‑Synth training, or both? Query only 
+p116: 04 / RETRIEVAL AgentIR ablation: inputs and training Which helps: reasoning‑aware input, DR‑Synth training, or both? Query only                          + Reasoning 
+p117: 04 / RETRIEVAL AgentIR ablation: inputs and training Which helps: reasoning‑aware input, DR‑Synth training, or both? Query only                          + Reasoning                         + DR‑Synth 
+p118: 04 / RETRIEVAL AgentIR ablation: inputs and training Which helps: reasoning‑aware input, DR‑Synth training, or both? Query only                          + Reasoning                         + DR‑Synth                  Both (Ag 
+p119: 04 / RETRIEVAL AgentIR: which history helps retrieval? All retrievers use DR‑Synth; only the input context changes. Query only 
+p120: 04 / RETRIEVAL AgentIR: which history helps retrieval? All retrievers use DR‑Synth; only the input context changes. Query only                   Prior queries 
+p121: 04 / RETRIEVAL AgentIR: which history helps retrieval? All retrievers use DR‑Synth; only the input context changes. Query only                   Prior queries                   Queries + 
+p122: 04 / RETRIEVAL AgentIR: which history helps retrieval? All retrievers use DR‑Synth; only the input context changes. Query only                       Prior queries                         Queries +                   Queries + 
+p123: 04 / RETRIEVAL AgentIR: which history helps retrieval? All retrievers use DR‑Synth; only the input context changes. Query only                              Prior queries                         Queries +                   Quer 
+p124: 04 / RETRIEVAL Summary 01      Tasks Deep research combines many searches with evidence synthesis. 

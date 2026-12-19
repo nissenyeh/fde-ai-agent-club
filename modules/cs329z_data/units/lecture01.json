@@ -1,0 +1,9 @@
+{"lecture": 1, "pages": 71, "units": [
+ {"zh": "課務與課程介紹", "pages": [1, 17], "kind": "logistics", "slides": "課程目標、評分、專題、時間表", "wiki": null},
+ {"zh": "agent 的歷史", "pages": [18, 28], "kind": "content", "slides": "從早期 agent 定義、強化學習迴圈到 LLM agent 的時間線與能力曲線", "wiki": {"heading": "From agents to LLM agents", "anchor": "from-agents-to-llm-agents"}},
+ {"zh": "agent 的解剖：五個元件", "pages": [29, 34], "kind": "content", "slides": "模型核心、規劃推理、記憶、工具、環境，以及推理為什麼有幫助", "wiki": {"heading": "The agent loop and its components", "anchor": "the-agent-loop-and-its-components"}},
+ {"zh": "推理與行動：ReAct 和它的延伸", "pages": [35, 43], "kind": "content", "slides": "CoT 與 ReAct 對照、Self-consistency、Reflexion、多 agent 辯論與協調", "wiki": {"heading": "ReAct compared with chain-of-thought", "anchor": "react-compared-with-chain-of-thought"}},
+ {"zh": "記憶與工具使用", "pages": [44, 53], "kind": "content", "slides": "三種記憶（情節、語意、程序）、Toolformer、Gorilla、agent 骨架", "wiki": {"heading": "Agent memory", "anchor": "agent-memory"}},
+ {"zh": "複合 AI 系統：workflow 與 agent 的差別", "pages": [54, 59], "kind": "content", "slides": "系統／資料／評估三層、誰決定步驟、RAG、工具呼叫流程、MCP", "wiki": {"heading": "Compound systems and control", "anchor": "compound-systems-and-control"}},
+ {"zh": "打造 agent 的挑戰：可靠性與安全", "pages": [60, 71], "kind": "content", "slides": "五大挑戰、可靠性三面向、能力與可靠性落差、任務完成不等於安全、隱私與討好", "wiki": {"heading": "Challenges previewed by the course", "anchor": "challenges-previewed-by-the-course"}}
+]}

@@ -1,0 +1,78 @@
+{
+ "deck": "lecture-03-long-context",
+ "pages": 54,
+ "units": [
+  {
+   "zh": "課程開場",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "講題封面：歷史變長時 agent 如何持續運作"
+  },
+  {
+   "zh": "agent context 為何越來越長",
+   "pages": [
+    2,
+    5
+   ],
+   "kind": "content",
+   "slides": "歷史線性成長造成二次方輸入、prompt 組成比例、容量與效率兩大挑戰"
+  },
+  {
+   "zh": "LLM inference 基礎",
+   "pages": [
+    6,
+    11
+   ],
+   "kind": "content",
+   "slides": "serving 架構、prefill 與 decode、TTFT 等指標、attention 回顧、有效 context"
+  },
+  {
+   "zh": "長 context 的模型架構",
+   "pages": [
+    12,
+    25
+   ],
+   "kind": "content",
+   "slides": "local 與 hybrid 模型、sliding window、linear attention、DeltaNet、sparse、MLA"
+  },
+  {
+   "zh": "訓練長 context 模型",
+   "pages": [
+    26,
+    36
+   ],
+   "kind": "content",
+   "slides": "短到長訓練、RoPE、NoPE、位置內插、YaRN、資料配比、context parallelism"
+  },
+  {
+   "zh": "Prompt 與 KV cache",
+   "pages": [
+    37,
+    44
+   ],
+   "kind": "content",
+   "slides": "KV caching、快取效益與價格、PagedAttention、RadixAttention、cache-aware 路由"
+  },
+  {
+   "zh": "Context compaction 與總結",
+   "pages": [
+    45,
+    53
+   ],
+   "kind": "content",
+   "slides": "壓縮範例、當作狀態估計、該保留什麼、觸發策略、多次壓縮漂移、評估"
+  },
+  {
+   "zh": "提問與下堂預告",
+   "pages": [
+    54,
+    54
+   ],
+   "kind": "logistics",
+   "slides": "提問與下堂課預告：skills 與記憶"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-# CS329Z 讀書會簡報
+# Agent 讀書會
 
 讀 Stanford **CS 329Z: Engineering AI Agents**（Fall 2026，https://cs329z.stanford.edu/）的讀書會，每場一份 open-slide 網頁簡報。
 做法照 Biz Sense 讀書會的簡報 repo（`edwithproduct/biz-sense`），視覺照課程網站：Cardinal 紅導覽列、白底、石色區塊、Source Sans Pro。
@@ -16,8 +16,8 @@ https://cs329z-club-slides.vercel.app （Vercel，公開）
 
 ## 給讀書會成員：用 Claude Code 做自己 host 的那場簡報
 
-1. 接受 repo 邀請後 clone 下來：`git clone https://github.com/nissenyeh/cs329z-club-slides.git`
-2. `cd cs329z-club-slides && npm install`
+1. 接受 repo 邀請後 clone 下來：`git clone https://github.com/nissenyeh/agent-club.git`
+2. `cd agent-club && npm install`
 3. 在這個資料夾打開 Claude Code，跟它說「我要 host ○○模組的讀書會簡報」。
    `.claude/skills/cs329z-deck/` 這個 skill 會自動載入，裡面寫好了故事線、頁型、討論題的做法。
 4. 素材先到模組地圖站挑：https://agent-club-modules.vercel.app
@@ -31,6 +31,7 @@ https://cs329z-club-slides.vercel.app （Vercel，公開）
 | `slides/cs329z-template/` | **範本**：41 頁，用第 1 講當示範內容。新場次從這裡複製 |
 | `themes/cs329z.md` | 主題：色票、字型、元件，全部取自課程網站的 CSS |
 | `.claude/skills/cs329z-deck/` | 給 Claude Code 的做簡報流程（架構、內容偏好、截圖腳本） |
+| `modules/` | 模組地圖網站 https://agent-club-modules.vercel.app 的原始碼：`python3 modules/build.py` 產 `modules/site/`，模組順序在 `build.py` 的 `PHASES`，經典論文在 `papers.py` |
 
 ## 範本有哪幾種頁
 

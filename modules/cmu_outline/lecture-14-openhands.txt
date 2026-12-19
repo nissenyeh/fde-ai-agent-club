@@ -1,0 +1,44 @@
+p1: AGENTIC AI | LECTURE 14 OpenHands Frameworks 1 · October 8, 2026 1 
+p2: Simple Frontend Demo 2 
+p3: Agent Canvas OpenHands Agent Canvas · Live demo ↗   3 
+p4: History 4 
+p5: Code completion Through 2023 A HumanEval-style task Copilot and early Cursor: code 
+p6: Repository-level evaluation October 2023 · SWE-bench Real issue + repository snapshot Patch + repository tests; difficult early results 
+p7: Devin Introducing Devin, the first AI software engineer Cognition Watch on 
+p8: OpenDevin Frontend + agent + Docker sandbox · March 26, 2024 Junyang Lin · Original callout ↗   Graham Neubig · Early frontend ↗   8 
+p9: Early coding agents April 2024                                                  May 2024 SWE-agent                                                   OpenDevin CodeAct 1.0 File search, code edits, fix                                Code execution, terminal 
+p10: Benchmark progress 2025 Better models                                 Better agent systems Reasoning, code editing, tool use             Tools, test environments, context, 
+p11: Deployment 2026 Longer runs, interruptions, parallel tasks Progress visibility and result inspection 
+p12: The OpenHands Software Agent SDK 12 
+p13: Batteries included, but flexible Ready-to-use agent                                 Customizable components Models, tools, state, workspaces                   Model choice, new tools, instructions, deployment 
+p14: Model and tools llm = LLM( model=os.getenv("LLM_MODEL", "gpt-5.5"), api_key=os.getenv("LLM_API_KEY"), 
+p15: Conversation cwd = os.getcwd() conversation = Conversation(agent=agent, workspace=cwd) conversation.send_message( 
+p16: Custom tools class GrepAction(Action): pattern: str = Field( Action: typed input 
+p17: Conversation persistence conversation = Conversation( agent=agent, workspace=cwd, 
+p18: Context management condenser = LLMSummarizingCondenser( llm=llm.model_copy(update={"usage_id": "condenser"}), max_size=10, 
+p19: Remote execution with DockerWorkspace( server_image=server_image, platform=detect_platform(), 
+p20: Action confirmation conversation.set_confirmation_policy(AlwaysConfirm()) conversation.send_message("Directory listing with ls -la") conversation.run() 
+p21: Single Agent vs. Multi-agent 21 
+p22: Specialized roles Early multi-agent workflows: specialized roles Manager                                   Issue plan Reproducer                                Bug reproduction 
+p23: A single-agent baseline One agent: reproduce, locate, edit, test Shared context across activities Separate roles: handoffs and maintenance 
+p24: General-purpose tools A small tool set, many combinations Edit files                                        Run commands            Browse Source, configuration,                            Search, dependencies,   Documentation and 
+p25: Skills Additional instructions for the same agent agent_context = AgentContext( skills=[Skill( 
+p26: MCP tools Model Context Protocol: external tool connections mcp_config = { "repomix": MCPServer( 
+p27: Generalist problem solving OpenHands-Versa: coding + visual browsing + search + file access Shared tools across coding, research, and office work Soni et al. · OpenHands-Versa · Figure 1                           27 
+p28: Division of labor Parallel work                              Independent issues or repositories Independent Patch checking; separate task and permissions 
+p29: Agent Hosting and Interface 29 
+p30: Local and cloud execution Local computer                          Cloud workspace Existing files, services, and context   Continued work with the laptop off 
+p31: Interface choices Execution location × interaction interface Local execution          Cloud execution IDE                Editor workspace         Remote workspace 
+p32: IDE Familiar coding                                       Files, diffs, and tests   Task management and workspace                                                                       review Microsoft · VS Code with GitHub Copilot · Change review ↗                                                  
+p33: Custom GUI A workspace organized around agent tasks Progress and parallel 
+p34: Human effort and oversight 20 regular copilot users · Python tasks · Copilot vs. OpenHands Lower active effort; continued need for understanding and oversight Chen et al. · Code with Me or for Me? · Figure 4                      34 
+p35: CLI A familiar interface across environments Local and remote 
+p36: Integrations Agents in existing work channels Issues: task context 
+p37: Automations for Software Development 37 
+p38: Automation dashboard OpenHands OSS automation demo ↗   38 
+p39: An automation run Event → bounded task → inspectable result Trigger                                Context         Run            Artifact         Check Issue, PR,                →        Repository,     →    Isolated   →     Patch,     →   Person 
+p40: Automation demo Existing issue-triage or PR-review run Trigger and instructions Repository and permissions 
+p41: Software factory Recurring tasks, explicit handoffs, checks Issue triage                                  Request and acceptance criteria Implementation                                Patch, tests, pull request 
+p42: Learning from past runs Khatry et al. · SkillRefiner · Figure 1   42 
+p43: Skill refinement results Held-out tasks · Accuracy (%) and PR-review F1 Higher scores than initial skills across both agent models Khatry et al. · SkillRefiner · Table 1                       43 
+p44: Questions? Next Class: LangGraph 44 

@@ -1,0 +1,96 @@
+{
+ "deck": "2026-11-10-valerie-chen",
+ "pages": 89,
+ "units": [
+  {
+   "zh": "講題與講者",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "Rethinking Human-AI Collaboration 講題"
+  },
+  {
+   "zh": "協作流程中的 agent",
+   "pages": [
+    2,
+    15
+   ],
+   "kind": "content",
+   "slides": "資料科學 agent 案例、過程才是重點、兩個時代、三方向"
+  },
+  {
+   "zh": "人機互動準則的轉變",
+   "pages": [
+    16,
+    29
+   ],
+   "kind": "content",
+   "slides": "Mixed-initiative、Amershi 2019 準則、被動到主動"
+  },
+  {
+   "zh": "主動式 agent 互動",
+   "pages": [
+    30,
+    40
+   ],
+   "kind": "content",
+   "slides": "ToM-SWE 使用者心智模型、主動介入五天研究"
+  },
+  {
+   "zh": "從多輪互動中學習",
+   "pages": [
+    41,
+    47
+   ],
+   "kind": "content",
+   "slides": "兩個時代的回饋、多數互動沒有明確回饋、未標註互動"
+  },
+  {
+   "zh": "PULSE：比較設計",
+   "pages": [
+    48,
+    58
+   ],
+   "kind": "content",
+   "slides": "effect size、預測模型、15k 使用者實驗"
+  },
+  {
+   "zh": "用互動訊號訓練 critic",
+   "pages": [
+    59,
+    63
+   ],
+   "kind": "content",
+   "slides": "rubric-supervised critic、即時 RL 循環、小結"
+  },
+  {
+   "zh": "對生產力與理解的影響",
+   "pages": [
+    64,
+    80
+   ],
+   "kind": "content",
+   "slides": "copilot 對照 agent、理解測驗、生產力升理解降"
+  },
+  {
+   "zh": "FDE 與學習使用 AI",
+   "pages": [
+    81,
+    88
+   ],
+   "kind": "content",
+   "slides": "FDE 角色、Upskilling Together、四週學習趨勢"
+  },
+  {
+   "zh": "總結回顧",
+   "pages": [
+    89,
+    89
+   ],
+   "kind": "logistics",
+   "slides": "三個研究方向回顧"
+  }
+ ]
+}

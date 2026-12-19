@@ -1,0 +1,105 @@
+{
+ "deck": "lecture-07-computer-use-agents",
+ "pages": 94,
+ "units": [
+  {
+   "zh": "課程開場",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "講題封面：Computer Use Agents"
+  },
+  {
+   "zh": "CUA 是什麼：觀察、推理、行動",
+   "pages": [
+    2,
+    8
+   ],
+   "kind": "content",
+   "slides": "CUA 定義、以「買藍色馬克杯」逐步走過 observe–reason–act"
+  },
+  {
+   "zh": "CUA 簡史",
+   "pages": [
+    9,
+    15
+   ],
+   "kind": "content",
+   "slides": "MiniWoB、WebShop、WebArena、OSWorld、MyPCBench、CUA-World、GPT-6 Astra"
+  },
+  {
+   "zh": "怎樣算成功：靜態評估",
+   "pages": [
+    16,
+    23
+   ],
+   "kind": "content",
+   "slides": "評估層級、單步動作是否正確、ScreenSpot-Pro、Mind2Web"
+  },
+  {
+   "zh": "網頁端到端評估",
+   "pages": [
+    24,
+    33
+   ],
+   "kind": "content",
+   "slides": "程式檢查狀態、WebArena、VisualWebArena、LLM 評審、WebVoyager、人工審查"
+  },
+  {
+   "zh": "桌面與長任務評估",
+   "pages": [
+    34,
+    45
+   ],
+   "kind": "content",
+   "slides": "OSWorld、WindowsAgentArena、Odysseys、OSWorld 2.0、CUA-World-Long"
+  },
+  {
+   "zh": "模型：從畫面歷史預測動作",
+   "pages": [
+    46,
+    57
+   ],
+   "kind": "content",
+   "slides": "VLM 讀截圖歷史出動作、交錯 token、各家前沿 CUA 的動作介面"
+  },
+  {
+   "zh": "訓練：SFT、RL 與模擬環境",
+   "pages": [
+    58,
+    74
+   ],
+   "kind": "content",
+   "slides": "UI grounding 預訓練、示範資料、RL、CUA-Gym、Gym-Anything、蒸餾"
+  },
+  {
+   "zh": "總結與尚待解決的問題",
+   "pages": [
+    75,
+    80
+   ],
+   "kind": "content",
+   "slides": "重點總結、速度與成本、個人化 GUM、背景操作 UX、多 agent MACU"
+  },
+  {
+   "zh": "致謝與參考文獻",
+   "pages": [
+    81,
+    85
+   ],
+   "kind": "logistics",
+   "slides": "結尾致謝、benchmark／模型／系統／產品參考清單"
+  },
+  {
+   "zh": "附錄：更多 benchmark",
+   "pages": [
+    86,
+    94
+   ],
+   "kind": "logistics",
+   "slides": "AITW、AndroidControl、WorkArena、AndroidWorld、MobileWorld、WeaveBench"
+  }
+ ]
+}

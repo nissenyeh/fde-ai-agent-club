@@ -1,0 +1,39 @@
+p1: Orchestration and monitoring Frameworks 2 · October 20, 2026 Daniel Fried 11-768: AI Agents 
+p2: Structure around agent actions We have already seen several ways to guide agent actions. Instructions guide behavior; executable skills can Skills 
+p3: Single agents vs. workflows Both combine LLMs, tools, and application code. Single agent                                Explicit workflow (example) LLM 
+p4: Workflow benefits Fixing a workflow for a known procedure reduces the model decisions Consistency                                                             Efficiency Prescribe required steps and                                            Use an appropriate model for 
+p5: Workflow orchestration 5 
+p6: Examples Customer support requests follow different procedures. Request requiring review Routine question 
+p7: Workflow steps Explicit steps encode the required work and its possible continuations. question / feature / billing Search docs 
+p8: Conditional routing The request and intermediate results determine which steps execute. question / feature / billing Search docs 
+p9: Inside workflow steps Each step can combine code, model calls, and tools. question / feature / billing code 
+p10: Data and human input Search and review add information question / feature / billing Search docs 
+p11: Shared state Passed between nodes in the workflow. Billing request Email: “Urgent: Acme 
+p12: State updates A node reads state and returns the fields it changes. Support state email_content 
+p13: Node implementations Nodes read state, do work, and return updates. def search_documentation(state): Document 
+p14: Graph assembly Node functions and transitions form the support workflow. Read email g = StateGraph(SupportState) 
+p15: Classification and routing The classification selects a path through the assembled graph. Read email intent = classification["intent"] 
+p16: Recoverable progress Saving search results before generation preserves completed work. crash during generation Saved search 
+p17: Checkpointing and resuming Saved state and execution progress let a workflow continue later. A persistent checkpointer records the workflow’s state and Save progress 
+p18: Monitoring with execution traces A record of the execution shows the work done inside each step. Steps contain model calls, tool calls, and ordinary code 
+p19: Monitoring with execution traces A record of the execution shows the work done inside each step. Routine password question                      Duplicate charge “Hi, I forgot my Acme Cloud                    “Urgent: Acme Cloud charged our 
+p20: Unit tests for nodes Explicit inputs and outputs let us test each step in isolation. Classification · example test Repeatable checks 
+p21: Workflow and regression tests Connected steps need controlled tests and checks with real models and services. Controlled workflow test                                            Expected behavior Password question                                                   Retrieve guidance, draft, send 
+p22: Workflow tradeoffs Pros                          Cons Consistency                   Less adaptable Possible efficiency gains     Information flow has to be 
+p23: Agent / Workflow frameworks Frameworks package related orchestration ideas around different programming abstractions. Framework           Programming emphasis OpenHands           Configurable agent execution and work integrations · previous lecture 
+p24: Monitoring at scale 24 
+p25: Behavior across executions Execution traces are useful for debugging when you know there's a problem. What to do with a large collection of traces? Reading every trace takes too long 
+p26: Behavioral investigation Using Transluce's Docent to investigate a regression in Terminal-Bench. Success rate on Terminal-Bench (89 tasks, 518 runs)                                Why does GPT-5.1 Codex succeed less 
+p27: Pairwise comparison prompt Prompt excerpt ❯ with docent, For each failed run, compare it to a successful run from the other model on the same task and write a short 
+p28: Paired trajectories in Docent Select a comparison to read its explanation and follow citations into both runs. code-from-image: GPT-5 Codex failed; GPT-5.1 Codex used OCR and succeeded. Our Docent plan · Step $4, result ec42bd06 ↗   Open the cited OCR action ↗       28 
+p29: Failure mode synthesis Claude Code · prompt ❯ with docent, Based on the previous result, summarize the difference in failure modes between the two models. 
+p30: Testing the timeout hypothesis Claude Code · output excerpt · scored runs Model                            Scored runs   Pass rate   Timed out GPT-5-codex                             219       40%        69 (32%) 
+p31: Testing with run metadata On the 28 no-timeout tasks, average success is 0.500 vs. 0.429 for GPT-5.1 vs. GPT-5 Codex. The ranking reverses on this subset Our Docent plan · Query and results ↗   Transluce · Step 3 and caveats ↗                    31 
+p32: Discovering behavioral patterns 32 
+p33: Why not use model-as-a-judge? Claude Opus 4.6 evaluates an agent inspecting Git history in SWE-bench. After a link to the benchmark issue · 2/10 → 7/10 In this example, the judge needed a hint about which behavior to flag. 
+p34: Discovering behavior clusters Summarize trajectories or actions, then embed the summaries to group similar behaviors. Explore clusters and inspect examples to discover behaviors you had not thought to search for. 
+p35: Representing actions Summaries emphasize behavior across tasks; Hodoscope embeds action summaries into a shared map. Zhong, Saxena, and Raghunathan · Hodoscope, Figure 1 ↗   See also Embedding Atlas ↗   35 
+p36: Analyzing behavior clusters Compare models or setups to find distinctive clusters; Hodoscope marks overrepresented behaviors in red. Commit0                                ImpossibleBench    iQuest / SWE-bench 
+p37: Commit0 investigation Benchmark setup Recreate code removed from a repository. 
+p38: Review at scale Agents produce more context than a person can review in full. Black Hat USA 2026 · The OpenAI–Hugging Face incident ↗   OpenAI · Incident report overview ↗   38 
+p39: Thanks! Next lecture: Safety · Eric Wallace (guest lecture) 39 

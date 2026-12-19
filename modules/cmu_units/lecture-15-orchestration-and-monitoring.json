@@ -1,0 +1,78 @@
+{
+ "deck": "lecture-15-orchestration-and-monitoring",
+ "pages": 39,
+ "units": [
+  {
+   "zh": "講題與講者",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "Orchestration and monitoring 講題"
+  },
+  {
+   "zh": "agent 與 workflow",
+   "pages": [
+    2,
+    4
+   ],
+   "kind": "content",
+   "slides": "引導 agent 的結構、單一 agent 對照 workflow、好處"
+  },
+  {
+   "zh": "workflow 的步驟與路由",
+   "pages": [
+    5,
+    10
+   ],
+   "kind": "content",
+   "slides": "客服範例、明確步驟、條件路由、步驟內容、人工審核"
+  },
+  {
+   "zh": "LangGraph 的狀態與節點",
+   "pages": [
+    11,
+    17
+   ],
+   "kind": "content",
+   "slides": "共享 state、節點實作、StateGraph、checkpoint"
+  },
+  {
+   "zh": "執行追蹤、測試與框架",
+   "pages": [
+    18,
+    23
+   ],
+   "kind": "content",
+   "slides": "execution trace、單元與回歸測試、取捨、框架比較"
+  },
+  {
+   "zh": "大規模監控：Docent",
+   "pages": [
+    24,
+    31
+   ],
+   "kind": "content",
+   "slides": "大量 trace、Docent 調查退步、成對比較、timeout"
+  },
+  {
+   "zh": "發現行為模式",
+   "pages": [
+    32,
+    38
+   ],
+   "kind": "content",
+   "slides": "judge 的問題、行為分群、Hodoscope、Commit0"
+  },
+  {
+   "zh": "結語與下講預告",
+   "pages": [
+    39,
+    39
+   ],
+   "kind": "logistics",
+   "slides": "Thanks、下一講 Safety 預告"
+  }
+ ]
+}

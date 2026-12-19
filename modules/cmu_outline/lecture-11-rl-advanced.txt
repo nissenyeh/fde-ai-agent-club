@@ -1,0 +1,58 @@
+p1: Advanced RL Algorithms for Agents Improving how agents learn from experience Graham Neubig 
+p2: RL lecture map RL basics                 Today                  Next lecture Sample attempts →         Useful feedback        Memory, parallelism, score them → update       Less waiting           and execution at scale 
+p3: An RL task: fixing a bug We’ll train a coding agent to fix bugs, using tests to judge each attempt. Prompt Fix the retry setting: zero should disable retries, but the code returns three. Preserve the other 
+p4: A successful trajectory A trajectory τ is one attempt: the agent’s actions and the observations they produce. 1 Inspect           → 2 Edit          → 3 Test               → 4 Revise         → 5 Test again Read the function    Change default     Run the four tests    Change the code     Rerun the four 
+p5: The RL training loop Training repeats the loop to increase average reward over many attempts. Sample                                 Score                                Update Run the agent on tasks          →      The verifier assigns each        →   Use the rewards to 
+p6: Reward and the policy update Plain REINFORCE uses the final reward to weight every action in an attempt. Successful attempt                                            Failed attempt All four tests pass: R(τ) = 1.                                At least one test fails: R(τ) = 0. 
+p7: Credit assignment and dense feedback Which actions deserve credit? 7 
+p8: Comparing trajectories on the same task Sample four attempts at the same bug-fix task, then compare their rewards. Update weight: Attempt        Final tests                 Reward R(τ) 
+p9: Rewards for individual turns A successful trajectory can contain a mistake; a failed trajectory can contain a helpful turn. Two illustrative trajectories on the same task. Each action a0, …, a5 represents one agent turn. 
+p10: Reward-to-go from one trajectory With only a final reward, A receives zero at each step until the task succeeds. History before        h0             h1             h2             h3       h4       h5 Action                a0             a1            a2              a3       a4       a5 
+p11: Credit along two trajectories B receives zero reward at every step. Compare its reward-to-go with A's. Trajectory A       a0            a1           a2            a3            a4     a5 R=1 
+p12: Expected reward-to-go from a history Imagine continuing ten times from B's history h3, using the same rollout policy μ. Same h3 Ten possible continuations → Reward-to-go from each continuation (illustrative) 
+p13: Learning the value function Train a critic to predict reward-to-go from the history, using squared error. Its prediction is Vφ(h), with learned parameters φ. Reuse the ten outcomes at h3: three 1s and seven 0s. ₃ 
+p14: Modeling the value function A critic can use its own network or read the policy's hidden representation. Separate value network                                                 Value head on policy body History ht                                                            History ht 
+p15: One-step change in value Here, rewards are zero. Compare the critic’s value before and after each action. Trajectory B · final three actions a3                                         a4                                        a5 
+p16: Generalized advantage estimation How should later errors affect the credit given to B's a3? Trajectory B · final three actions a3                                         a4                              a5 
+p17: A surrogate: learning value from annotations A process reward model (PRM) learns step correctness as a surrogate for value. Here, 5x = 6x − 14 implies x = 14. The annotator marks “x = 7” as incorrect. Let’s Verify Step by Step · Lightman et al., 2023 · Figure 1 ↗ 
+p18: Synchronous and asynchronous RL 18 
+p19: Waiting in synchronous RL Every trajectory in a batch must finish before the policy update starts. Generate trajectories    Update policy       Waiting GPU 1          Generate           Wait     Update                Generate 
+p20: Overlapping rollouts and updates Async RL lets rollout workers keep generating while the learner updates from completed trajectories. Generate trajectories         Update policy 
+p21: Stable policy updates 21 
+p22: Rollouts from an older policy A rollout can finish after the learner has updated to a newer policy. Rollout policy μ     Learner policy πθ 0.40 
+p23: Importance sampling At a fixed history h, reweight a sampled action a by how likely it is under the current policy. At a fixed history h 
+p24: Long trajectories and stale data The whole-trajectory ratio w multiplies local mismatches along an agent interaction. Action a_t follows history h_t; environment dynamics are unchanged pθ (τ ∣ x)    π θ ( at ∣ h t ) 
+p25: Mismatch grows along a response The cumulative ratio ρtcum multiplies action ratios through token t. Its spread grows at later positions in tool-using math rollouts. CTPO · Zhang et al., 2026 · Fig. 1 ↗ 
+p26: Earlier actions change later histories The current policy may rarely reach a history that the rollout policy visited. Earlier edit                    Recorded history                        Next action Add a None check             →    The code now has that 
+p27: Which actions enter the weight? For a response with T actions, ρt is the probability ratio for action t. Methods use different parts of the response. Method                                                 Recorded actions →                      Weight uses 
+p28: Clipping policy updates 28 
+p29: Why limit an update? Stale rollouts can get large weights, letting a few samples dominate an update. Image Credit: Aditya Soni ↗ 29 
+p30: Clipping a probability ratio The clip function replaces a ratio outside the chosen bounds with the nearest bound. Here each action is a generated token ut; u<t is its earlier context. Ratio for one sampled token 
+p31: PPO and CISPO policy objectives PPO puts ct inside a minimum; CISPO uses it as a fixed weight. Shared clipped ratio ct = clip(ρt , ℓ, u) 
+p32: PPO’s clipped objective PPO stops rewarding increases above the cap and decreases below the floor. Positive advantage: A = +1                                  Negative advantage: A = −1 1.2                     ratio                     0.8                      ratio 
+p33: Reference-model KL A KL penalty discourages the policy from drifting far from a fixed reference model. Policy objective with a reference penalty max Jpolicy − β DKL (πθ ∥πref ) 
+p34: Entropy for exploration An entropy bonus rewards a broader next-token distribution. Policy objective with an entropy bonus max Jpolicy + α H(πθ ) 
+p35: A summary of popular algorithms Compare how each method assigns credit, weights sampled tokens, and limits updates. Learned Algorithm        Weight from reward                   Importance ratio           Clipping 
+p36: Task selection and reward reliability 36 
+p37: Uninformative rollout groups Sample four trajectories per task. Each group below shows their final rewards. All attempts failed                Mixed outcomes                   All attempts passed 0     0     0     0               0      1     0     1               1     1     1     1 
+p38: Why did every trajectory fail? Four failed trajectories give the same rewards: 0, 0, 0, 0. Inspect what happened before choosing a remedy. Verifier quality               Current capability            Lack of exploration 
+p39: False negatives in the verifier Return to the bug-fix task. This candidate produces every required output. Missing → 3 ✓                                         None → 3 ✓ 0→0✓                                                  2→2✓ 
+p40: Result of false negatives Reward noise Fitting to spurious changes in the output. Equivalent solutions receive different rewards because of wording or implementation details. 
+p41: False positives and reward hacking Keep the same task requirements, but suppose training tests only the input retries=0. def retry_count(config):                                           Training verifier return 0 
+p42: Reward hacking in coding agents A passing score can come from a shortcut that the benchmark was meant to exclude. Available in the environment                                      Shortcut Internet access                                         →         Find the published solution online. 
+p43: Independent checks of progress The constant-zero patch earned training reward 1, but passed only one of the four required cases. Training reward                    Independent success                Costs and failures 
+p44: DAPO: dynamic sampling Identical rewards give zero group advantages. DAPO keeps mixed groups and samples until the batch is full. Sample four trajectories per task 
+p45: Partial and auxiliary rewards Partial credit is an auxiliary reward: extra feedback for progress before full success. Illustrative task: pass all 4 checks. Add 0.25 reward per check passed. Four trajectories on the same task            τ₁              τ₂          τ₃        τ₄ 
+p46: Risks of auxiliary rewards The model may learn to increase the added reward without improving the task. Intended behavior                What the reward favored                     Observed behavior Useful tool use                  A bug gave credit for                       GPT‑5.1 used the browser as a 
+p47: Exploration collapse At one history, training changes the probabilities of three possible actions. Earlier policy   Later policy 0.20 
+p48: Learning from a teacher Distillation: match a teacher's action probabilities 48 
+p49: Curricula and warm starts When the student rarely succeeds, a teacher can provide successful trajectories to learn from. Demonstrations                      Learnable tasks                      Harder tasks 
+p50: Distillation Train a student to match a teacher’s action probabilities on a fixed set of trajectories. Saved trajectory from the teacher h3 
+p51: On-policy distillation Let the student generate the training histories, then ask the teacher for targets at those histories. Student rollout on trajectory B 
+p52: A dense distillation objective At the same h3, suppose the student assigns equal probability to the two actions. Next-action probabilities                                        a3             Other action Student πθ                                                       0.5                0.5 
+p53: On-policy self-distillation A verified solution can help a teacher give better targets at the student's own history. Student rollout on trajectory B h3 
+p54: Conclusion 54 
+p55: RL takeaways Useful feedback              Stable updates              Reliable rewards Use group comparisons, a     Know the behavior policy;   Match task difficulty and critic, or process rewards   control how strongly        verify the behavior you 
+p56: Questions? Next Class: RL Systems 56 
+p57: Notation: the rollout Symbol                 Meaning x, τ, T                Task; sampled trajectory; number of actions h t, a t               History before step t; action at that step 
+p58: Notation: learning signals Symbol            Meaning Ât                Estimated advantage: how an action compares with expectation ρ t, c t          One-token policy ratio; its clipped value 

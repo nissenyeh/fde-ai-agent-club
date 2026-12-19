@@ -1,0 +1,89 @@
+p1: Rethinking Human-AI Collaboration in the Agentic Era Valerie Chen Stanford University 
+p2: Case Study: Data Science Agent I'm planning to open a coffee shop in Seattle and would like to make an informed decision     A helpful agent should… on this investment using the provided data.     Complete analysis end-to-end, have data 
+p3: Case Study: Data Science Agent I'm planning to open a coffee shop in Seattle and would like to make an informed decision         A helpful agent should… on this investment using the provided data.         Complete analysis end-to-end, have data 
+p4: Case Study: Data Science Agent I'm planning to open a coffee shop in Seattle and would like to make an informed decision                     A helpful agent should… on this investment using the provided data.                     Complete analysis end-to-end, have data 
+p5: For many agentic contexts, process is the key 
+p6: Pre-agent era 
+p7: Pre-agent era 
+p8: Pre-agent era 
+p9: Current agent era 
+p10: Current agent era 
+p11: Current agent era 
+p12: Models are not standalone Models participate in collaborative work 
+p13: How do we build LM agents for collaborative workflows? 
+p14: How do we build LM agents for collaborative workflows? Optimize interactions for agentic contexts Learn from interaction in agentic contexts 
+p15: How do we build LM agents for collaborative workflows? Optimize interactions for agentic contexts Learn from interaction in agentic contexts 
+p16: Pre-agent era 
+p17: Mixed-initiative interaction A flexible interaction strategy in which each agent (human or computer) contributes what it is best suited at the most appropriate time. 
+p18: Horvitz. Principles of Mixed-Initiative User Interfaces. CHI, 1999. 
+p19: [slide from Stanford CS329X] 
+p20: Amershi et al. Guidelines for Human-AI Interaction. CHI, 2019. [slide from Stanford CS329X] 
+p21: Development protocol 
+p22: Current agent era 
+p23: Quick slido poll! 
+p24: Mapping human-AI goals to agent interactions 
+p25: Mapping human-AI goals to agent interactions 
+p26: Mapping human-AI goals to agent interactions 
+p27: Comparing 2019 and Today 2019 Assumption                  Agent Era                     Guideline Before   Invoke pre-defined service    Articulate goal and constraints    G1, G2, G3 During      Wait for prediction       Monitor progress, interrupt/steer   G4, G7, G8 
+p28: From reactive to proactive AI Interactions with reactive AI system output = LM(prompt) Interactions with a proactive AI system 
+p29: Comparing 2019 and Today 2019 Assumption                  Agent Era                     Guideline Before   Invoke pre-defined service    Articulate goal and constraints    G1, G2, G3 During      Wait for prediction       Monitor progress, interrupt/steer   G4, G7, G8 
+p30: 
+p31: Zhou et al. [incl Chen] ToM-SWE: User Mental Modeling for Software Engineering Agents. ICML, 2026. 
+p32: ToM-SWE Design 
+p33: ToM-SWE Design 
+p34: In-the-wild Usage • “ToM helps me explicitly write out rules I already have in my previous conversations.” • ToM agent is most useful for somewhat 
+p35: Comparing 2019 and Today 2019 Assumption                  Agent Era                     Guideline Before   Invoke pre-defined service    Articulate goal and constraints    G1, G2, G3 During      Wait for prediction       Monitor progress, interrupt/steer   G4, G7, G8 
+p36: Proactive interventions during and after workflow Kuo et al. [incl. Chen] Developer Interaction Patterns with Proactive AI: A Five-Day Field Study. IUI, 2026. 
+p37: In-the-wild usage Through a 5-day longitudinal study… We collect 229 
+p38: Strong system usability and insight into interaction timing Engagement by Intervention                                                System Usability % Agree +      93% % of 
+p39: How do we build LM agents for collaborative workflows? Optimize interactions for agentic contexts 
+p40: How do we build LM agents for collaborative workflows? Optimize interactions for agentic contexts •   Human-AI interaction guidelines from pre-2000s are still relevant today! 
+p41: How do we build LM agents for collaborative workflows? Optimize interactions for agentic contexts Learn from interaction in agentic contexts 
+p42: Amershi et al. Guidelines for Human-AI Interaction. CHI, 2019. 
+p43: Pre-agent era 
+p44: I'm planning to open a coffee shop in Seattle and would like to make an informed decision on this investment using the provided data. Response A                                                               Response B 
+p45: Current agent era 
+p46: I'm planning to open a coffee shop in Seattle and would like to make an informed decision on this investment using the provided data. Trajectory A                                                               Trajectory B 
+p47: Collaboration requires learning from multi-turn interactions ??? Most interactions do not receive explicit feedback 
+p48: Optimizing agent design in deployment Agents comprise… • Language model • Memory 
+p49: PULSE efficiently compares agent designs Suppose we want to decide whether users prefer design A or B Compute effect size Train model f to 
+p50: PULSE efficiently compares agent designs Suppose we want to decide whether users prefer design A or B Compute effect size Train model f to 
+p51: Computing Effect Size nc = # labeled samples in group c       Nc = # unlabeled samples in group c nc (Xi, Yi)i=1 ∼    X̃j ∼    , j = 1,…, Nc 
+p52: PULSE efficiently compares agent designs Suppose we want to decide whether users prefer design A or B Compute effect size Train model f to 
+p53: How do we train f ? Challenge: X is a complex, high-dimensional object Fix the csv import. Keep the existing      Total user messages API unchanged. 
+p54: How do we train f ? Challenge: X is a complex, high-dimensional object User sentiment Did agent fail to 
+p55: Deploying PULSE on a real platform 
+p56: Overview of Users Over the course of multiple months, we ran experiments on over 15k users: 
+p57: Agent design has significant impact on user experience • Changing LLM had the largest effect (6-8% difference) 
+p58: PULSE improves over naive baseline PULSE reduces confidence intervals by up to 40%, while remaining faithful to naive baseline 
+p59: Can we also use these implicit interaction signals for model development? Wang et al. [incl Chen]. A Rubric-Supervised Critic from Sparse Real-World Outcomes. COLM 2026. 
+p60: Demonstrating usefulness of critic model Wang et al. [incl Chen]. A Rubric-Supervised Critic from Sparse Real-World Outcomes. COLM 2026. 
+p61: Each real-time RL cycle starts by collecting billions of tokens from user interactions with the current checkpoint and distilling them into reward signals. Next we calculate how to adjust all the model weights based on the implied user feedback and implement the updated values. 
+p62: How do we build LM agents for collaborative workflows? Learn from interaction in agentic contexts 
+p63: How do we build LM agents for collaborative workflows? Learn from interaction in agentic contexts •   Reframing learning from human feedback towards task completion 
+p64: How do we build LM agents for collaborative workflows? Optimize interactions for agentic contexts Learn from interaction in agentic contexts 
+p65: Beyond autonomous task completion metrics… 
+p66: • RQ1: How do agents and copilots compare on user productivity? • RQ2: How do agents and copilots compare on user experience? 
+p67: Comparing copilots and agents Chen et al. Code with Me or for Me? How Increasing AI Automation Transforms Developer Workflows. CHI, 2026. 
+p68: Comparing copilots and agents 
+p69: Measuring impact on understanding Balepur et al. [incl. Chen] (Im) Paired Programming: Coding Agents Improve Productivity but Harm Understanding (To be committed) NAACL, 2027. 
+p70: Step 1: Users build a website to pass test cases w/ an Agent or Chatbot 
+p71: Step 2: Quiz users’ comprehension of their code after AI use 
+p72: Step 2: Quiz users’ comprehension of their code after AI use Evaluating “understanding of your own code” is hard ➢ Prior work used predefined questions and interface (flashcards) to test learning ➢ This won’t work for us since each user submits different code 
+p73: Step 2: Quiz users’ comprehension of their code after AI use We extend this idea to various measurements of programmer understanding (Wyrich et al., 2023) (1) Multi-Select (Memory)    (2) Comparison (Authorship)   (3) Multiple-Choice (Purpose/Behavior) 
+p74: Step 3: Extend your code without agents We define three more requirements that users must pass But now users only have the chatbot (surprise! Wyrich et al., 2023) 
+p75: Users are more productive w/ agents 
+p76: Users are more productive w/ agents, but our on-the-fly questions expose poor understanding! 
+p77: Users are more productive w/ agents, but our on-the-fly questions expose poor understanding! Agent users are slightly better at extension 
+p78: Users are more productive w/ agents, but our on-the-fly questions expose poor understanding! Agent users are slightly better at extension, but mostly due to higher initial accuracy 
+p79: On-the-fly comprehension quizzes help us learn from “top users” 1) Avoid “lazy” prompting strategies — write prompts in technical terms 2) Actually read your code        3) Strive for simpler code — less lines, comments 
+p80: Verbose code actually hurts agents too! Diff in resolve rate when building on human vs agent code Why does this happen? 
+p81: 
+p82: Forward deployed engineers is one such role Geeksforgeeks, 2026. 
+p83: Can we use AI to help people better learn to use AI? Top human performers will be referred to companies for job opportunities Padmakumar et al. [incl. Chen] Upskilling Together: Learning Workplace Skills with AI Agents. Arxiv coming soo 
+p84: Students Improve, with Larger Gains Using Claude Code Students are evaluated on all aspects of the FDE role and learn to produce better artifacts graded with a holistic set of rubrics 
+p85: Students Improve, with Larger Gains Using Claude Code Learning is non-linear and creative students can have outsized 
+p86: Week 1 to Week 4 Trends 
+p87: How do we build LM agents for collaborative workflows? Understand downstream effects of agent usage 
+p88: How do we build LM agents for collaborative workflows? Understand downstream effects of agent usage •   Agent evaluation should capture user-centric metrics, beyond auto-evals 
+p89: How do we build LM agents for collaborative workflows? Optimize interactions for agentic contexts Learn from interaction in agentic contexts 

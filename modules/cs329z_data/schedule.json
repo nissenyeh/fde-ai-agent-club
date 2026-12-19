@@ -1,0 +1,222 @@
+[
+ {
+  "week": "1",
+  "date": "Wed Sep 23",
+  "theme": "Foundations & Landscape",
+  "title": "Introduction — What Are Agentic Systems?",
+  "desc": "Course logistics, a brief history of agents, and the anatomy of an agent: LLM core, reasoning, memory, tools, and environment. Compound AI systems and workflows vs. agents, plus the key challenges of reliability, training, safety, and evaluation.",
+  "slides": "lecture01",
+  "video": "https://youtu.be/DGI4vucR71w",
+  "readings": 3
+ },
+ {
+  "week": "2",
+  "date": "Mon Sep 28",
+  "theme": "",
+  "title": "LLMs for Builders",
+  "desc": "Language model internals for agent builders: decoding strategies, transformer attention (including linear and hybrid) and context length, the pretraining-to-post-training pipeline, inference and test-time scaling, structured I/O and constrained decoding, and context engineering.",
+  "slides": "lecture02",
+  "video": "https://youtu.be/Vr1NzH8bT44",
+  "readings": 3
+ },
+ {
+  "week": "2",
+  "date": "Wed Sep 30",
+  "theme": "Building Blocks",
+  "title": "Retrieval-Augmented Generation (RAG)",
+  "desc": "Why retrieval helps, then the RAG pipeline end to end: indexing (chunking, contextual retrieval, RAPTOR, HNSW), retrievers from BM25 and DPR to hybrid search, reranking, and ColBERT, agentic RAG (Self-RAG, Search-R1), and common failure modes. Plus a course project overview.",
+  "slides": "lecture03",
+  "video": "https://youtu.be/psLc-46GqY0",
+  "readings": 3
+ },
+ {
+  "week": "3",
+  "date": "Mon Oct 5",
+  "theme": "",
+  "title": "Tool Use & Function Calling",
+  "desc": "Why LLMs need tools and how they learn to use them: Toolformer, scaling to thousands of APIs with Gorilla and ToolLLM, standard interfaces from REST to function calling to MCP, evaluating tool use with BFCL, ToolBench, and τ-bench, and common failure modes.",
+  "slides": "lecture04",
+  "video": "https://youtu.be/s0S38lz6O7M",
+  "readings": 3
+ },
+ {
+  "week": "3",
+  "date": "Wed Oct 7",
+  "theme": "Frameworks & Agent Design",
+  "title": "Frameworks & Orchestration",
+  "desc": "The data, system, and evals pillars of agent engineering, with live demos of DSPy (signatures, modules, optimizers) and LangGraph (state, nodes, edges). A tour of open-source agent harnesses (mini-SWE-agent, OpenHands, Pi), durable orchestration with Temporal, observability tooling, and best practices.",
+  "slides": "lecture05",
+  "video": "https://youtu.be/q0Q-Hy8TTps",
+  "readings": 3
+ },
+ {
+  "week": "4",
+  "date": "Mon Oct 12",
+  "theme": "",
+  "title": "Agent Design Patterns & Scaffolds",
+  "desc": "Workflows vs. agents and the design patterns for each: five composable workflow patterns, reasoning and acting patterns (ReAct, Reflexion, CodeAct, ReWOO), and context-management patterns (event logs, compaction, observation masking, context isolation). Case study of the Pi harness.",
+  "slides": "lecture06",
+  "video": "https://youtu.be/JC_pLC5EX_w",
+  "readings": 5
+ },
+ {
+  "week": "4",
+  "date": "Wed Oct 14",
+  "theme": "Memory & Multi-Agent Systems",
+  "title": "Agent Memory Architectures",
+  "desc": "Why agents need memory and the four types (working, episodic, semantic, procedural). Four architecture patterns: skill libraries, tiered hierarchies like MemGPT, reflective consolidation, and memory maintenance. Memory benchmarks and open problems in forgetting, privacy, and over-personalization.",
+  "slides": "lecture07",
+  "video": "https://youtu.be/qh5tP6PBZ6U",
+  "readings": 3
+ },
+ {
+  "week": "5",
+  "date": "Mon Oct 19",
+  "theme": "",
+  "title": "Multi-Agent Systems",
+  "desc": "When to use single vs. multi-agent systems and how to build them: orchestration patterns (orchestrator, swarm, hybrid), communication through handoffs, message boards, and the A2A protocol, and coordination infrastructure (task ledgers, shared memory, worktree isolation). Why multi-agent systems fail.",
+  "slides": "lecture08",
+  "video": "https://youtu.be/TlX_ft_PQIM",
+  "readings": 3
+ },
+ {
+  "week": "5",
+  "date": "Wed Oct 21",
+  "theme": "Optimization",
+  "title": "Optimization",
+  "desc": "When optimization pays off and how to do it: context optimization (bootstrapped few-shot, MIPROv2, OPRO, TextGrad, GEPA), weight optimization (SFT on agent rollouts, RL with PPO and GRPO, on-policy distillation), agents as optimizers (Darwin Gödel Machine, autoresearch), and when to optimize prompts vs. weights.",
+  "slides": "lecture09",
+  "video": "https://youtu.be/e_m99aR7_3Q",
+  "readings": 3
+ },
+ {
+  "week": "6",
+  "date": "Mon Oct 26",
+  "theme": "",
+  "title": "📺 Guest Lecture: Terminal-Bench",
+  "desc": "Ryan Marten and Alex Shaw (Laude Institute), co-creators of Terminal-Bench, on benchmarking how well AI agents accomplish real-world tasks in a terminal environment.",
+  "slides": "lecture10",
+  "video": "https://youtu.be/7GW-9ug2nvw",
+  "readings": 2
+ },
+ {
+  "week": "6",
+  "date": "Wed Oct 28",
+  "theme": "Data for Agentic Systems",
+  "title": "What Data Do Agents Need?",
+  "desc": "Traces, demonstrations, and feedback, data for optimization vs. evaluation, data flywheels, synthetic data generation, and collecting data from human-agent interaction.",
+  "slides": "lecture11",
+  "video": "https://youtu.be/HbgZFwWj4vY",
+  "readings": 2
+ },
+ {
+  "week": "7",
+  "date": "Mon Nov 2",
+  "theme": "",
+  "title": "Data Selection & Quality",
+  "desc": "Finding maximally informative data, filtering and selection strategies, tiny-but-targeted benchmarks, annotation practices, quality assessment, and building datasets from agent traces.",
+  "slides": "lecture12",
+  "video": "https://youtu.be/y2cwbmOy12U",
+  "readings": 3
+ },
+ {
+  "week": "7",
+  "date": "Wed Nov 4",
+  "theme": "Evaluation for Agentic Systems",
+  "title": "Evaluation Fundamentals & Benchmark Design",
+  "desc": "Why evals are hard, the 4-tuple framework (request, environment, stopping criteria, scorer), designing each component, properties of good benchmarks, realistic scaffolding, and reliability dimensions.",
+  "slides": "lecture13",
+  "video": "https://youtu.be/_iVIugwpiUI",
+  "readings": 3
+ },
+ {
+  "week": "8",
+  "date": "Mon Nov 9",
+  "theme": "",
+  "title": "📺 Fireside Chat with Andrew Ng",
+  "desc": "A fireside chat with Andrew Ng, hosted by Diyi Yang. Professor Ng is the founder of DeepLearning.AI, co-founder of Coursera, founding lead of Google Brain, and an Adjunct Professor of Computer Science at Stanford.",
+  "slides": null,
+  "video": "https://youtu.be/aDHf1r6ZZRA",
+  "readings": 0
+ },
+ {
+  "week": "8",
+  "date": "Wed Nov 11",
+  "theme": "",
+  "title": "LLM-as-Judge & Evaluation Infrastructure",
+  "desc": "The three grader types, designing judge prompts, known biases, pairwise vs. pointwise evaluation, non-determinism metrics (pass@k vs. pass^k), harness design, and Anthropic's 8-step roadmap.",
+  "slides": "lecture15",
+  "video": "https://youtu.be/J61-q-mk9y0",
+  "readings": 4
+ },
+ {
+  "week": "9",
+  "date": "Mon Nov 16",
+  "theme": "",
+  "title": "📺 Guest Lecture: SWE-bench",
+  "desc": "Carlos Jimenez and Alexander Wettig (Anthropic), creators of SWE-bench, on the evolution and future of evaluations for coding capabilities and beyond.",
+  "slides": null,
+  "video": "https://youtu.be/heiGKFgvJvk",
+  "readings": 1
+ },
+ {
+  "week": "9",
+  "date": "Wed Nov 18",
+  "theme": "Safety",
+  "title": "Agent Safety & Guardrails",
+  "desc": "Privacy risks of tool access, prompt injection (including indirect injection), red-teaming, sandboxing and permission models, output guardrails, liability considerations, responsible deployment, and human-in-the-loop patterns.",
+  "slides": "lecture17",
+  "video": "https://youtu.be/svGRZtwuUs4",
+  "readings": 6
+ },
+ {
+  "week": "10",
+  "date": "Mon Nov 23",
+  "theme": "",
+  "title": "No Class — Thanksgiving Recess",
+  "desc": "",
+  "slides": null,
+  "video": null,
+  "readings": 0
+ },
+ {
+  "week": "10",
+  "date": "Wed Nov 25",
+  "theme": "",
+  "title": "No Class — Thanksgiving Recess",
+  "desc": "",
+  "slides": null,
+  "video": null,
+  "readings": 0
+ },
+ {
+  "week": "11",
+  "date": "Mon Nov 30",
+  "theme": "Coding Agents & Proactive Agents",
+  "title": "Coding & Software Agents",
+  "desc": "How coding agents work end to end: the SWE-agent, Claude Code, and OpenHands architectures, scaffolds as design decisions, SWE-bench and the 4-tuple framework in practice, and the future of software development with agents.",
+  "slides": "lecture18",
+  "video": "https://youtu.be/kx6314HoVPI",
+  "readings": 4
+ },
+ {
+  "week": "11",
+  "date": "Wed Dec 2",
+  "theme": "",
+  "title": "Proactive Agents",
+  "desc": "From reactive to proactive, personal agents: General User Models (GUM), Next Action Prediction, open-source proactive personal agents, privacy and trust implications, and when agents should initiate vs. wait (mixed initiative).",
+  "slides": "lecture19",
+  "video": "https://youtu.be/qGPH0rxoBwE",
+  "readings": 3
+ },
+ {
+  "week": "—",
+  "date": "Wed Dec 9",
+  "theme": "Open Problems & Final Demos",
+  "title": "Final Project Demo Day",
+  "desc": "Held during the end-quarter examination period, 3:30–6:30 p.m. Location TBA.",
+  "slides": null,
+  "video": null,
+  "readings": 0
+ }
+]

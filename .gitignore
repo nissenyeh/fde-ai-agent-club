@@ -4,3 +4,6 @@ node_modules
 .vercel
 .env*
 __pycache__/
+
+modules/site/
+modules/__pycache__/

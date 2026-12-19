@@ -1,0 +1,78 @@
+{
+ "deck": "lecture-12-rl-systems",
+ "pages": 43,
+ "units": [
+  {
+   "zh": "課程封面",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "Reinforcement Learning Systems 封面、講者 Apurva Gandhi"
+  },
+  {
+   "zh": "RL 框架的兩種工作",
+   "pages": [
+    2,
+    8
+   ],
+   "kind": "content",
+   "slides": "框架要支援的操作、為何不自己寫、推論與訓練兩種負載、一個訓練步驟拆解"
+  },
+  {
+   "zh": "推論端加速",
+   "pages": [
+    9,
+    12
+   ],
+   "kind": "content",
+   "slides": "KV cache、prefix caching、continuous batching、speculative decoding"
+  },
+  {
+   "zh": "訓練端加速與權重同步",
+   "pages": [
+    13,
+    17
+   ],
+   "kind": "content",
+   "slides": "activation checkpointing、prefix sharing、平行化、weight sync、R3"
+  },
+  {
+   "zh": "Agentic RL 的眉角",
+   "pages": [
+    18,
+    27
+   ],
+   "kind": "content",
+   "slides": "sequence extension、chat template 陷阱、TITO、async RL、in-flight 更新、子 agent"
+  },
+  {
+   "zh": "系統設計選擇",
+   "pages": [
+    28,
+    37
+   ],
+   "kind": "content",
+   "slides": "harness 無關設計、SPMD、everything-as-a-service、彈性擴充、多叢集、AstraFlow"
+  },
+  {
+   "zh": "多模型、線上與多租戶",
+   "pages": [
+    38,
+    41
+   ],
+   "kind": "content",
+   "slides": "multi-policy 訓練、Cursor 線上 RL、multi-LoRA 多租戶、Tinker"
+  },
+  {
+   "zh": "問答與附錄",
+   "pages": [
+    42,
+    43
+   ],
+   "kind": "logistics",
+   "slides": "Questions、下堂課預告、附錄：除錯指標表"
+  }
+ ]
+}

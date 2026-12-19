@@ -1,0 +1,49 @@
+p1: 1 1 - 7 6 8 · A I AG E N TS | T RA I N I N G 1 Supervised Fine-Tuning for Agents Turning recorded trajectories into weights Yueqi Song 
+p2: Today Weight updates as a capability Trajectories as token sequences Choosing the trajectories 
+p3: A trajectory as recorded data system                 user         assistant      observation     assistant      observation       assistant … harness prompt           issue text   thought + bash   test output   thought + edit       diff           submi 
+p4: Methods of updating the agent LOCATION             PROS                                     CONS Context window       high fidelity to what happened           costly, noisy, does not decide what SEP 1                                                         matters 
+p5: What the trajectories teach How to write a tool call this harness can actually run. How to keep going when the conversation gets long, because the trajectories it learned from were long. 
+p6: The full training pipeline Drawn to token scale: every step down is fewer tokens, each one more heavily curated. Pre-training        20T tokens· Nemotron 3 Ultra Mid-training        1.43T· K2 Horizon 
+p7: Cold start before reinforcement learning "Cold start" is the checkpoint RL begins from. Today's stage is how K3 makes that checkpoint good. Supervised fine-tuning                          Reinforcement learning                           On-policy dis initialize baseline                       develop domain experts at                        consolidate the exp 
+p8: SFT and RL, side by side SUPERVISED FINE-TUNING                             REINFORCEMENT LEARNING learns from          recorded trajectories, whoever produced them       its own rollouts, scored by a reward signal               a target for every token                           one number per rollout 
+p9: The training lectures TOPIC                    WHEN Supervised fine-tuning   today Reinforcement learning   Sep 22 · Sep 29 · Oct 1 
+p10: Trajectories as token sequences 10 
+p11: The chat template applied to the trajectory system                   user             assistant        observation          assistant       observation    … harness prompt           issue text        thought + bash       test output       thought + edit        diff   
+p12: Which tokens carry the loss system          user         assistant       observation                  assistant   observation       assist … harness prompt   issue text   thought + bash     test output            thought + edit       diff           su 
+p13: How the mask is built Render Tokenize                                        Mask the template writes the conversation as 
+p14: Masking controls across frameworks FRAMEWORK                    WHAT YOU SET                                           HOW THE MASK IS PRODUCED TRL                           assistant_only_loss=True                              the template marks the ass it renders 
+p15: The end-of-turn token <|im_start|>assistant                      ↵     I'll·run·the·failing·test.                   ↵        bash(cmd="pytest·-q")                      ↵     </tool_call>            ↵       <|im_end|>       ↵ “·” = space, “↵” = newline · red = loss computed, gray = context only 
+p16: Masking the reasoning block <|im_start|>assistant                       ↵   <think>   ↵   The·assert·compares·floats.   ↵   </thi Use·math.isclose.                       ↵   <|im_end|> “·” = space, “↵” = newline · red = loss computed, gray = context only 
+p17: Weighting inside the assistant turn Two components from one paper: SSB is a learned weight that rebalances reasoning tokens against tool-call tokens in the loss, and HDR resamples the hard examples. 
+p18: Samples versus tokens They chose the mixture by counting examples. The loss is computed per token. The mixture was balanced by counting examples, but STEM and coding traces run far longer, so they take nearly all the tokens. 
+p19: Open problems in supervising a trajectory We could not find a published experiment that changes the mask for agent SFT and measures what happens. The careful masking experiments are single-turn instruction tuning, not agents. 
+p20: Choosing the trajectories 20 
+p21: Where the trajectories come from WHO RAN THE TASK          YOU KEEP EVERYTHING              YOU KEEP THE RUNS THAT PASSED a stronger model ran it   plain distillation               SWE-Gym · Nemotron · OT-Agent the model ran it itself   MAI, on its own reasoning runs   expert iteration · Sep 22 
+p22: Distillation from a stronger model SEP 10     GPT-4o and Claude ran the SWE-Gym tasks; 491 runs passed the repository tests. A 32B Qwen model was fine-tuned on those 491 runs alone. Its scores on both SWE-Bench splits rose by more than ten points. 
+p23: Trajectory count and saturation Same task set throughout. Only the number of sampled trajectories changes. Accuracy was still rising when the sampling 
+p24: Undesirable behaviors in successful rollouts read, never edited                 edit–test loop                 print( in the patch system                  user         assistant         observation     assistant      observation            a … 
+p25: Filtering rollouts by shape The best filter here just counts turns and drops every run shorter than five. Turn count says how much work a run took, not whether the work was any good. A four-turn clean fix gets dropped. A forty-turn mess gets kept. On average it still helped. 
+p26: Choosing the teacher The paper reports GPT-5.3-Codex was the strongest of these five models on the benchmarks themselves. Its runs produced the weakest student. Leaderboard rank told them the wrong thing here. Trying two teachers and keeping the 
+p27: Task sources The choice of task source changed results the most. Different sources help different benchmarks, so spend your effort here before tuning anything else. 
+p28: Scaling the data Both curves start from the same 10K dataset and differ only in where the extra data came from. The pink curve adds more runs of the same tasks, and it flattens out. The blue curve 
+p29: Discussion Three runs of the same task just came back. You are deciding what goes into the training set. A. A short run that solved the issue in four turns. B. A long run that made a wrong edit, saw the test fail, and recovered. 
+p30: One format for many datasets 30 
+p31: Heterogeneity across agent datasets Each dataset was built by a different group, in its own format. For a web page, some save the HTML and others save the accessibility tree. To train on two of them together, you first write two customized converters. 
+p32: One representation for a trajectory You read each dataset once and rewrite it as typed actions and observations. For the web page we just saw, keep the HTML and the accessibility tree, instead of picking one. 
+p33: Harness-specific rendering Once the data is in one format, you still have to write it back out for the harness you are training for. OpenHands, SWE-Agent and AgentLab take different actions, so the same trajectory comes out 
+p34: Diversity versus task-specific data Same harness, same model, same evaluation. Only the training mixture changes. Train on the mixture and you beat the matching single-domain set, even on that domain's own benchmark. 
+p35: Running the training 35 
+p36: Real SFT configurations SEQUENCE                                           BATCH   LEARNING RATE Nemotron 3 Ultra                    packed 294,912 then 515,000                        64      1.5e-5 → 1e-6 MAI self-distillation               packed 128k                                        2,048   1.7e-5 → 5.2e 
+p37: Expert routing during SFT broad pre-training mix            narrow agent SFT set tokens per expert               tokens per expert The frontier models in this lecture are mixtures of experts. The models the public 
+p38: Packing whole conversations Training runs on fixed-length sequences. Packing fills each one with several conversations, instead of padding pack 1 19k run               15k run              11k run         8k run       unused 
+p39: Template drift The template you train with has to be the template you serve with, down to the whitespace. Render the same trajectory twice, once with a tool message after it and once without, 
+p40: Released training artifacts K2 Horizon's model card has a stage-by-stage training table: steps, tokens, sequence length, and what each phase was for. That table is where the numbers on the configurations slide came from. 
+p41: Knowing it worked 41 
+p42: The mismatch between training and running DEMONSTRATED edit A                tests pass            submit the recorded one        expected observation    task complete 
+p43: Evaluation in the target harness Before trusting any number, check that you can overfit twenty examples. If the loss will not drop, the bug is upstream. Then evaluate by running the model in a harness, on tasks with checkable outcomes. 
+p44: Robustness across harnesses Trajectories collected in one system teach that system's conventions along with the task. Collecting across several harnesses is how labs avoid training a model that only works 
+p45: Regressions outside the target domain Train on one capability and you move the others, whether or not you measure it. Your mixture is the control here, and balancing it by examples is not the same as balancing it by tokens. 
+p46: Handing off to RL 46 
+p47: How much SFT before RL RL applied to no SFT at all barely moves the base model. SFT alone stops well short of what the pair reaches. The winning recipe starts RL from a checkpoint that was deliberately not trained to its 
+p48: Questions Next class · Training 2: Reinforcement Learning Basics 48 
+p49: Backup · Exact masking flags FRAMEWORK       FLAG                       BEHAVIOR TRL             assistant_only_loss=True   needs {% generation %} markers; known families get patched templates 

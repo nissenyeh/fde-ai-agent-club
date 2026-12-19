@@ -1,0 +1,87 @@
+{
+ "deck": "lecture-08-sft",
+ "pages": 49,
+ "units": [
+  {
+   "zh": "課程封面",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "Supervised Fine-Tuning for Agents 封面、講者 Yueqi Song"
+  },
+  {
+   "zh": "為什麼要更新權重",
+   "pages": [
+    2,
+    9
+   ],
+   "kind": "content",
+   "slides": "context 與權重比較、軌跡教什麼、訓練流程、RL 的 cold start、SFT 與 RL 對照"
+  },
+  {
+   "zh": "軌跡變成 token：loss mask",
+   "pages": [
+    10,
+    19
+   ],
+   "kind": "content",
+   "slides": "chat template、哪些 token 算 loss、各框架 mask、結束 token、think 區塊、SSB"
+  },
+  {
+   "zh": "SFT 的軌跡怎麼挑",
+   "pages": [
+    20,
+    29
+   ],
+   "kind": "content",
+   "slides": "軌跡來源、蒸餾 SWE-Gym、數量飽和、成功軌跡的壞習慣、篩選、挑 teacher、任務來源"
+  },
+  {
+   "zh": "多種資料集統一格式",
+   "pages": [
+    30,
+    34
+   ],
+   "kind": "content",
+   "slides": "資料集格式不一、統一的 action／observation 表示、依 harness 渲染、多樣性"
+  },
+  {
+   "zh": "實際跑訓練",
+   "pages": [
+    35,
+    40
+   ],
+   "kind": "content",
+   "slides": "真實 SFT 設定、MoE expert routing、packing、template drift、公開訓練紀錄"
+  },
+  {
+   "zh": "怎麼知道訓練有效",
+   "pages": [
+    41,
+    45
+   ],
+   "kind": "content",
+   "slides": "訓練與執行的落差、在目標 harness 評估、跨 harness 穩健性、領域外退步"
+  },
+  {
+   "zh": "SFT 做多少再接 RL",
+   "pages": [
+    46,
+    47
+   ],
+   "kind": "content",
+   "slides": "SFT 與 RL 的搭配、沒有 SFT 的 RL 效果有限、SFT 份量"
+  },
+  {
+   "zh": "問答與附錄",
+   "pages": [
+    48,
+    49
+   ],
+   "kind": "logistics",
+   "slides": "Questions、下堂課預告、附錄：各框架 masking 參數"
+  }
+ ]
+}

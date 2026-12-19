@@ -1,0 +1,8 @@
+{"lecture": 12, "pages": 70, "units": [
+ {"zh": "課務公告與前情提要", "pages": [1, 4], "kind": "logistics", "slides": "HW2、口試報名、期中 demo、Lecture 10 回顧、本講大綱", "wiki": null},
+ {"zh": "為什麼要挑資料", "pages": [5, 12], "kind": "content", "slides": "CWM 300 萬筆 trajectory、三種壞資料、less vs more", "wiki": {"heading": "Part 1: Motivation (PDF pages 5-12)", "anchor": "part-1-motivation-pdf-pages-5-12", "file": "lectures/12-data-selection-and-quality.md"}},
+ {"zh": "挑 task：檢查題目本身對不對", "pages": [13, 24], "kind": "content", "slides": "SWE-bench Verified 標註、APIGen、CodeMidas", "wiki": {"heading": "Part 2: Which tasks are worth training on? (PDF pages 13-34)", "anchor": "part-2-which-tasks-are-worth-training-on-pdf-pages-13-34", "file": "lectures/12-data-selection-and-quality.md"}},
+ {"zh": "挑 task：難度要剛好", "pages": [25, 34], "kind": "content", "slides": "DAPO 動態取樣、LEGO-RL 留中等難度題、題庫會過時、WebRL", "wiki": {"heading": "DAPO: why equal rewards give no within-group learning signal", "anchor": "dapo-why-equal-rewards-give-no-within-group-learning-signal", "file": "lectures/12-data-selection-and-quality.md"}},
+ {"zh": "挑值得模仿的 trajectory", "pages": [35, 50], "kind": "content", "slides": "Verification Horizon、SWE-Prime、NAT、EEF", "wiki": {"heading": "Part 3: Which trajectories are worth imitating? (PDF pages 35-50)", "anchor": "part-3-which-trajectories-are-worth-imitating-pdf-pages-35-50", "file": "lectures/12-data-selection-and-quality.md"}},
+ {"zh": "更多資料還是更好的資料", "pages": [51, 70], "kind": "content", "slides": "LIMI、Orchard、AgentRefine、SWE-smith、選資料清單", "wiki": {"heading": "Part 4: More data, or better data? (PDF pages 51-67)", "anchor": "part-4-more-data-or-better-data-pdf-pages-51-67", "file": "lectures/12-data-selection-and-quality.md"}}
+]}

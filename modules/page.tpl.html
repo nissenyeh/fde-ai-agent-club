@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Agent 讀書會模組地圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: three-column ledger per module (module | CS329Z + bohr wiki | CMU 11-768), grouped by phase; stacks on phones. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --fg:#1d2330; --muted:#5d6676; --line:#dfe3ea;
+  --accent:#8c1515; --accent-soft:#f6e7e7; --wiki:#24567a; --wiki-soft:#e5eef5; --cmu:#1f6f70; --cmu-soft:#e1f0f0; --paper:#6a4bb0; --paper-soft:#ece8f6;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171d; --surface:#1c2028; --fg:#e7e9ee; --muted:#9aa3b2; --line:#2e3440;
+  --accent:#e06c6c; --accent-soft:#3a2224; --wiki:#7fb2d8; --wiki-soft:#1f2d3a; --cmu:#6cc8c4; --cmu-soft:#1b3233; --paper:#b3a3e6; --paper-soft:#2a2540;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171d; --surface:#1c2028; --fg:#e7e9ee; --muted:#9aa3b2; --line:#2e3440;
+  --accent:#e06c6c; --accent-soft:#3a2224; --wiki:#7fb2d8; --wiki-soft:#1f2d3a; --cmu:#6cc8c4; --cmu-soft:#1b3233; --paper:#b3a3e6; --paper-soft:#2a2540;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 var(--sans);padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1320px;margin:0 auto;padding-block:28px 56px}
+a{color:var(--wiki);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+h1,h2,h3{text-wrap:balance;margin:0}
+.eyebrow{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:26px;line-height:1.25;margin-top:8px}
+.sub{color:var(--muted);margin:6px 0 0;max-width:70ch}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:16px}
+.rules div{background:var(--surface);padding:10px 12px;font-size:13px}
+.rules b{display:block;font-size:13.5px;color:var(--accent);margin-bottom:2px}
+.head{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,.85fr);gap:0;position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bg);padding:10px 0 6px;border-bottom:1px solid var(--line);margin-top:22px}
+.head div{font:700 13px var(--sans);letter-spacing:.04em;padding:0 12px}
+.head .h2{color:var(--wiki)} .head .h3{color:var(--cmu)}
+.phase{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:22px 0 8px}
+.phase b{font-size:18px;color:var(--accent)}
+.phase span{font-weight:700}
+.phase small{color:var(--muted);font-size:12.5px}
+.mod{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;margin-bottom:8px;overflow:hidden}
+.ml{padding:12px 14px;min-width:0}
+.mn{font:600 12px/1 var(--mono);color:var(--accent)}
+.ml h3{font-size:16px;line-height:1.35;margin-top:4px}
+.q{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+.mc,.mr,.mp{border-left:1px solid var(--line);padding:12px 16px 16px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.mc{border-left:0}
+
+
+.pp a{font-weight:700;font-size:13px;color:var(--paper)}
+.pos{font-size:12px;color:var(--muted);line-height:1.5;margin-top:1px}
+.head .h4{color:var(--paper)}
+.src+.src{border-top:1px dashed var(--line);padding-top:8px}
+.sh{display:flex;gap:8px;align-items:baseline}
+.no{font:600 12px/1 var(--mono);flex:none}
+.cs .no{color:var(--accent)} .cmu .no{color:var(--cmu)}
+.st{font-weight:700;font-size:13.5px;line-height:1.4}
+.en{font-size:11.5px;color:var(--muted);line-height:1.35}
+.ln{font-size:12.5px;margin-top:2px;display:flex;gap:4px 8px;flex-wrap:wrap;align-items:baseline}
+.ln a{font-weight:500}
+.cs .ln a{color:var(--accent)} .cmu .ln a,.cmu a{color:var(--cmu)}
+.wk,.rd{font-size:12.5px;line-height:1.5;margin-top:3px}
+.lbl{display:inline-block;font-size:10.5px;font-weight:700;border-radius:3px;padding:0 5px;margin-right:6px}
+.lbl.w{background:var(--wiki);color:var(--surface)}
+.lbl.c{background:var(--cmu);color:var(--surface)}
+.lbl.b{background:var(--paper-soft);color:var(--paper);box-shadow:inset 0 0 0 1px var(--paper)}
+.min{color:var(--muted);font-size:11.5px;margin-left:6px;white-space:nowrap}
+.more{font-size:12px;margin-top:2px}
+.more summary{cursor:pointer;color:var(--muted)}
+.more ul{margin:4px 0 0;padding-left:16px}
+.more p{margin:4px 0 0;line-height:1.6}
+.units{margin:6px 0 0;padding-left:20px;display:grid;gap:5px;font-size:12.5px}
+.units li{line-height:1.45}
+.units li::marker{color:var(--accent);font:600 11.5px var(--mono)}
+.uz{font-weight:700;margin-right:6px}
+.pg{font:600 11.5px var(--mono);color:var(--accent);margin-right:6px}
+.ga{font-size:11.5px;color:var(--wiki)}
+.units.c li::marker{color:var(--cmu)}
+.pg.c{color:var(--cmu)}
+.us{color:var(--muted);font-size:12px;line-height:1.45}
+.none{color:var(--muted);font-size:12.5px;padding:4px 0}
+.muted{color:var(--muted)}
+
+/* 總覽：一頁看出 17 個模組、各配哪幾講（排法照讀書會簡報的課程地圖） */
+.ov{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.ocol{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:start}
+.ohd{display:grid;grid-template-columns:112px 30px minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);background:var(--bg);font-size:12.5px;font-weight:700;color:var(--muted);border-bottom:2px solid var(--line)}
+.ohd span{padding:7px 10px} .ohd .cs{color:var(--accent)} .ohd .cm{color:var(--cmu)}
+.og{display:grid;grid-template-columns:112px minmax(0,1fr)}
+.og+.og{border-top:2px solid var(--line)}
+.ogh{padding:10px 10px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.ogh b{color:var(--accent);font-size:18px;line-height:1.2} .ogh small{color:var(--accent);opacity:.75;font-size:11.5px;font-weight:600;line-height:1.35}
+.or{display:grid;grid-template-columns:30px minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);align-items:center;color:var(--fg);font-size:13px;min-height:54px}
+.or+.or{border-top:1px solid var(--line)}
+.or:hover{background:var(--accent-soft);text-decoration:none}
+.on{font:600 12px var(--mono);color:var(--muted);padding-left:10px}
+.ot{display:flex;flex-direction:column;padding:6px 8px;min-width:0}
+.ot b{font-size:15px;line-height:1.3}
+.ot small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.oc{padding:6px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ol{font-size:12.5px;line-height:1.35}
+.ol b{font:600 11.5px var(--mono);margin-right:6px}
+.oc.cs .ol b{color:var(--accent)} .oc.cm .ol b{color:var(--cmu)}
+.ch{font:600 11px/1.5 var(--mono);padding:0 5px;border-radius:3px;white-space:nowrap}
+.ch.cs{background:var(--accent-soft);color:var(--accent)}
+.ch.cm{background:var(--cmu-soft);color:var(--cmu)}
+.dash{color:var(--muted)}
+.openp{font:600 12px var(--sans);color:var(--surface);background:var(--accent);border:0;border-radius:5px;padding:4px 10px;cursor:pointer;margin-left:auto}
+.openp:focus-visible,.dlg button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.dlg{border:0;border-radius:10px;padding:0;width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 48px);background:var(--surface);color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg::backdrop{background:rgba(15,18,25,.55)}
+.dlg-in{display:flex;flex-direction:column;max-height:calc(100vh - 48px)}
+.dlg-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dlg-h b{font-size:15px;flex:1;min-width:0}
+.dlg-h small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.dlg pre{white-space:pre-wrap;word-break:break-word;font:13px/1.65 var(--sans);margin:0;padding:14px 16px;overflow:auto;flex:1;background:var(--bg)}
+.dlg-f{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--line)}
+.dlg-f button{font:600 13px var(--sans);border-radius:6px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.dlg-f .cp{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.dlg-f .cp.done{background:var(--t4);border-color:var(--t4)}
+.mpb{display:flex;align-items:center;gap:12px;padding:12px 18px 4px 64px;font-size:12.5px;color:var(--muted)}
+.mpb .openp{margin-left:0;white-space:nowrap;flex:none}
+.mb .colh{font:700 12px var(--sans);letter-spacing:.04em;padding:1px 0 1px 9px;margin-bottom:4px;border-left:3px solid currentColor;line-height:1.3}
+.mb .mc>.colh{color:var(--wiki)} .mb .mr>.colh{color:var(--cmu)} .mb .mp>.colh{color:var(--paper)}
+.pno{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font:500 11.5px/1 var(--mono);flex:none}
+.phase{align-items:center}
+.ogt{display:flex;align-items:center;gap:6px}
+.ogh .pno{width:17px;height:17px;font-size:10.5px}
+.ogh b{font-size:16px}
+/* 模組卡片：每期一張卡，模組是可展開的列 */
+.phgrp{margin-top:28px}
+.phase{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.plist{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+details.mod{display:block;border:0;border-radius:0;margin:0;border-left:0}
+details.mod+details.mod{border-top:1px solid var(--line)}
+details.mod[open]{background:var(--surface);box-shadow:inset 4px 0 0 var(--accent)}
+details.mod[open]>.ms{background:transparent;border-bottom:1px solid var(--line)}
+details.mod[open]>.ms:hover{background:var(--bg)}
+.ms{display:grid;grid-template-columns:30px minmax(0,1fr) auto 20px;gap:16px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none;transition:background .12s}
+.ms:hover{background:var(--accent-soft)}
+.ms::-webkit-details-marker{display:none}
+.ms .mn{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:600 11.5px/26px var(--mono);text-align:center;align-self:start;margin-top:1px}
+details[open]>.ms .mn{background:var(--accent);color:var(--surface)}
+.mtq{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mt{font-weight:700;font-size:16px;line-height:1.35;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mt small{font:500 12px var(--sans);color:var(--muted)}
+.mq{color:var(--muted);font-size:13.5px;line-height:1.5}
+.msrc{display:grid;grid-template-columns:150px 130px 40px;gap:4px 14px;align-items:start}
+.sl{display:flex;flex-direction:column;gap:3px;min-width:56px}
+.sl i{font:700 10.5px var(--sans);font-style:normal;letter-spacing:.06em;color:var(--muted)}
+.sl.cs i{color:var(--accent)} .sl.cm i{color:var(--cmu)} .sl.pa i{color:var(--paper)}
+.sl .ch{align-self:flex-start}
+.sl .chs{display:flex;flex-wrap:wrap;gap:3px}
+.np{font:600 13px var(--mono);color:var(--paper)}
+.car{width:20px;height:20px;position:relative}
+.car::after{content:"";position:absolute;left:6px;top:4px;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+details[open]>.ms .car::after{transform:rotate(-135deg);top:8px}
+.mb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,.85fr);margin:8px 18px 18px 64px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tools{display:flex;justify-content:space-between;align-items:baseline;margin-top:26px}
+.tools button{font:500 12px var(--sans);color:var(--wiki);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:4px 10px;cursor:pointer}
+footer{margin-top:32px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){
+  .rules{grid-template-columns:1fr}
+  .ov{grid-template-columns:1fr}
+  .ohd{display:none}
+  .og{grid-template-columns:minmax(0,1fr)}
+  .ogh{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:baseline;gap:8px}
+  .or{grid-template-columns:28px minmax(0,1fr)}
+  .oc{grid-column:2 / 3;padding-top:0}
+  .ms{grid-template-columns:24px minmax(0,1fr) 20px;gap:8px;padding:12px}
+  .ms .mn{width:22px;height:22px;line-height:22px;font-size:10.5px}
+  .msrc{grid-column:2 / 3;grid-row:2}
+  .mb{grid-template-columns:minmax(0,1fr);margin:8px 10px 12px}
+  .mpb{padding:10px 12px 0}
+  .mc,.mr,.mp{border-left:0;border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Agent 讀書會 · 模組地圖</div>
+  <h1>一次讀一個主題：{{NMOD}} 個模組，素材從 CS329Z 或 CMU 挑</h1>
+  <p class="sub">每個模組左邊是要討論的問題，中間是 Stanford CS 329Z 的對應講次和 bohr 社群 wiki 導讀，第三欄是 CMU 11-768《AI Agents》的投影片、錄影和指定閱讀，最右邊是可以搭配讀的經典論文（引用數約 2,000 以上），和業界常引用的 Anthropic 工程文章。兩門課都是 2026 秋季。</p>
+  <div class="rules">
+    <div><b>host 選模組</b>每次由一位成員認領一個模組，當場的 host</div>
+    <div><b>定主要素材</b>從中間（CS329Z）或右邊（CMU）挑一份當主要素材</div>
+    <div><b>補充先丟出來</b>論文、文章、實作練習都可以加，但要事先貼給大家讀</div>
+  </div>
+</header>
+<section class="ov">{{OVERVIEW}}</section>
+<div class="tools"><h2 style="font-size:18px">每個模組的素材 <small style="font:500 12px var(--sans);color:var(--muted)">點模組展開：CS329Z ＋ bohr wiki｜CMU 11-768｜經典論文</small></h2><button type="button" id="tg">全部展開</button></div>
+{{ROWS}}
+<footer>資料來源：<a href="https://cs329z.stanford.edu/">CS 329Z 官方課表</a>、<a href="https://github.com/bohr109/cs329z-learning-notes">bohr109/cs329z-learning-notes</a>、<a href="https://www.cmu-agents.com/#/schedule">CMU 11-768 課表</a>（2026-12-19 讀取）。模組分法、中文說明、經典論文的挑選與定位為讀書會整理，引用數查自 Semantic Scholar（2026-12-19）；CMU 部分講次尚未公開投影片或錄影。</footer>
+</div>
+<dialog class="dlg" id="pdlg" aria-labelledby="pdlg-t"><div class="dlg-in">
+<div class="dlg-h"><b><span id="pdlg-t"></span><small>貼到 Claude 或 ChatGPT（要能讀網頁），AI 會一個單元一個單元帶你讀</small></b></div>
+<pre id="pdlg-pre"></pre>
+<div class="dlg-f"><button type="button" id="pdlg-x">關閉</button><button type="button" class="cp" id="pdlg-cp">複製</button></div>
+</div></dialog>
+<script>
+
+var dlg=document.getElementById('pdlg'),dpre=document.getElementById('pdlg-pre'),dt=document.getElementById('pdlg-t'),cp=document.getElementById('pdlg-cp');
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button.openp');if(!b)return;
+var src=document.getElementById('prompt-'+b.dataset.l);if(!src)return;dpre.textContent=src.textContent;dt.textContent=b.dataset.t;cp.textContent='複製';cp.classList.remove('done');
+if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');dpre.scrollTop=0;});
+document.getElementById('pdlg-x').addEventListener('click',function(){dlg.close?dlg.close():dlg.removeAttribute('open')});
+dlg.addEventListener('click',function(ev){if(ev.target===dlg)dlg.close()});
+cp.addEventListener('click',function(){var txt=dpre.textContent;
+function ok(){cp.textContent='已複製';cp.classList.add('done')}
+function fallback(){var r=document.createRange();r.selectNodeContents(dpre);var s=getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy')){ok();return}}catch(e){}cp.textContent='已選取，請按 Ctrl/⌘+C'}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fallback)}else{fallback()}});
+function openHash(){var id=location.hash.slice(1);var d=id&&document.getElementById(id);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'})}}
+addEventListener('hashchange',openHash);openHash();
+(function(){var b=document.getElementById('tg'),o=false;b.addEventListener('click',function(){o=!o;document.querySelectorAll('details.mod').forEach(function(d){d.open=o});b.textContent=o?'全部收合':'全部展開'})})();
+</script>
+</body>
+</html>

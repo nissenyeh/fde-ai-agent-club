@@ -1,0 +1,87 @@
+{
+ "deck": "lecture-01-agents",
+ "pages": 39,
+ "units": [
+  {
+   "zh": "課程開場",
+   "pages": [
+    1,
+    1
+   ],
+   "kind": "logistics",
+   "slides": "講題封面：從語言模型到會在世界中行動的系統"
+  },
+  {
+   "zh": "現在的 agent 能做到什麼",
+   "pages": [
+    2,
+    6
+   ],
+   "kind": "content",
+   "slides": "16 個 agent 寫 C compiler、自主權該給多少、GUI agent 與 OpenHands 示範"
+  },
+  {
+   "zh": "教學團隊與贊助",
+   "pages": [
+    7,
+    8
+   ],
+   "kind": "logistics",
+   "slides": "講師介紹、提供算力的贊助單位"
+  },
+  {
+   "zh": "agent 的定義與工具呼叫",
+   "pages": [
+    9,
+    12
+   ],
+   "kind": "content",
+   "slides": "agent 的經典定義、語言模型與 CoT 回顧、工具定義、tool call 與結果"
+  },
+  {
+   "zh": "agent 是迴圈裡的模型",
+   "pages": [
+    13,
+    16
+   ],
+   "kind": "content",
+   "slides": "動作也是 token、harness、model in a loop、mini-swe-agent ReAct 迴圈、軌跡範例"
+  },
+  {
+   "zh": "agent 的能力與訓練方式",
+   "pages": [
+    17,
+    19
+   ],
+   "kind": "content",
+   "slides": "六項能力總覽、LLM 訓練 vs harness 工程、pretraining→SFT→RL"
+  },
+  {
+   "zh": "六項能力逐一拆解",
+   "pages": [
+    20,
+    25
+   ],
+   "kind": "content",
+   "slides": "工具呼叫準確度、長 context、客製化、複雜任務、環境理解、安全"
+  },
+  {
+   "zh": "agent 是系統：五個元件",
+   "pages": [
+    26,
+    31
+   ],
+   "kind": "content",
+   "slides": "harness、sandbox、LM inference、訓練系統（SkyRL）、可觀測性"
+  },
+  {
+   "zh": "課程目標、作業與規定",
+   "pages": [
+    32,
+    39
+   ],
+   "kind": "logistics",
+   "slides": "學習目標、作業與期中專題、課表、先備知識、評分、使用 agent 規定、遲交"
+  }
+ ]
+}

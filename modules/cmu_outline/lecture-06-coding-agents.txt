@@ -1,0 +1,82 @@
+p1: Agents for Coding and Software Development From code completion to software engineering Graham Neubig 
+p2: Coding agents 1                           2                             3 Modifies                    Performs Writes code 
+p3: Three ingredients Prompt          Tools   LLM 3 
+p4: Models that write code 4 
+p5: Writing code from a prompt Language                    Editing                Reasoning syntax · APIs · idioms   condition on both sides   specification → behavior 5 
+p6: Training a coding model Pre-training                     Mid-training                   RL post-training large corpora including code   code mixtures · longer contexts   reasoning · execution rewards 6 
+p7: Pre-training: learning from code and text Mix sources: web text, technical prose, mathematics, source code, and documentation. Preserve structure: indentation, file boundaries, APIs, and text–code relationships. Evaluate during training: held-out loss by domain + functional coding tasks. 
+p8: Pre-training: choosing and cleaning data Filter by language and source: remove generated dumps, broken encodings, and low- value repetition. Deduplicate: forks, vendored libraries, near-identical files, and copied solutions. 
+p9: Pre-training: splitting code into tokens Learn code-aware subwords: byte-level BPE on code + prose; identifiers can span tokens. Preserve whitespace: spaces, tabs, and newlines carry syntax and literal content. Compress frequent runs: merge whitespace into tokens instead of spending one token per 
+p10: Pre-training on a large code corpus StarCoderBase 15.5B parameters 1T tokens · 80+ languages 
+p11: Mid-training: adding more code Continue language-model training: increase code exposure while retaining text and math. Choose the mixture empirically: compare code gains with general-capability retention. 
+p12: Mixing code, text, and math Code / text / math                                          Common code   MATH   MMLU 100 / 0 / 0                                                    49.8       10.3   23.8 70 / 20 / 10                                                   48.3       33.2   62.9 
+p13: Mid-training: handling longer inputs types.py                                      worker.py               caller.py →                       → Result.value can be None                      propagates Result       complete the null check 
+p14: Infilling: using code before and after a gap Fill the return-type annotation                            Use both sides to propose the span def is_positive(x: int) -> ____:                        def is_positive(x: int) -> bool: return x > 0                                            return x > 0 
+p15: Infilling: marking and predicting gaps Original                 prefix span suffix Training                 prefix [M0] suffix [M0] span [END] Inference                prefix [M0] suffix [M0] → generate span 
+p16: Infilling: the value of right context Completed functions passing tests (%) Inference method                                                 Suffix used for   Single-line   Multi-line Left-to-right · 1 candidate                                        Not used          48.2%        24.9% 
+p17: Infilling: preserving code completion Pass@1 · matched 52B-token training budget Training objective                                                                             HumanEval   MBP Left-to-right language modeling                                                                  6.0%      8.9 
+p18: Beyond infilling: more ways to learn from code Commit diffs                            Diagnostics before + message → after / diff         broken code + error → repair Muennighoff et al., 2023 · OctoPack ↗   Yasunaga & Liang, 2020 · DrRepair ↗ 
+p19: Evaluating Generated Code 19 
+p20: Comparing with a reference solution Exact match: does generated code reproduce the reference? BLEU-4: measure token n-gram overlap, with a brevity penalty. Integer x: is it positive?                                    Code                  Behavior 
+p21: Comparing code structure Ren et al., 2020 · CodeBLEU · original overview figure ↗ 21 
+p22: Comparing learned code representations CodeBERTScore Encode prompt + each code snippet 
+p23: Checking behavior by running code Candidate                                                                        Compare outputs is_positive(x):                                                                  Input    Actual    Expected return x >= 0 
+p24: Benefits and limits of execution checks Benefit                                                                            Disadvantage / limit Accepts different correct Finite tests can miss incorrect behavior 
+p25: Evaluating functions and full programs HumanEval                            CodeContests 164 Python functions                 competitive problems · includes Codeforces docstring → completion               statement → full program 
+p26: Success across multiple attempts pass@k: probability that at least one of k sampled programs passes all tests Chen et al., 2021 · HumanEval ↗ 26 
+p27: Non-functional requirements Existing program                                          Code LM               Revised program “Make this code faster”                                   Edit the code         Same outputs; less time How is the requested improvement checked? 
+p28: Learning from test results Sample responses                                      Run tests                      Update model Problem → reasoning                                   Execute final code             Make rewarded + final code                                          Pass / fail → reward           responses more likely 
+p29: Reasoning toward a solution Compute 1 + … + n, for 0 ≤ n ≤ 10¹² Iterate                        Pair endpoints                  Recall a formula Add every integer              Derive formula; check 0, 1      Mistranscribe the expression 
+p30: Coding accuracy after reinforcement learning 16K → 32K: response-token limit during RL (K = 1,000 tokens). ★ / 64K: more tokens at evaluation, no further RL. Orange dashed line: o3-mini. Luo et al., 2025 · DeepCoder · LiveCodeBench coding tasks ↗ 
+p31: Agentic coding 31 
+p32: From single-step to agentic coding Self-contained         Reasoning           Evaluate Single-step coding                     →                   → prompt               + code           the answer 
+p33: The localize–edit–verify loop Repository                                                   Localize                        Edit Where does zero                 Default only when cli.py 
+p34: Localize: find the cause Localize the implementation                   Reproduce the behavior $ rg 'retries' buggy_config.py                $ RETRY_MODULE=buggy_config python3 \ return config.get("retries") or 3               -m unittest test_config.RetryTests.test_zero 
+p35: Edit: change the defaulting rule Before                                 After return config.get("retries") or 3      value = config.get("retries") return 3 if value is None else value 
+p36: Verify: check the fix and regressions Run the existing tests                  Use failures to guide the next step $ python3 -m unittest -v test_config Zero still becomes three? 
+p37: An alternative: a fixed workflow Xia et al. · Agentless, original overview figure ↗ 37 
+p38: Coding toolsets 38 
+p39: Coding with a shell-only toolset One shell interface Read / search               rg, cat, find bash 
+p40: Editing with shell commands Replace text with sed                           One shell, many editing methods sed 's/^RETRIES = 3$/RETRIES = 5/' \ sed / awk 
+p41: Whole files and text replacements Whole file · settings.py                            Search / replace · send old and new RETRIES = 5                                       settings.py TIMEOUT = 30                                      <<<<<<< SEARCH 
+p42: Diffs and patch commands Unified diff                                                                            File-operation patch � --- a/settings.py                                                                       *** Begin Patch +++ b/settings.py                                                                       *** Update File: setti 
+p43: Diff format can make a big difference Method inside                                        Move to a                Check syntax a large class →            top-level function 
+p44: Finding relevant code Start with the symptom                       Follow the value rg 'retries' . Configuration input 
+p45: Navigating code with dependency graphs cli.py                       client.py configure_client             Retry loop calls 
+p46: Coding agent evaluation and training 46 
+p47: Evaluating issue resolution Fail → pass requested repair                 Pass → pass preserved behavior Jimenez et al. · SWE-bench evaluation pipeline, original source figure ↗ 47 
+p48: Building runnable training tasks Runnable task Starting state                 Files + dependencies + test command Issue                          Requested behavior + reproduction 
+p49: RL for multi-step code repairs Assistant actions: training targets Search                         Edit                               Test / finish Find config.py                 Preserve zero                      Check regressions 
+p50: Training data and inference compute Training scale                           Inference scale: learned-verifier selection Pan et al., 2024 · SWE-Gym · 32B model ↗ 50 
+p51: Creating repair tasks by injecting bugs Prepare executable baseline         Mutate code, not tests   Keep new test failures Yang et al., 2025 · SWE-smith, original pipeline figure ↗ 51 
+p52: Injecting and checking a bug Working baseline                                                         Mutate the condition value = config.get("retries")                                           value = config.get("retries") return 3 if value is None else value                                    return 3 if not value else value 
+p53: Working across programming languages Python                                TypeScript                    Rust pyproject.toml                     package.json                   Cargo.toml src/                               src/                           src/ 
+p54: Multi-harness training Harness = prompts + tools + agent loop + context management Example harnesses OpenHands 
+p55: Frontend development 55 
+p56: Agent-powered frontend development Verify in the browser Exercise behavior Type → click → check saved state 
+p57: Browser agents and automation scripts Browser agent                                                                          Playwright script Model chooses each next action                                                         Model writes a repeatab 1 Fill Name with spaces                  fill() 
+p58: Verifying a frontend repair Before: blank record saved                                               After: blank name rejected Edit value.length → value.trim().length Behavior                                                                Appearance 
+p59: Evaluating visual issue resolution Execution checks Issue + image                                                             Blank → error Observed: blank name                                  Candidate patch     No new record 
+p60: Broader software development 60 
+p61: From requirements to maintenance Requirements         Implementation loop         Review User needs          Edit             Test        Diff + evidence Compatibility                                    Release decision 
+p62: Where developers spend their time Other activities: 85% combined Meetings + email                                     25% Debugging / bug fixing                      14% 
+p63: Comparing software development tasks Task              Artifact                Environment / verifier          Horizon Repair            Patch                   Repository / regression tests   One issue Library 
+p64: Task: localization Predicted file django/…/datetime.py Search policy             Module: TruncDate                                    Reward 
+p65: Task: app creation and modification Zero-to-One 15 apps Build a new application 
+p66: Task: library implementation Commit0                           ProgramBench Library scaffold                Reference executable parse(…) → [missing body]       Probe inputs → observe outputs 
+p67: Task: software maintenance SWE-Milestone, 2026 ↗ 67 
+p68: Task: test generation Mündler et al., 2024 · SWT-Bench ↗ 68 
+p69: Task: CI repair Observed build failure                             Causally relevant change Runtime: Node 16                                 # setup-node configuration Package requires: Node >=18                      with: 
+p70: Learning skills for new tasks Find relevant code                        Held-out tasks Search / dependencies New repositories 
+p71: Generating projects for coding practice Zhu, Gandhi & Neubig · SWE-Playground ↗ 71 
+p72: Transferring training to new development tasks Base 32B             Hybrid-Gym 32B SWE-bench Verified                                 7 Repair                                                                                 32.4 
+p73: Models that predict code behavior 73 
+p74: Choosing actions and predicting their effects Real environment Execute the test Observed: assertion fails 
+p75: Predicting execution: shared references Predict the next state       True execution items = [1]                  items = [1, 2] alias = items                alias = [1, 2] 
+p76: When predictions help an agent Predict test outcomes Two repairs              Model says A fails Wrong decision 
+p77: Learning from program execution FAIR CodeGen Team et al., 2025 · CWM ↗ 77 
+p78: Building and using simulators Dainese et al., 2024 · Code World Models / GIF-MCTS ↗ 78 
+p79: Open questions about predicting code behavior Better decisions? Measure prediction errors and task success on the same problems. Lower cost? Include latency, tokens, and real environment calls. New settings? Hold out programs, dependencies, and environments. 
+p80: Conclusion 80 
+p81: Designing a coding agent Code models: pre-training, mid-training, and RL from execution rewards. Agentic coding: localize, edit, and verify with the right tools. Agent training: runnable tasks, repair rewards, and diverse harnesses. 
+p82: Questions Next Class: Domains 2 — GUI Agents 82 

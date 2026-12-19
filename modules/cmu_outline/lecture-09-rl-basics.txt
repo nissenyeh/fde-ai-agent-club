@@ -1,0 +1,46 @@
+p1: RL Foundations for Agents From SFT to policy gradients Daniel Fried 11-768: AI Agents 
+p2: Running example: Number Search A hidden integer lies between 1 and 16. The agent has four guesses. After an incorrect guess, the environment replies higher or lower. Reward is 1 only when it finds the number. Hidden number for this task instance: 11 
+p3: SFT on demonstrations SFT trains the agent to maximize the probability of all target actions in a demonstration ₀              ₀                ₁            ₁               ₂                   ₂                 → guess 8 → higher → guess 12 → lower → guess 10 → higher → guess 11 
+p4: Task mismatch SFT maximizes the probability of demonstrated actions. We would like to maximize the probability that the agent carries out the task. (these are not quite the same!) DEMONSTRATION 
+p5: Data mismatch We'd like to be able to learn from sub-optimal data, too DEMONSTRATION 8     higher    12    lower     10    higher    11    correct 
+p6: Exposure bias The agent was not exposed to its own mistakes at training time, and might not be prepared to handle mistakes when generating TRAINING 
+p7: Reinforcement learning Generate actions/trajectories from the agent, evaluate their reward, and adjust the parameters of the agent to maximize expected reward. task instance                                 τ1   8      higher   12   lower     10    higher    11    corre 
+p8: Interactions as trajectories 8 
+p9: The agent–environment loop action at → AGENT                                                      ENVIRONMENT Policy πθ              ← observation ot+1               task instance x 
+p10: Trajectories The agent conditions only on past actions and observations (not hidden environment state). prompt →   guess 8 →    higher      → guess 12 →           lower       → guess 10 →      higher    a₀            o    ₁             a₁            o₂              a₂             o₃                   
+p11: Trajectories Trajectories can also include reward at each step. prompt →   guess 8 →        higher       → guess 12 →    lower        → guess 10 →      higher     a₀              ₁₁ 
+p12: Trajectories Trajectory probabilities depend on the policy and the environment. prompt →      guess 8 →           higher     → guess 12 →                lower      → guess 10 →   a₀                 ₁₁ 
+p13: Objective: maximize expected reward EXPECTED REWARD J OVER FOUR TRAJECTORIES τ₁                                   0.30 × 1 τ₂                                   0.20 × 1 
+p14: Expert iteration 14 
+p15: Reinforced self-training ReST generates data from the policy, and then updates the policy using successful trajectories. 1   Grow Sample trajectories from the current policy 
+p16: Reinforced self-training The loss is the standard SFT loss, on trajectories with high reward sample trajectories R=1 
+p17: From rewards to gradients Policy gradients 17 
+p18: How to maximize expected reward? We can't use backpropagation directly: sampling and the environment are non-differentiable → PARAMETERS               POLICY                       SAMPLE                   ENVIRONMENT 
+p19: Policy gradient Maximize expected reward            J(θ) = Eτ ∼pθ (⋅∣x) [ R(τ ) ] = ∑ pθ (τ ∣ x) R(τ ) ​                       ​           ​ under the policy. 
+p20: Policy gradient ∇θ J = Eτ ∼pθ (⋅∣x) [ R(τ ) ∇θ log pθ (τ ∣ x) ] ​ ​ 
+p21: Trajectory log probability ₀ p(o |x)    · πθ(a₀|h₀) · P(o₁,r₁|h₀,a₀,x) · πθ(a₁|h₁) · P(o₂,r₂|h₁,a₁,x) log pθ (τ ∣ x) = ∑ log P (ot , rt ∣ ht , at , x) + ∑ log πθ (at ∣ ht ) 
+p22: Computing the policy gradient Effectively, we just do masking and rescaling of the standard SFT loss computation. <|im_start|>user ↵ Find·the·number·in·1–16. ↵ <|im_end|> ↵ <|im_start|>assistant ↵ guess(8) ↵ <|im_end|> ↵ <|im_start|>tool ↵ higher ↵ <|im_end|> ↵ 
+p23: Policy-gradient training loop After an update, the new policy collects the next batch. 1   Collect                       2   Evaluate                           3       Form loss               4   U Sample task 
+p24: With binary rewards, this looks a lot like ReST REINFORCE                               SFT loss on the successful trajectories − ∑ R(τi ) ∑ log πθ (ai,t ∣ hi,t ) ​      ​          ​         ​      ​       ​ 
+p25: Better than expected Baselines and advantages 25 
+p26: Rewards should be relative ← R=1                ← R=1                    ← R=1                       ← R=1 τ₁   guess 8     higher    guess 12      lower      guess 10         higher    guess 11   correct All actions get upweighted. 
+p27: Advantages Advantage: how much better is this action, than the policy's average? Aπ (h, a) =                    Qπ (h, a)        ​         ​ −             V π (h)       ​          ​ 
+p28: Policy gradients with advantage estimates Incorporate advantages by recentering the reward. REINFORCE: one trajectory          ∇θ J = R(τ ) ∑ ∇θ log πθ (at ∣ ht ) ​   ​                     ​     ​               ​       ​       ​ 
+p29: Baselines do not bias the gradient estimator ∇θ J = ∑t (R(τ ) − b(ht )) ∇θ log πθ (at ∣ ht ) ​                     ​                                   ​                   ​           ​       � E[∇θ J ] = ∇θ J − E[ ∑t b(ht ) ∇θ log πθ ] 
+p30: Simple example: two-armed bandit With one policy parameter and two actions, we can compute gradients exactly. p = πθ(guess A) 1.0 
+p31: Simple example: Adding a baseline Subtracting a baseline says whether a reward was better or worse than expected. guess A                  p = σ(θ) = 0.25                reward 1                          guess B            reward 0                                                                        ₀ 
+p32: Simple example: varying the baseline Changing the baseline changes the variance of the gradient estimate, while keeping the expectation the same one sampled gradient estimate   ĝ = (R − b)·∇θ log πθ(a) 
+p33: Simple example: noise in the gradient estimate Computed a running estimate of the gradient by repeated sampling, with no baseline and with baseline 0.5. latest sample    guess B     gives   ĝ = no baseline 0.000 with baseline 0.125 
+p34: Baselines and credit assignment What are the advantages of baselines (so far)? Helps                                                        Does not solve Marks a trajectory as better or worse than                   All actions have the same advantage Â. 
+p35: What if we have intermediate rewards? If the environment gives rewards before the final step, use reward-to-go to reduce variance. T R t = ∑ rt ′ 
+p36: Comparing trajectories Group-relative advantage estimates 36 
+p37: Group-relative advantage estimates Advantages: how much better is this trajectory than expected? We can compute this by sampling the policy multiple times. No separate model needed! reward   centered    divide by advantage 
+p38: The GRPO update Batches contain multiple task instances, each with its own group. task instance              rewards of the G rollouts      group mean              advantage estimates Âᵢⱼ ₁ 
+p39: DrGRPO’s two changes DrGRPO removes the group-standard-deviation and response-length divisions. GRPO                           DrGRPO         Why it changes Advantage 
+p40: Token coefficients in DrGRPO For one task instance, every generated token in trajectory j shares that trajectory's advantage estimate. <|im_start|>assistant ↵ guess(8) ↵ <|im_end|> ↵ <|im_start|>tool ↵ 
+p41: Equal rewards and zero advantage estimates When every reward in a group matches, the group is degenerate and contributes no gradient. ALL TRAJECTORIES FAIL                              ALL TRAJECTORIES SUCCEED [0, 0, 0, 0]        →          [0, 0, 0, 0]           [1, 1, 1, 1]        →          [0, 0, 0, 0] 
+p42: GRPO vs PPO GRPO was proposed as a more efficient alternative to PPO, which uses a separate model to estimate the advantage baseline. PPO trains a value model 
+p43: Summary 43 
+p44: Comparing the methods we’ve seen so far Every method today weights the actions the agent took. They (mainly) differ in the weight. ∇θ J = ∑t wt ∇θ log πθ (at ∣ ht ) ​   ​         ​      ​   ​        ​       ​   ​ 
+p45: Takeaways Sampling trajectories from the policy and weighting them by reward addresses the three problems we started with. Task mismatch 
+p46: Questions? Upcoming: async RL / off-policy data, importance weighting 46 
