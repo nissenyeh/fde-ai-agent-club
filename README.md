@@ -36,8 +36,8 @@ npx open-slide build   # 輸出到 dist/
 
 ## 給讀書會成員：用 Claude Code 做自己 host 的那場簡報
 
-1. 接受 repo 邀請後 clone 下來：`git clone https://github.com/nissenyeh/agent-club.git`
-2. `cd agent-club && npm install`
+1. 接受 repo 邀請後 clone 下來：`git clone https://github.com/nissenyeh/fde-ai-agent-club.git`
+2. `cd fde-ai-agent-club && npm install`
 3. 在這個資料夾打開 Claude Code，跟它說「我要 host ○○模組的讀書會簡報」。
    `.claude/skills/agent-club-deck/` 這個 skill 會自動載入，裡面寫好了故事線、頁型、討論題的做法。
 4. 素材先到模組地圖站挑：https://agent-club-modules.vercel.app

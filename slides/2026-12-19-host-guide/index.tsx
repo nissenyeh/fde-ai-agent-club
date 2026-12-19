@@ -801,7 +801,7 @@ const Checklist: Page = () => {
         </div>
         <div style={{ flex: 1 }} />
         <BlackCard>
-          用 Claude Code 做簡報：<span style={{ color: c.pink }}>在 agent-club repo 裡說「我要 host ○○模組的讀書會簡報」，skill 會照這份指南帶你做</span>
+          用 Claude Code 做簡報：<span style={{ color: c.pink }}>在 fde-ai-agent-club repo 裡說「我要 host ○○模組的讀書會簡報」，skill 會照這份指南帶你做</span>
         </BlackCard>
       </Pad>
       <Footer />
@@ -900,7 +900,7 @@ const HostHow: Page = () => (
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 26, marginTop: 22, flex: 1, minHeight: 0 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24, justifyContent: 'center' }}>
           <Step n={1} t="接受 GitHub 邀請，把 repo 下載下來">repo 是私人的，先跟 Nissen 要邀請。skill 和第一場範本都在裡面，所以要下載整個 repo，不能只下載 SKILL.md</Step>
-          <Term2 lines={[['cmd', 'git clone https://github.com/nissenyeh/agent-club.git'], ['cmd', 'cd agent-club && npm install'], ['cmd', 'claude']]} />
+          <Term2 lines={[['cmd', 'git clone https://github.com/nissenyeh/fde-ai-agent-club.git'], ['cmd', 'cd fde-ai-agent-club && npm install'], ['cmd', 'claude']]} />
           <Step n={2} t="在 repo 資料夾打開 Claude Code">skill 放在 .claude/skills/agent-club-deck/，在這個資料夾裡打開就會自動載入</Step>
           <Step n={3} t="說要 host 哪個模組，先定標題，再做投影片">Claude 會先讀素材、在對話裡列出每頁標題；你說 OK 才開始做</Step>
         </div>
@@ -920,7 +920,7 @@ const HostHow: Page = () => (
         </div>
       </div>
     </Pad>
-    <Footer source="skill：github.com/nissenyeh/agent-club/blob/main/.claude/skills/agent-club-deck/SKILL.md" />
+    <Footer source="skill：github.com/nissenyeh/fde-ai-agent-club/blob/main/.claude/skills/agent-club-deck/SKILL.md" />
   </div>
 );
 HostHow.transition = rise;
