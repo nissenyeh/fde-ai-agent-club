@@ -6,6 +6,7 @@ import ssp600 from './assets/source-sans-pro-600.woff2';
 import ssp700 from './assets/source-sans-pro-700.woff2';
 import tut1 from './assets/tut-1.jpg';
 import tut2 from './assets/tut-2.jpg';
+import exM9 from './assets/ex-m9.jpg';
 
 // ── 這份是範本：第 1 講的內容只是示範。新場次複製整個資料夾，改 LECTURE、頁面內容與 export 清單 ──
 
@@ -598,71 +599,51 @@ const Ratio: Page = () => (
 Ratio.transition = rise;
 
 // ── 系統性學習：重點要從大綱來 ──
-const Coverage: Page = () => {
-  const cs: [string, string, boolean][] = [
-    ['機率與取樣', 'greedy、top-k/p、temperature', false],
-    ['Transformer 與 attention', 'Q/K/V、causal mask、可平行訓練', true],
-    ['linear attention 與長 context', '速度與記憶體、長 context 弱點', false],
-    ['LLM 訓練的三個階段', '預訓練、midtraining、RLHF／RLVR', true],
-    ['推論：prefill 與 decode', 'KV cache、延遲指標、speculative decoding', true],
-    ['推論時多花算力換品質', 'CoT、推理模型、重複取樣', true],
-    ['agent 的 context 怎麼組', 'context rot、compaction', true],
-  ];
-  const cmu: [string, string, boolean][] = [
-    ['agent context 為何越來越長', 'prompt 組成比例、容量與效率', true],
-    ['LLM inference 基礎', 'prefill 與 decode、TTFT、attention 回顧', true],
-    ['長 context 的模型架構', 'sliding window、linear attention', false],
-    ['訓練長 context 模型', 'RoPE、位置內插、資料配比', true],
-    ['Prompt 與 KV cache', 'KV caching、快取效益與價格', true],
-    ['Context compaction', '該保留什麼、觸發策略', false],
-  ];
-  const Col = ({ title, sub, rows }: { title: string; sub: string; rows: [string, string, boolean][] }) => (
-    <Card style={{ padding: '16px 24px', display: 'flex', flexDirection: 'column', gap: 4 }}>
-      <div>
-        <div style={{ fontSize: 26, fontWeight: 700, color: c.cardinal }}>{title}</div>
-        <div style={{ fontSize: 20, color: c.muted }}>{sub}</div>
+const Coverage: Page = () => (
+  <div style={pageFill}>
+    <Styles />
+    <Pad nav="比例">
+      <div className="cz-fadeUp">
+        <ThemeTag>原則一 · 系統性學習那一半</ThemeTag>
+        <Heading size={50}>不用每段都講，但影響大、到處用得到的概念要挑出來講透</Heading>
       </div>
-      {rows.map(([k, d, must]) => (
-        <div key={k} style={{ display: 'grid', gridTemplateColumns: '28px 1fr', gap: 10, alignItems: 'start', padding: '3px 10px', borderRadius: 4, background: must ? '#FFF6F1' : 'transparent' }}>
-          <span style={{ fontSize: 22, fontWeight: 700, color: must ? c.cardinal : c.faint }}>{must ? '★' : '·'}</span>
-          <div>
-            <div style={{ fontSize: 23, fontWeight: 700, lineHeight: 1.3 }}>{k}</div>
-            <div style={{ fontSize: 19, color: c.soft, lineHeight: 1.35 }}>{d}</div>
-          </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '360px 1fr', gap: 24, alignItems: 'center', marginTop: 10 }}>
+        <div style={{ display: 'flex', height: 44, borderRadius: 5, overflow: 'hidden', fontSize: 19, fontWeight: 700, color: '#fff' }}>
+          <div style={{ width: '50%', background: c.cardinal, display: 'flex', alignItems: 'center', justifyContent: 'center', outline: `4px solid ${c.black}`, outlineOffset: -4 }}>系統性學習</div>
+          <div style={{ width: '50%', background: c.lagunita, opacity: 0.3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>經驗交流</div>
         </div>
-      ))}
-    </Card>
-  );
-  return (
-    <div style={pageFill}>
-      <Styles />
-      <Pad nav="比例">
-        <div className="cz-fadeUp">
-          <ThemeTag>原則一 · 系統性學習那一半</ThemeTag>
-          <Heading size={50}>不用每段都講，但影響大、到處用得到的概念要挑出來講透</Heading>
+        <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5 }}>
+          例如：照素材大綱，模組地圖站標 <b style={{ color: c.cardinal }}>★</b> 的段落一定要講到。以「安全與監控」模組為例
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '360px 1fr', gap: 24, alignItems: 'center', marginTop: 10 }}>
-          <div style={{ display: 'flex', height: 44, borderRadius: 5, overflow: 'hidden', fontSize: 19, fontWeight: 700, color: '#fff' }}>
-            <div style={{ width: '50%', background: c.cardinal, display: 'flex', alignItems: 'center', justifyContent: 'center', outline: `4px solid ${c.black}`, outlineOffset: -4 }}>系統性學習</div>
-            <div style={{ width: '50%', background: c.lagunita, opacity: 0.3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>經驗交流</div>
-          </div>
-          <div style={{ fontSize: 24, color: c.soft, lineHeight: 1.5 }}>
-            例如：照素材大綱，模組地圖站標 <b style={{ color: c.cardinal }}>★</b> 的段落一定要講到。以「LLM 與 context 管理」模組為例
-          </div>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1160px 1fr', gap: 30, marginTop: 18, alignItems: 'start' }}>
+        <img src={exM9} alt="模組地圖站：安全與監控模組" style={{ display: 'block', width: '100%', border: `1.5px solid ${c.line}`, borderRadius: 6 }} />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <Card style={{ padding: '22px 26px' }}>
+            <div style={{ fontSize: 22, color: c.muted, fontWeight: 600 }}>兩門課共 13 段</div>
+            <div style={{ fontSize: 64, fontWeight: 700, color: c.cardinal, lineHeight: 1.2 }}>挑 3 段 ★</div>
+            <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.5, marginTop: 4 }}>其他段落時間夠再講，或請大家自己讀</div>
+          </Card>
+          <StoneCard style={{ padding: '22px 26px', borderLeft: `8px solid ${c.cardinal}` }}>
+            <div style={{ fontSize: 24, fontWeight: 700, marginBottom: 10 }}>這 3 段的共通點</div>
+            {[
+              ['prompt injection', '攻擊從哪裡進來'],
+              ['濫用、對齊失敗', 'agent 自己會出什麼事'],
+              ['Sandbox 隔離', '出事前怎麼擋住'],
+            ].map(([k, d]) => (
+              <div key={k} style={{ display: 'grid', gridTemplateColumns: '26px 1fr', fontSize: 22, lineHeight: 1.5, marginTop: 6 }}>
+                <span style={{ color: c.cardinal, fontWeight: 700 }}>★</span>
+                <span><b>{k}</b>：{d}</span>
+              </div>
+            ))}
+            <div style={{ fontSize: 22, color: c.soft, lineHeight: 1.5, marginTop: 12 }}>任何 agent 上線前都要想過，換工具、換模型也不會過期</div>
+          </StoneCard>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: 24, marginTop: 12 }}>
-          <Col title="Stanford CS329Z 第 2 講" sub="LLMs for Builders" rows={cs} />
-          <Col title="CMU 11-768 9/1" sub="Context Management for Long-Context Agents" rows={cmu} />
-        </div>
-        <div style={{ flex: 1 }} />
-        <BlackCard>
-          ★ 的共通點：<span style={{ color: c.pink }}>模型怎麼訓練、怎麼推論、context 怎麼組，後面每個模組都會用到</span>
-        </BlackCard>
-      </Pad>
-      <Footer source={<span>段落取自模組地圖站模組 03（{MODS.replace('https://', '')}/#m3）· ★ 由讀書會挑選，模組地圖站每個有標的模組都看得到</span>} />
-    </div>
-  );
-};
+      </div>
+    </Pad>
+    <Footer source={<span>截圖：模組地圖站模組 09（{MODS.replace('https://', '')}/#m9）· ★ 由讀書會挑選</span>} />
+  </div>
+);
 Coverage.transition = rise;
 
 // ── 一場怎麼排 ──
